@@ -1,0 +1,210 @@
+.stage {
+  --portrait-height: clamp(24rem, 84vh, 60rem);
+  --hero-mask: url('/images/hero/fallback-silhouette.svg');
+  position: relative;
+  display: grid;
+  flex: 1;
+  place-items: center;
+  min-height: 0;
+  isolation: isolate;
+}
+
+.stage.hasPhoto {
+  --hero-mask: url('/images/hero/foto-hero.webp');
+}
+
+.halo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(70vw, 36rem);
+  aspect-ratio: 1;
+  border: 1px solid var(--color-line);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 38% 32%, rgb(197 239 203 / 9%), transparent 44%),
+    radial-gradient(circle at 65% 68%, rgb(169 197 160 / 6%), transparent 40%);
+  transform: translate(-50%, -50%);
+  animation: haloIn 1.4s var(--ease-out) both;
+}
+
+.halo::before,
+.halo::after {
+  position: absolute;
+  border: 1px solid var(--color-line);
+  border-radius: 50%;
+  content: '';
+}
+
+.halo::before {
+  inset: 9%;
+}
+
+.halo::after {
+  inset: 19%;
+  border-style: dashed;
+  opacity: 0.7;
+}
+
+.portrait {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  height: var(--portrait-height);
+  aspect-ratio: 740 / 920;
+  translate: -50% -50%;
+  animation: subjectIn 1.1s 0.1s var(--ease-out) both;
+}
+
+.portraitImage {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: saturate(0.82) contrast(1.04);
+}
+
+.fallbackArt {
+  height: 100%;
+  aspect-ratio: 740 / 920;
+  background:
+    linear-gradient(155deg, rgb(197 239 203 / 34%), rgb(169 197 160 / 12%) 48%, rgb(2 4 2 / 80%)),
+    radial-gradient(circle at 35% 24%, rgb(197 239 203 / 28%), transparent 38%);
+  mask-image: url('/images/hero/fallback-silhouette.svg');
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  -webkit-mask-image: url('/images/hero/fallback-silhouette.svg');
+  -webkit-mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  filter: drop-shadow(0 0 3rem rgb(197 239 203 / 10%));
+}
+
+.word {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  /* reserva aire interno para que ninguna letra toque el recorte del hero */
+  margin: clamp(0.4rem, 1.4vh, 1.25rem) clamp(0.5rem, 1.4vw, 1.5rem);
+  pointer-events: none;
+  /* permite medir el ancho disponible y encoger la palabra sin recortarla */
+  container-type: inline-size;
+}
+
+.wordFill,
+.wordOutline {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: visible;
+  font-family: var(--font-display);
+  /* tamaño acotado por altura de diseño y, sobre todo, por ancho real disponible */
+  font-size:
+    min(
+      var(--hero-word-cap, 22rem),
+      calc(100cqi / var(--hero-word-fit, 3.85))
+    );
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 0.8;
+  text-align: center;
+  white-space: nowrap;
+  user-select: none;
+  animation: subjectIn 1.1s 0.1s var(--ease-out) both;
+}
+
+.wordFill {
+  color: var(--color-highlight);
+}
+
+.wordOutline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--color-accent);
+}
+
+@supports ((mask-composite: exclude) or (-webkit-mask-composite: xor)) {
+  .wordFill {
+    mask-image: var(--hero-mask), linear-gradient(#000, #000);
+    mask-size: auto var(--portrait-height), 100% 100%;
+    mask-position: center, center;
+    mask-repeat: no-repeat, no-repeat;
+    mask-composite: exclude;
+    -webkit-mask-image: var(--hero-mask), linear-gradient(#000, #000);
+    -webkit-mask-size: auto var(--portrait-height), 100% 100%;
+    -webkit-mask-position: center, center;
+    -webkit-mask-repeat: no-repeat, no-repeat;
+    -webkit-mask-composite: xor;
+  }
+
+  .wordOutline {
+    mask-image: var(--hero-mask);
+    mask-size: auto var(--portrait-height);
+    mask-position: center;
+    mask-repeat: no-repeat;
+    -webkit-mask-image: var(--hero-mask);
+    -webkit-mask-size: auto var(--portrait-height);
+    -webkit-mask-position: center;
+    -webkit-mask-repeat: no-repeat;
+  }
+}
+
+@keyframes subjectIn {
+  from {
+    opacity: 0;
+    transform: translateY(1.4rem) scale(0.97);
+  }
+}
+
+@keyframes haloIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+}
+
+@keyframes arrowBounce {
+  0%, 100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) translateY(0.55rem);
+  }
+}
+
+.scrollIndicator {
+  position: absolute;
+  bottom: clamp(1.5rem, 4vh, 3rem);
+  left: 50%;
+  z-index: 4;
+  width: 1.6rem;
+  height: 1.6rem;
+  color: var(--color-highlight);
+  transform: translateX(-50%);
+  animation: arrowBounce 2s var(--ease-soft) infinite;
+  filter: drop-shadow(0 0 0.6rem rgb(197 239 203 / 35%));
+}
+
+.scrollIndicator svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 760px) {
+  .stage {
+    --portrait-height: clamp(22rem, 84vh, 46rem);
+  }
+
+  .wordFill,
+  .wordOutline {
+    align-items: flex-start;
+    padding-top: clamp(0.75rem, 3vh, 1.5rem);
+    -webkit-text-stroke-width: 1px;
+  }
+
+  .scrollIndicator {
+    bottom: clamp(1rem, 3vh, 2rem);
+    width: 1.4rem;
+    height: 1.4rem;
+  }
+}

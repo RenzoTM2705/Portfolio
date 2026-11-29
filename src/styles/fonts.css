@@ -1,0 +1,9 @@
+@font-face {
+  font-family: 'Zoon Hoot';
+  src:
+    local('Zoon Hoot'),
+    url('/fonts/zoon-hoot/Zoon%20Hoot.woff2') format('woff2');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}

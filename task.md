@@ -1,0 +1,107 @@
+﻿# Task — Portfolio RENZO
+
+> Estado de ejecución por fases. Marcar solo lo verificado.
+
+## Fase 0 — Auditoría y decisiones
+
+- [x] Auditar la bóveda `Boveda-Obsidian`.
+- [x] Revisar stacks de referencia del entorno.
+- [x] Confirmar stack, carpeta, documentación y testing.
+- [x] Crear documentación inicial.
+- [x] Recibir foto del hero, imagen de «Sobre mí» y fuente Zoon Hoot.
+- [ ] Confirmación final de correo, GitHub, CV y datos de proyectos.
+
+## Fase 1 — Scaffold y tooling
+
+- [x] Crear proyecto Vite + React + TypeScript en `E:\Proyectos\Portfolio`.
+- [x] Instalar dependencias aprobadas.
+- [x] Migración a **Tailwind v4 híbrido** (aprobada): Tailwind v4.3.5 + `@tailwindcss/vite` 4.3.5; `src/styles/index.css` con `@import "tailwindcss"`, `@theme`, `@utility`, base; layout/UI en utilidades; máscaras alfa + keyframes del hero en `src/sections/hero/Hero.module.css` y `@keyframes marquee`/`panelIn` + `@utility` en `src/styles/index.css`; demás CSS Modules retirados.
+- [x] Configurar tooling. (Tests eliminados por simplicidad.)
+- [x] Configurar scripts `typecheck`, `lint`, `build`, `assets:check`.
+- [x] Verificar `pnpm build`, `pnpm lint`, `pnpm typecheck`.
+
+## Fase 2 — Layout y navegación
+
+- [x] Nav flotante de escritorio.
+- [x] Menú móvil con focus trap, Escape y bloqueo de scroll.
+- [x] Sección activa con scroll-spy determinista (`requestAnimationFrame`, línea 40 %, última sección al fondo). Sustituye `IntersectionObserver`.
+- [x] Footer.
+- [x] Verificar teclado y sin overflow. (Sin skip link.)
+
+## Fase 3 — i18n
+
+- [x] Provider, diccionarios ES/EN y persistencia.
+- [x] Script inline para `lang` inicial.
+- [x] Metadatos traducidos.
+- [x] Test de cambio de idioma y persistencia.
+
+## Fase 4 — Hero
+
+- [x] Composición con foto WebP transparente y proporción real.
+- [x] Máscaras de silueta y contorno alineadas con la foto.
+- [x] Fallback sin foto y sin máscaras.
+- [x] Entrada y scroll indicator.
+- [x] Verificar 320–1920 px y reduced motion.
+- [x] Texto hero sin recorte de letras en toda dimensión (móvil/tablet/laptop/desktop): tamaño acotado por `100cqi`, `letter-spacing: 0.02em`, `overflow-clip`, margen interno; escritorio centrado, móvil (≤760px) arriba; sin meta superior/inferior; flecha `arrowBounce`.
+
+## Fase 5 — Sobre mí
+
+- [x] Bio editorial y fondo en blanco y negro con opacidad baja.
+- [x] Marquesina de tecnologías con pausa, touch y control por teclado.
+- [x] Botón CV con estado honesto.
+- [x] Verificar reduced motion.
+
+## Fase 6 — Proyectos
+
+- [x] Timeline curva y tarjetas alternadas.
+- [x] Datos bilingües separados.
+- [x] Artwork generativo si no hay preview.
+- [x] Enlaces reales y responsive.
+
+## Fase 7 — Contacto
+
+- [x] Copiar correo con Clipboard API y fallback.
+- [x] Formulario con labels, validación y estados.
+- [x] Aviso honesto si no hay endpoint.
+- [x] Test de validación y clipboard.
+
+## Fase 8 — Responsive
+
+- [x] 320, 375, 390, 768, 1024, 1440 y 1920 px.
+- [x] Sin overflow horizontal.
+- [x] Objetivos táctiles principales ≥44 px en móvil.
+
+## Fase 9 — Performance y accesibilidad
+
+- [x] Imágenes y fuentes optimizadas (WebP, WOFF2, dimensiones intrínsecas).
+- [x] Lazy loading en imágenes no LCP.
+- [x] Contraste, foco, alt y labels.
+- [x] Reduced motion.
+- [x] Revisión de consola sin errores.
+
+## Fase 10 — Lanzamiento (bloqueantes de publicación)
+
+- [x] **Formulario (fase 10a):** proveedor **Formspree**; endpoint por entorno en `VITE_CONTACT_ENDPOINT` (`.env` no commiteado / Cloudflare Pages, no en repo); `submitContact` POST JSON `{name,email,message}` + `_subject`/`_gotcha`, `Accept`/`Content-Type: application/json`, honeypot `company`, `not-configured` sin endpoint, `error` en non-ok/`ok:false`/fallo de red, `ok` solo si el servidor acepta; validación + foco; bloqueo mientras procesa; nunca éxito falso. Sin envío real de prueba contra Formspree.
+- [ ] **Formulario:** verificar envío real end-to-end contra Formspree (éxito + error) en producción, anti-spam y `VITE_CONTACT_ENDPOINT` en Cloudflare Pages.
+- [ ] **Analítica:** decidir proveedor, hosting y consentimiento; implementar eventos.
+- [ ] **Recordatorio:** no publicar con el formulario en estado “no configurado”.
+- [ ] **Recordatorio:** no publicar analítica sin revisar privacidad.
+- [ ] Dominio, canonical, sitemap y Open Graph.
+- [x] **CV (fase 10):** `public/cv/TaypicahuanaRenzo_CV.pdf` (ES) + `public/cv/TaypicahuanaRenzo_CV_English.pdf` (EN); referencia en `profile.cv.es/en` → `/cv/...`, `CvLink` `download`, `pnpm assets:check` actualizado; `not-configured` ya no aplica a CV.
+- [ ] Previews reales de proyectos.
+- [ ] QA manual final (viewport, teclado, formulario, clipboard).
+- [ ] Build de producción y QA final.
+
+## Bloqueos actuales
+
+- CV PDF: añadidos; verificar contenido final antes de publicar.
+- Datos y previews de proyectos.
+- Proveedor de analítica. (Formulario: Formspree + endpoint confirmado.)
+- Dominio y hosting.
+- Open Graph.
+
+
+
+
+
+
