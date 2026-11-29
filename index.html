@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#020402" />
+    <meta name="author" content="Renzo" />
+    <meta name="robots" content="index, follow" />
+    <meta
+      name="description"
+      content="Portfolio de Renzo, desarrollador frontend. Interfaces con React, TypeScript y CSS, con atención al detalle, la accesibilidad y el rendimiento."
+    />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Renzo — Desarrollador frontend" />
+    <meta
+      property="og:description"
+      content="Portfolio de Renzo, desarrollador frontend. Interfaces con React, TypeScript y CSS."
+    />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Renzo — Desarrollador frontend" />
+    <meta
+      name="twitter:description"
+      content="Portfolio de Renzo, desarrollador frontend. Interfaces con React, TypeScript y CSS."
+    />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Renzo — Desarrollador frontend</title>
+
+    <script>
+      try {
+        var locale = localStorage.getItem('renzo.locale')
+        if (locale === 'en' || locale === 'es') {
+          document.documentElement.lang = locale
+        }
+      } catch (error) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

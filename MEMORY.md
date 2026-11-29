@@ -1,0 +1,55 @@
+﻿# Memory — Portfolio RENZO
+
+## Decisiones cerradas
+
+- Stack: Vite 8 + React 19 + TypeScript + Tailwind v4 (híbrido) + pnpm. Tailwind v4.3.5 + `@tailwindcss/vite` 4.3.5; CSS-first `@theme` en `src/styles/index.css`; solo máscaras alfa del hero, keyframes y marquesina en CSS. Sustituye a CSS Modules.
+- i18n propio con diccionarios tipados y `localStorage` (clave `renzo.locale`).
+- Hero con dos capas de texto superpuestas y máscaras CSS derivadas del alfa de la foto.
+- La foto y las dos capas de texto comparten centro, proporción y animación de entrada para mantener la máscara alineada.
+- Proyectos en datos separados; timeline curva y artwork generativo cuando no hay preview.
+- Formulario con adaptador; sin éxito simulado. Fase 10a: **Formspree**; endpoint por entorno en `VITE_CONTACT_ENDPOINT` (`.env` no commiteado / Cloudflare Pages, no en repo); POST JSON + `_subject`/`_gotcha`; `ok` solo si servidor acepta; `not-configured` sin endpoint; correo nunca visible.
+- Analítica y envío real del formulario se integran en la fase 10.
+- Testing: Vitest + Testing Library + Playwright.
+
+## Assets entregados
+
+- `public/images/hero/foto-hero.webp`: 1672 × 941, alfa real (76 % transparente). Es el LCP del hero.
+- `public/images/hero/blanco-negro.webp`: 572 × 1024, fondo decorativo de «Sobre mí» con opacidad baja y máscara radial.
+- `public/fonts/zoon-hoot/Zoon Hoot.woff2`: fuente display; se referencia como `Zoon%20Hoot.woff2`.
+- La imagen de «Sobre mí» se renderiza con `alt=""` y `aria-hidden` por ser decorativa.
+
+## Tipografía
+
+- **Zoon Hoot solo para la palabra `RENZO` del hero** (`--font-display`). Todo lo demás usa Manrope (`--font-body`): titulares de sección, nombres de proyecto, menú (móvil incluido), navegación, cuerpo, correo y formulario.
+- Tracking hero `0.02em` (desktop y móvil). Tamaño hero `font-size: min(var(--hero-word-cap, 22rem), calc(100cqi / var(--hero-word-fit, 3.85)))` con `container-type: inline-size`, `line-height: 0.8`, margen interno y `overflow: clip` en el hero; ninguna letra se recorta en ningún ancho/alto y no hay overflow horizontal. Escritorio centrado; móvil (≤760px) texto arriba. Sin meta superior/inferior. Flecha `.scrollIndicator` con `arrowBounce` y navegación a `#sobre-mi`.
+- Titulares de sección: token `--text-section` (`clamp(2.2rem, 1.5rem + 3vw, 4.1rem)`), tracking `-0.03em`.
+
+## Restricciones vigentes
+
+- No inventar experiencia, clientes, certificaciones, métricas ni enlaces.
+- No generar ni alterar la foto personal.
+- No publicar correo, CV o datos de proyectos sin confirmación.
+- No modificar `Boveda-Obsidian`.
+- No hacer commit, push ni deploy sin solicitud explícita.
+
+## Preferencias de colaboración
+
+- Cambios pequeños, explicaciones claras.
+- Preguntar antes de decisiones irreversibles o fuera de alcance.
+- Documentar decisiones estables.
+
+## Scroll-spy navbar
+
+- `useActiveSection` usa listener `scroll`/`resize` + `requestAnimationFrame`, línea de activación al 40 % del viewport, última sección forzada al fondo; `aria-current="location"`. Verificado Inicio → Sobre mí → Proyectos → Contacto. Sustituye a `IntersectionObserver`.
+
+## Estado actual
+
+- Fases 0–9 implementadas y verificadas.
+- Hecho: layout, nav, menú móvil, i18n, hero con foto real, «Sobre mí» con fondo, marquesina, proyectos, contacto, responsive, accesibilidad y QA.
+- Checks: `pnpm typecheck`, `pnpm lint`, `pnpm build`, `pnpm assets:check` en verde. (Tests eliminados por simplicidad; scripts `test`/`test:run`/`test:e2e` retirados.)
+- Próximo: fase 10 (formulario real, analítica, dominio, OG, CV y confirmaciones de contenido).
+- Bloqueos: previews de proyectos, analítica, dominio, Open Graph y servicios de fase 10; CV añadido (`TaypicahuanaRenzo_CV.pdf` ES + `TaypicahuanaRenzo_CV_English.pdf` EN); correo/GitHub confirmados.
+- Git: repositorio aún no inicializado; no hay commits.
+
+
+
