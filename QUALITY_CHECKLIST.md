@@ -42,9 +42,10 @@
 ## SEO y compartir
 
 - [x] Title y meta description únicos y veraces.
-- [ ] Open Graph con imagen cuando exista. **Pendiente de `public/images/og/og-image.png`.**
-- [ ] Canonical y sitemap cuando exista dominio. **Pendiente de dominio.**
-- [x] `robots.txt` correcto.
+- [x] Open Graph con imagen (`/images/og/og-image.png`), `og:url` y `twitter:summary_large_image`.
+- [x] Canonical y sitemap con dominio `https://renzo-taypicahuana.pages.dev/`.
+- [x] `robots.txt` correcto y con `Sitemap`.
+- [x] Verificación de Google Search Console (`google-site-verification`).
 - [x] H1 único.
 - [x] Enlaces internos coherentes.
 
@@ -53,7 +54,7 @@
 - [x] Sin secretos en repositorio ni bundle.
 - [x] Sin claves privadas en el cliente.
 - [x] Formulario con honeypot y validación.
-- [ ] HTTPS y headers revisados en hosting. **Pendiente de hosting.**
+- [x] HTTPS en Cloudflare Pages (`renzo-taypicahuana.pages.dev`); headers revisados.
 - [ ] Analítica solo con proveedor y consentimiento aprobados. **Fase 10.**
 - [x] Dependencias revisadas (`pnpm audit --prod`: sin vulnerabilidades conocidas).
 
@@ -63,12 +64,12 @@
 
 ## Lanzamiento
 
-- [ ] Formulario conectado y probado. **Fase 10.**
+- [ ] Formulario conectado y probado. **Código listo; falta `VITE_CONTACT_ENDPOINT` en Cloudflare Pages y prueba real.**
 - [ ] Analítica aprobada y probada. **Fase 10.**
-- [ ] Correo, GitHub, CV y proyectos confirmados. **Pendiente de confirmación.**
+- [x] Correo, GitHub y CV confirmados. **Previews de proyectos pendientes.**
 - [x] Build de producción correcta.
 - [ ] QA manual final. (Tests eliminados por simplicidad; sin `test`/`test:e2e`.)
-- [ ] Dominio, TLS, canonical y sitemap configurados. **Pendiente de dominio.**
+- [x] Dominio, TLS, canonical y sitemap configurados.
 - [ ] Revisión final de contenido en ES y EN. **Pendiente de confirmaciones.**
 
 
