@@ -9,7 +9,7 @@
 - Proyectos en datos separados; timeline curva y artwork generativo cuando no hay preview.
 - Formulario con adaptador; sin éxito simulado. Fase 10a: **Formspree**; endpoint por entorno en `VITE_CONTACT_ENDPOINT` (`.env` no commiteado / Cloudflare Pages, no en repo); POST JSON + `_subject`/`_gotcha`; `ok` solo si servidor acepta; `not-configured` sin endpoint; correo nunca visible.
 - Analítica y envío real del formulario se integran en la fase 10.
-- Testing: Vitest + Testing Library + Playwright.
+- Testing: eliminado por simplicidad (sin Vitest/Playwright activos).
 
 ## Assets entregados
 
@@ -47,8 +47,9 @@
 - Fases 0–9 implementadas y verificadas.
 - Hecho: layout, nav, menú móvil, i18n, hero con foto real, «Sobre mí» con fondo, marquesina, proyectos, contacto, responsive, accesibilidad y QA.
 - Checks: `pnpm typecheck`, `pnpm lint`, `pnpm build`, `pnpm assets:check` en verde. (Tests eliminados por simplicidad; scripts `test`/`test:run`/`test:e2e` retirados.)
-- Próximo: fase 10 (formulario real, analítica, dominio, OG, CV y confirmaciones de contenido).
-- Bloqueos: previews de proyectos, analítica, dominio, Open Graph y servicios de fase 10; CV añadido (`TaypicahuanaRenzo_CV.pdf` ES + `TaypicahuanaRenzo_CV_English.pdf` EN); correo/GitHub confirmados.
+- Próximo: verificar el formulario en producción y decidir analítica; faltan previews de proyectos.
+- Hecho en fase 10: CV conectado, dominio/SEO (`https://renzo-taypicahuana.pages.dev/`), `google-site-verification`, `canonical`, `og:image`, `sitemap.xml` y `robots.txt`.
+- Bloqueos: previews de proyectos, analítica, envío real del formulario y OG a 1200×630.
 - Git: repositorio aún no inicializado; no hay commits.
 
 
