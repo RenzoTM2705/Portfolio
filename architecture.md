@@ -107,7 +107,8 @@ El bloque es decorativo (`aria-hidden="true"`); el `h1` real está en un bloque 
 
 - Campos: nombre, correo y mensaje.
 - Validación en blur y submit; errores con `aria-describedby` y `aria-invalid`; foco en el primer error.
-- Honeypot accesible para bots; sin CAPTCHA por ahora.
+- Honeypot accesible para bots; sin CAPTCHA propio.
+- AJAX y reCAPTCHA: con reCAPTCHA activo en Formspree, el POST JSON responde **403** (`In order to submit via AJAX…`). Solución: desactivar reCAPTCHA en el formulario de Formspree (el honeypot y el filtro de Formspree siguen activos) o enviar la cabecera `X-Formspree-Key` con la custom key.
 - `submitContact()` lee `VITE_CONTACT_ENDPOINT`. Provider-agnostic; fase 10 usa **Formspree**; endpoint por entorno en `VITE_CONTACT_ENDPOINT` (`.env` no commiteado / Cloudflare Pages, no en repo). `POST application/json`, `Accept: application/json`, campos `name/email/message` + `_subject` + `_gotcha`, honeypot `company`. Sin endpoint → `not-configured`. `error` en non-ok/`ok:false`/fallo de red. `ok:true` solo si el servidor acepta. Nunca muestra éxito falso; el correo nunca se renderiza.
 - La integración real se hará en la fase 10.
 

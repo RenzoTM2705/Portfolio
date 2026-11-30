@@ -32,6 +32,7 @@ export const projects: Project[] = [
     status: { es: 'Proyecto personal', en: 'Personal project' },
     tech: ['React', 'TypeScript', 'Tailwind CSS', 'Supabase', 'Vitest'],
     repo: 'https://github.com/RenzoTM2705/FechasVencimiento',
+    image: '/images/projects/fechas-vencimiento.webp',
     visual: 'rings',
   },
   {
@@ -45,6 +46,7 @@ export const projects: Project[] = [
     status: { es: 'En desarrollo', en: 'In progress' },
     tech: ['React', 'TypeScript', 'Tailwind CSS', 'Spring Boot'],
     repo: 'https://github.com/RenzoTM2705/CuentasClaras',
+    image: '/images/projects/cuentas-claras.webp',
     visual: 'ledger',
   },
   {
