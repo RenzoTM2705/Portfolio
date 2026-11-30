@@ -64,9 +64,9 @@
 
 ## Lanzamiento
 
-- [ ] Formulario conectado y probado. **Código listo; falta `VITE_CONTACT_ENDPOINT` en Cloudflare Pages y prueba real.**
+- [ ] Formulario conectado y probado. **Probado localmente: validación OK, envío AJAX con 403 de Formspree por reCAPTCHA. Desactivarlo (o custom key) y repetir.**
 - [ ] Analítica aprobada y probada. **Fase 10.**
-- [x] Correo, GitHub y CV confirmados. **Previews de proyectos pendientes.**
+- [x] Correo, GitHub y CV confirmados. **Previews: 2/4 (faltan Lanza la moneda y NutricionAgent).**
 - [x] Build de producción correcta.
 - [ ] QA manual final. (Tests eliminados por simplicidad; sin `test`/`test:e2e`.)
 - [x] Dominio, TLS, canonical y sitemap configurados.

@@ -7,8 +7,8 @@
 - Hero con dos capas de texto superpuestas y máscaras CSS derivadas del alfa de la foto.
 - La foto y las dos capas de texto comparten centro, proporción y animación de entrada para mantener la máscara alineada.
 - Proyectos en datos separados; timeline curva y artwork generativo cuando no hay preview.
-- Formulario con adaptador; sin éxito simulado. Fase 10a: **Formspree**; endpoint por entorno en `VITE_CONTACT_ENDPOINT` (`.env` no commiteado / Cloudflare Pages, no en repo); POST JSON + `_subject`/`_gotcha`; `ok` solo si servidor acepta; `not-configured` sin endpoint; correo nunca visible.
-- Analítica y envío real del formulario se integran en la fase 10.
+- Formulario con adaptador; sin éxito simulado. Fase 10a: **Formspree**; endpoint por entorno en `VITE_CONTACT_ENDPOINT` (`.env` no commiteado / Cloudflare Pages, no en repo); POST JSON + `_subject`/`_gotcha`; `ok` solo si servidor acepta; `not-configured` sin endpoint; correo nunca visible. **Probado:** validación y error honesto OK; el envío real devuelve **403** porque Formspree tiene reCAPTCHA activo.
+- Analítica pendiente; formulario bloqueado hasta desactivar reCAPTCHA en Formspree o añadir `X-Formspree-Key`.
 - Testing: eliminado por simplicidad (sin Vitest/Playwright activos).
 
 ## Assets entregados
@@ -17,6 +17,7 @@
 - `public/images/hero/blanco-negro.webp`: 572 × 1024, fondo decorativo de «Sobre mí» con opacidad baja y máscara radial.
 - `public/fonts/zoon-hoot/Zoon Hoot.woff2`: fuente display; se referencia como `Zoon%20Hoot.woff2`.
 - La imagen de «Sobre mí» se renderiza con `alt=""` y `aria-hidden` por ser decorativa.
+- `public/images/projects/fechas-vencimiento.webp` y `cuentas-claras.webp`: 2400×1200 (2:1), 43 KB y 73 KB; conectadas en `projects.ts` y verificadas a 375/768/1440 px (`object-fit: cover`, sin overflow). Faltan Lanza la moneda y NutricionAgent.
 
 ## Tipografía
 
