@@ -64,7 +64,14 @@ src/
 - Persistencia en `localStorage` con la clave `renzo.locale`; por defecto `es`.
 - Un script inline en `index.html` fija `document.documentElement.lang` antes del primer paint.
 - No hay componentes duplicados por idioma. Los textos de proyecto son objetos `{ es, en }`.
-- Un test verifica paridad de claves y persistencia.
+- Sin tests: la paridad de claves la garantiza `tsc` mediante el tipo `Dictionary`.
+
+## SEO y dominio
+
+- URL pública: `https://renzo-taypicahuana.pages.dev/` (Cloudflare Pages).
+- `index.html`: `canonical`, `og:url`, `og:image` con dimensiones/alt, `twitter:card=summary_large_image`, `google-site-verification` y `robots`.
+- `public/sitemap.xml` y `public/robots.txt` (con `Sitemap:`) usan esa URL.
+- Si cambia el dominio, actualizar esos valores y el `Sitemap`.
 
 ## Hero y efecto de silueta
 
