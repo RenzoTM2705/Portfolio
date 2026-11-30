@@ -81,22 +81,23 @@
 
 ## Fase 10 — Lanzamiento (bloqueantes de publicación)
 
-- [x] **Formulario (fase 10a):** proveedor **Formspree**; endpoint por entorno en `VITE_CONTACT_ENDPOINT` (`.env` no commiteado / Cloudflare Pages, no en repo); `submitContact` POST JSON `{name,email,message}` + `_subject`/`_gotcha`, `Accept`/`Content-Type: application/json`, honeypot `company`, `not-configured` sin endpoint, `error` en non-ok/`ok:false`/fallo de red, `ok` solo si el servidor acepta; validación + foco; bloqueo mientras procesa; nunca éxito falso. Sin envío real de prueba contra Formspree.
-- [ ] **Formulario:** verificar envío real end-to-end contra Formspree (éxito + error) en producción, anti-spam y `VITE_CONTACT_ENDPOINT` en Cloudflare Pages.
+- [x] **Formulario (fase 10a):** proveedor **Formspree**; endpoint por entorno en `VITE_CONTACT_ENDPOINT` (`.env` no commiteado / Cloudflare Pages, no en repo); `submitContact` POST JSON `{name,email,message}` + `_subject`/`_gotcha`, `Accept`/`Content-Type: application/json`, honeypot `company`, `not-configured` sin endpoint, `error` en non-ok/`ok:false`/fallo de red, `ok` solo si el servidor acepta; validación + foco; bloqueo mientras procesa; nunca éxito falso. Prueba real intentada: 403 por reCAPTCHA (ver línea siguiente).
+- [ ] **Formulario:** prueba real local con `VITE_CONTACT_ENDPOINT`: validación, foco y error honesto OK; el POST AJAX devuelve **403** porque Formspree tiene reCAPTCHA activo. Falta desactivar reCAPTCHA (o añadir `X-Formspree-Key`), configurar el endpoint en Cloudflare Pages y repetir éxito/error.
 - [ ] **Analítica:** decidir proveedor, hosting y consentimiento; implementar eventos.
 - [ ] **Recordatorio:** no publicar con el formulario en estado “no configurado”.
 - [ ] **Recordatorio:** no publicar analítica sin revisar privacidad.
 - [x] **Dominio y SEO:** URL pública `https://renzo-taypicahuana.pages.dev/`; `canonical`, `og:url`, `og:image` (+ dimensiones y alt), `twitter:card=summary_large_image`, `sitemap.xml`, `robots.txt` con `Sitemap` y `google-site-verification` en `index.html`.
 - [x] **CV (fase 10):** `public/cv/TaypicahuanaRenzo_CV.pdf` (ES) + `public/cv/TaypicahuanaRenzo_CV_English.pdf` (EN); referencia en `profile.cv.es/en` → `/cv/...`, `CvLink` `download`, `pnpm assets:check` actualizado; `not-configured` ya no aplica a CV.
-- [ ] Previews reales de proyectos.
+- [ ] Previews reales: 2/4 añadidas (FechasVencimiento y CuentasClaras, 2400×1200 WebP); faltan Lanza la moneda y NutricionAgent.
 - [ ] QA manual final (viewport, teclado, formulario, clipboard).
 - [ ] Build de producción y QA final.
 
 ## Bloqueos actuales
 
 - CV PDF: añadidos; verificar contenido final antes de publicar.
-- Datos y previews de proyectos.
+- Previews de proyectos: faltan Lanza la moneda y NutricionAgent.
 - Proveedor de analítica.
+- Formspree: reCAPTCHA activo bloquea AJAX (403); desactivarlo o usar custom key.
 - Envío real del formulario contra Formspree en producción.
 - OG: la imagen actual mide 1737×750 (~680 KB); ideal 1200×630 y <300 KB.
 
