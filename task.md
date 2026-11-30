@@ -6,7 +6,7 @@
 
 - [x] Auditar la bóveda `Boveda-Obsidian`.
 - [x] Revisar stacks de referencia del entorno.
-- [x] Confirmar stack, carpeta, documentación y testing.
+- [x] Confirmar stack, carpeta, documentación y tooling.
 - [x] Crear documentación inicial.
 - [x] Recibir foto del hero, imagen de «Sobre mí» y fuente Zoon Hoot.
 - [ ] Confirmación final de correo, GitHub, CV y datos de proyectos.
@@ -33,7 +33,7 @@
 - [x] Provider, diccionarios ES/EN y persistencia.
 - [x] Script inline para `lang` inicial.
 - [x] Metadatos traducidos.
-- [x] Test de cambio de idioma y persistencia.
+- [x] Cambio de idioma y persistencia verificados manualmente.
 
 ## Fase 4 — Hero
 
@@ -63,7 +63,7 @@
 - [x] Copiar correo con Clipboard API y fallback.
 - [x] Formulario con labels, validación y estados.
 - [x] Aviso honesto si no hay endpoint.
-- [x] Test de validación y clipboard.
+- [x] Validación y clipboard verificados manualmente.
 
 ## Fase 8 — Responsive
 
@@ -86,7 +86,7 @@
 - [ ] **Analítica:** decidir proveedor, hosting y consentimiento; implementar eventos.
 - [ ] **Recordatorio:** no publicar con el formulario en estado “no configurado”.
 - [ ] **Recordatorio:** no publicar analítica sin revisar privacidad.
-- [ ] Dominio, canonical, sitemap y Open Graph.
+- [x] **Dominio y SEO:** URL pública `https://renzo-taypicahuana.pages.dev/`; `canonical`, `og:url`, `og:image` (+ dimensiones y alt), `twitter:card=summary_large_image`, `sitemap.xml`, `robots.txt` con `Sitemap` y `google-site-verification` en `index.html`.
 - [x] **CV (fase 10):** `public/cv/TaypicahuanaRenzo_CV.pdf` (ES) + `public/cv/TaypicahuanaRenzo_CV_English.pdf` (EN); referencia en `profile.cv.es/en` → `/cv/...`, `CvLink` `download`, `pnpm assets:check` actualizado; `not-configured` ya no aplica a CV.
 - [ ] Previews reales de proyectos.
 - [ ] QA manual final (viewport, teclado, formulario, clipboard).
@@ -96,9 +96,10 @@
 
 - CV PDF: añadidos; verificar contenido final antes de publicar.
 - Datos y previews de proyectos.
-- Proveedor de analítica. (Formulario: Formspree + endpoint confirmado.)
-- Dominio y hosting.
-- Open Graph.
+- Proveedor de analítica.
+- Envío real del formulario contra Formspree en producción.
+- OG: la imagen actual mide 1737×750 (~680 KB); ideal 1200×630 y <300 KB.
+
 
 
 

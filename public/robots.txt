@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-# Sitemap pendiente de dominio definitivo.
+Sitemap: https://renzo-taypicahuana.pages.dev/sitemap.xml
