@@ -77,8 +77,7 @@ export type Dictionary = {
     sending: string
     success: string
     error: string
-    notConfigured: string
-    notConfiguredHint: string
+    rateLimit: string
     honeypot: string
     required: string
     invalidName: string

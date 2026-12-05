@@ -6,7 +6,7 @@ export type ContactPayload = {
 
 export type SubmitResult =
   | { ok: true }
-  | { ok: false; reason: 'not-configured' | 'error' | 'spam' }
+  | { ok: false; reason: 'error' | 'spam' | 'rate-limit' }
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
@@ -49,14 +49,8 @@ export async function submitContact(
     return { ok: false, reason: 'spam' }
   }
 
-  const endpoint = import.meta.env.VITE_CONTACT_ENDPOINT?.trim()
-
-  if (!endpoint) {
-    return { ok: false, reason: 'not-configured' }
-  }
-
   try {
-    const response = await fetch(endpoint, {
+    const response = await fetch('/api/contact', {
       method: 'POST',
       headers: {
         Accept: 'application/json',
@@ -66,32 +60,30 @@ export async function submitContact(
         name: payload.name,
         email: payload.email,
         message: payload.message,
-        // Formspree: asunto para tu bandeja y honeypot nativo (ya filtramos antes).
-        _subject: 'Contacto desde el portfolio de Renzo',
-        _gotcha: '',
+        contact_hp: '',
       }),
     })
+
+    if (response.status === 429) {
+      return { ok: false, reason: 'rate-limit' }
+    }
 
     if (!response.ok) {
       return { ok: false, reason: 'error' }
     }
 
-    // No afirmamos éxito salvo que el servidor lo acepte; si marca `ok:false`, es error.
-    try {
-      const data: unknown = await response.json()
-      if (
-        data !== null &&
-        typeof data === 'object' &&
-        'ok' in data &&
-        (data as { ok?: unknown }).ok === false
-      ) {
-        return { ok: false, reason: 'error' }
-      }
-    } catch {
-      /* respuesta sin JSON válido pero HTTP OK: el servidor aceptó */
+    // Solo afirmamos éxito si el backend lo confirma explícitamente.
+    const data: unknown = await response.json()
+    if (
+      data !== null &&
+      typeof data === 'object' &&
+      'ok' in data &&
+      (data as { ok?: unknown }).ok === true
+    ) {
+      return { ok: true }
     }
 
-    return { ok: true }
+    return { ok: false, reason: 'error' }
   } catch {
     return { ok: false, reason: 'error' }
   }
