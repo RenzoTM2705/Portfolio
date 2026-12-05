@@ -54,7 +54,7 @@
 | RF-01 | Navegación por anclas entre las cuatro secciones | Must | Enlaces nativos, scroll suave, offset correcto y sección activa visible. |
 | RF-02 | Cambio ES/EN sin recarga | Must | Todo el texto cambia, el scroll se conserva y la preferencia persiste. |
 | RF-03 | Hero con efecto de silueta | Must | Relleno fuera de la silueta, contorno sobre ella y foto visible por el interior de las letras. |
-| RF-04 | Marquesina de tecnologías | Must | Se pausa al pasar el puntero o enfocar, funciona con toque y respeta movimiento reducido. |
+| RF-04 | Marquesina de tecnologías | Must | Se pausa al pasar el puntero o con el botón, se arrastra con puntero/tacto, se desplaza con flechas y respeta movimiento reducido. |
 | RF-05 | CV | Should | Descarga si existe el PDF; si no, ofrece solicitud honesta por contacto. |
 | RF-06 | Timeline de proyectos | Must | Orden más reciente primero, tarjetas alternadas en escritorio y columna en móvil. |
 | RF-07 | Copiar correo | Must | Clipboard API con fallback, confirmación visual y `aria-live`. |

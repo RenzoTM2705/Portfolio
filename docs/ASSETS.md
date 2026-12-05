@@ -3,7 +3,7 @@
 ## Logo y favicon
 
 - **Fuente:** `public/Renzo-Logo-R.webp` (583×583, WebP con canal alfa).
-- **Uso:** logo del footer y base de los iconos del sitio.
+- **Uso:** logo del navbar (escritorio, barra móvil y menú móvil) y del footer, y base de los iconos del sitio.
 - **Favicons generados:** `favicon.ico`, `favicon-32x32.png`, `favicon-192x192.png` y `apple-touch-icon.png`.
 - **Fondo:** los favicons llevan fondo oscuro `#020402` con esquinas redondeadas para que la R blanca se vea en cualquier pestaña.
 
