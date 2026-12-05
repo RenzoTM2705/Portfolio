@@ -68,10 +68,11 @@ src/
 
 ## SEO y dominio
 
-- URL pública: `https://renzo-taypicahuana.pages.dev/` (Cloudflare Pages).
-- `index.html`: `canonical`, `og:url`, `og:image` con dimensiones/alt, `twitter:card=summary_large_image`, `google-site-verification` y `robots`.
-- `public/sitemap.xml` y `public/robots.txt` (con `Sitemap:`) usan esa URL.
-- Si cambia el dominio, actualizar esos valores y el `Sitemap`.
+- Despliegue: **Vercel** (framework Vite, salida `dist`, configuración en `vercel.json`).
+- URL pública: se inyecta en build desde `VITE_SITE_URL`; si no existe, Vercel usa `VERCEL_PROJECT_PRODUCTION_URL`. En local cae a `http://localhost:5173`.
+- `index.html`: `canonical`, `og:url`, `og:image` con dimensiones/alt, `twitter:card=summary_large_image`, `google-site-verification` y `robots`. Usa el marcador `%SITE_URL%`, que un plugin de Vite sustituye.
+- `public/sitemap.xml` y `public/robots.txt` (con `Sitemap:`) usan el mismo marcador; el plugin los reescribe en `dist`.
+- Si cambia el dominio, basta con cambiar `VITE_SITE_URL` en Vercel (o el dominio del proyecto).
 
 ## Hero y efecto de silueta
 
@@ -109,8 +110,8 @@ El bloque es decorativo (`aria-hidden="true"`); el `h1` real está en un bloque 
 - Validación en blur y submit; errores con `aria-describedby` y `aria-invalid`; foco en el primer error.
 - Honeypot accesible para bots; sin CAPTCHA propio.
 - AJAX y reCAPTCHA: con reCAPTCHA activo en Formspree, el POST JSON responde **403** (`In order to submit via AJAX…`). Solución: desactivar reCAPTCHA en el formulario de Formspree (el honeypot y el filtro de Formspree siguen activos) o enviar la cabecera `X-Formspree-Key` con la custom key.
-- `submitContact()` lee `VITE_CONTACT_ENDPOINT`. Provider-agnostic; fase 10 usa **Formspree**; endpoint por entorno en `VITE_CONTACT_ENDPOINT` (`.env` no commiteado / Cloudflare Pages, no en repo). `POST application/json`, `Accept: application/json`, campos `name/email/message` + `_subject` + `_gotcha`, honeypot `company`. Sin endpoint → `not-configured`. `error` en non-ok/`ok:false`/fallo de red. `ok:true` solo si el servidor acepta. Nunca muestra éxito falso; el correo nunca se renderiza.
-- La integración real se hará en la fase 10.
+- `submitContact()` lee `VITE_CONTACT_ENDPOINT`. Provider-agnostic; fase 10 usa **Formspree**; endpoint por entorno en `VITE_CONTACT_ENDPOINT` (`.env` no commiteado / Vercel, no en repo). `POST application/json`, `Accept: application/json`, campos `name/email/message` + `_subject` + `_gotcha`, honeypot `company`. Sin endpoint → `not-configured`. `error` en non-ok/`ok:false`/fallo de red. `ok:true` solo si el servidor acepta. Nunca muestra éxito falso; el correo nunca se renderiza.
+- La integración ya está implementada; falta desactivar reCAPTCHA en Formspree y probar el envío real en producción.
 
 ## Analítica
 
