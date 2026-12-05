@@ -81,12 +81,14 @@
 
 ## Fase 10 — Lanzamiento (bloqueantes de publicación)
 
-- [x] **Formulario (fase 10a):** proveedor **Formspree**; endpoint por entorno en `VITE_CONTACT_ENDPOINT` (`.env` no commiteado / Cloudflare Pages, no en repo); `submitContact` POST JSON `{name,email,message}` + `_subject`/`_gotcha`, `Accept`/`Content-Type: application/json`, honeypot `company`, `not-configured` sin endpoint, `error` en non-ok/`ok:false`/fallo de red, `ok` solo si el servidor acepta; validación + foco; bloqueo mientras procesa; nunca éxito falso. Prueba real intentada: 403 por reCAPTCHA (ver línea siguiente).
-- [ ] **Formulario:** prueba real local con `VITE_CONTACT_ENDPOINT`: validación, foco y error honesto OK; el POST AJAX devuelve **403** porque Formspree tiene reCAPTCHA activo. Falta desactivar reCAPTCHA (o añadir `X-Formspree-Key`), configurar el endpoint en Cloudflare Pages y repetir éxito/error.
+- [x] **Formulario (fase 10a):** proveedor **Formspree**; endpoint por entorno en `VITE_CONTACT_ENDPOINT` (`.env` no commiteado / Vercel, no en repo); `submitContact` POST JSON `{name,email,message}` + `_subject`/`_gotcha`, `Accept`/`Content-Type: application/json`, honeypot `company`, `not-configured` sin endpoint, `error` en non-ok/`ok:false`/fallo de red, `ok` solo si el servidor acepta; validación + foco; bloqueo mientras procesa; nunca éxito falso. Prueba real intentada: 403 por reCAPTCHA (ver línea siguiente).
+- [ ] **Formulario:** prueba real local con `VITE_CONTACT_ENDPOINT`: validación, foco y error honesto OK; el POST AJAX devuelve **403** porque Formspree tiene reCAPTCHA activo. Falta desactivar reCAPTCHA (o añadir `X-Formspree-Key`), configurar el endpoint en Vercel y repetir éxito/error.
 - [ ] **Analítica:** decidir proveedor, hosting y consentimiento; implementar eventos.
 - [ ] **Recordatorio:** no publicar con el formulario en estado “no configurado”.
 - [ ] **Recordatorio:** no publicar analítica sin revisar privacidad.
-- [x] **Dominio y SEO:** URL pública `https://renzo-taypicahuana.pages.dev/`; `canonical`, `og:url`, `og:image` (+ dimensiones y alt), `twitter:card=summary_large_image`, `sitemap.xml`, `robots.txt` con `Sitemap` y `google-site-verification` en `index.html`.
+- [x] **Dominio y SEO:** URL inyectada desde `VITE_SITE_URL` o `VERCEL_PROJECT_PRODUCTION_URL`; `canonical`, `og:url`, `og:image` (+ dimensiones y alt), `twitter:card=summary_large_image`, `sitemap.xml` y `robots.txt` con `%SITE_URL%`, y `google-site-verification` en `index.html`.
+- [x] **Despliegue:** migrado de Cloudflare Pages a **Vercel**; `vercel.json` con headers y caché; `VITE_SITE_URL` y `VITE_CONTACT_ENDPOINT` documentadas en `.env.example`.
+- [ ] **Vercel:** crear el proyecto, definir las variables y verificar dominio, canonical y formulario en producción.
 - [x] **CV (fase 10):** `public/cv/TaypicahuanaRenzo_CV.pdf` (ES) + `public/cv/TaypicahuanaRenzo_CV_English.pdf` (EN); referencia en `profile.cv.es/en` → `/cv/...`, `CvLink` `download`, `pnpm assets:check` actualizado; `not-configured` ya no aplica a CV.
 - [ ] Previews reales: 2/4 añadidas (FechasVencimiento y CuentasClaras, 2400×1200 WebP); faltan Lanza la moneda y NutricionAgent.
 - [ ] QA manual final (viewport, teclado, formulario, clipboard).
