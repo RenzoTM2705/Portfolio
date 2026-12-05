@@ -7,8 +7,9 @@
 - Hero con dos capas de texto superpuestas y máscaras CSS derivadas del alfa de la foto.
 - La foto y las dos capas de texto comparten centro, proporción y animación de entrada para mantener la máscara alineada.
 - Proyectos en datos separados; timeline curva y artwork generativo cuando no hay preview.
-- Formulario con adaptador; sin éxito simulado. Fase 10a: **Formspree**; endpoint por entorno en `VITE_CONTACT_ENDPOINT` (`.env` no commiteado / Vercel, no en repo); POST JSON + `_subject`/`_gotcha`; `ok` solo si servidor acepta; `not-configured` sin endpoint; correo nunca visible. **Probado:** validación y error honesto OK; el envío real devuelve **403** porque Formspree tiene reCAPTCHA activo.
-- Analítica pendiente; formulario bloqueado hasta desactivar reCAPTCHA en Formspree o añadir `X-Formspree-Key`.
+- Formulario con backend propio: **Vercel Function** `api/contact.ts` + **Resend** (REST). POST same-origin `/api/contact`; validación cliente/servidor, comprobación de `Origin`, honeypot `contact_hp`, rate limit en memoria (5 envíos por IP cada 10 minutos) y escape de HTML. Secretos solo en Vercel: `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`; sin base de datos y sin Formspree. `ok:true` solo si el backend responde `200`.
+- Analítica pendiente; formulario pendiente de configurar Resend y probar el envío real en producción.
+- Supabase descartado para este caso: añade proyecto, tabla, Edge Function y un proveedor de correo igualmente. Vercel Functions + Resend mantiene un solo despliegue y menos superficie.
 - Testing: eliminado por simplicidad (sin Vitest/Playwright activos).
 
 ## Assets entregados
@@ -49,10 +50,10 @@
 - Fases 0–9 implementadas y verificadas.
 - Hecho: layout, nav, menú móvil, i18n, hero con foto real, «Sobre mí» con fondo, marquesina, proyectos, contacto, responsive, accesibilidad y QA.
 - Checks: `pnpm typecheck`, `pnpm lint`, `pnpm build`, `pnpm assets:check` en verde. (Tests eliminados por simplicidad; scripts `test`/`test:run`/`test:e2e` retirados.)
-- Próximo: verificar el formulario en producción y decidir analítica; faltan previews de proyectos.
-- Hecho en fase 10: CV conectado, SEO (`canonical`, `og:image`, `sitemap.xml` y `robots.txt` con `%SITE_URL%`), `google-site-verification` y despliegue migrado a **Vercel** (`vercel.json`). La URL se inyecta con `VITE_SITE_URL` o `VERCEL_PROJECT_PRODUCTION_URL`.
-- Bloqueos: previews de proyectos, analítica, envío real del formulario y OG a 1200×630.
-- Git: trabajo en `feat/despliegue-actualizado`; commit local, sin push.
+- Próximo: configurar Resend en Vercel, probar el formulario en producción y decidir analítica; faltan previews de proyectos.
+- Hecho en fase 10: CV conectado, SEO (`canonical`, `og:image`, `sitemap.xml` y `robots.txt` con `%SITE_URL%`), `google-site-verification`, despliegue migrado a **Vercel** (`vercel.json`) y backend de contacto (`api/contact.ts` + Resend). La URL se inyecta con `VITE_SITE_URL` o `VERCEL_PROJECT_PRODUCTION_URL`.
+- Bloqueos: previews de proyectos, analítica, configuración de Resend y prueba real del formulario; OG a 1200×630.
+- Git: cambios sin commit en `feat/backend-contacto`; sin push.
 
 
 

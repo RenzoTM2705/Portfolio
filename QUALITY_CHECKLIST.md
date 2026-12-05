@@ -1,7 +1,7 @@
 ﻿# Quality Checklist — Portfolio RENZO
 
-> Marcar solo lo probado. Los ítems sin backend se marcan N/A con motivo.
-> Última revisión: 27 nov 2026 — Chromium, 320/375/390/768/1024/1440/1920 px.
+> Marcar solo lo probado. Los ítems no aplicables se marcan N/A con motivo.
+> Última revisión: 5 dic 2026 — Chromium, 320/375/390/768/1024/1440/1920 px.
 
 ## Funcionalidad
 
@@ -12,7 +12,7 @@
 - [x] Idioma persiste tras recargar.
 - [x] Copiar correo funciona con Clipboard API y fallback.
 - [x] Formulario valida, enfoca el primer error y bloquea el envío mientras procesa.
-- [x] Sin endpoint, el formulario muestra aviso honesto, nunca éxito falso.
+- [x] Si el backend falla, el formulario muestra error honesto y nunca éxito falso.
 - [x] CV descarga si existe; si no, ofrece contacto.
 - [ ] Enlaces de proyectos solo apuntan a destinos reales. **Pendiente de confirmación del usuario.**
 - [x] No hay contenido de prueba ni lorem ipsum visible.
@@ -60,11 +60,14 @@
 
 ## Backend
 
-- [x] N/A: no hay backend, API, base de datos ni autenticación.
+- [x] Backend en Vercel Functions (`api/contact.ts`); sin base de datos ni autenticación.
+- [x] Secretos (`RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`) solo en variables de entorno del servidor.
+- [x] `Origin`, honeypot, rate limit y límites de longitud comprobados.
+- [x] HTML del correo escapado; sin logs de datos personales.
 
 ## Lanzamiento
 
-- [ ] Formulario conectado y probado. **Probado localmente: validación OK, envío AJAX con 403 de Formspree por reCAPTCHA. Desactivarlo (o custom key) y repetir.**
+- [ ] Formulario conectado y probado. **Backend implementado y probado en local; falta configurar Resend en Vercel y repetir el envío real en producción.**
 - [ ] Analítica aprobada y probada. **Fase 10.**
 - [x] Correo, GitHub y CV confirmados. **Previews: 2/4 (faltan Lanza la moneda y NutricionAgent).**
 - [x] Build de producción correcta.

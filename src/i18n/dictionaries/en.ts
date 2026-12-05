@@ -76,9 +76,7 @@ export const en: Dictionary = {
     sending: 'Sending…',
     success: 'Message sent. Thanks for reaching out.',
     error: 'The message could not be sent. Try again or copy the email and write to me.',
-    notConfigured: 'The form is not configured yet. Your message has not been sent.',
-    notConfiguredHint:
-      'In the meantime, copy the email and write to me directly. The real integration will be connected during launch.',
+    rateLimit: 'Too many attempts in a row. Wait a few minutes and try again.',
     honeypot: 'Do not fill this field',
     required: 'Required',
     invalidName: 'Enter your name (at least 2 characters).',
