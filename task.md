@@ -47,7 +47,7 @@
 ## Fase 5 — Sobre mí
 
 - [x] Bio editorial y fondo en blanco y negro con opacidad baja.
-- [x] Marquesina de tecnologías con pausa, touch y control por teclado.
+- [x] Marquesina de tecnologías con pausa, arrastre (ratón/tacto), flechas con foco y respeto a movimiento reducido.
 - [x] Botón CV con estado honesto.
 - [x] Verificar reduced motion.
 
@@ -83,7 +83,7 @@
 
 - [x] **Formulario (fase 10b):** backend propio con **Vercel Function** `api/contact.ts` + **Resend**; POST same-origin `/api/contact`; validación cliente/servidor, comprobación de `Origin`, honeypot `contact_hp`, rate limit 5/10 min por IP y escape de HTML; `ok:true` solo con `200`; `429` → aviso de demasiados intentos; sin Formspree ni `VITE_CONTACT_ENDPOINT`; correo nunca visible.
 - [x] **Backend de contacto:** pruebas manuales de la función: válido, correo inválido, honeypot, método, origen, rate limit y variables ausentes.
-- [ ] **Formulario:** configurar `RESEND_API_KEY`, `CONTACT_TO_EMAIL` y `CONTACT_FROM_EMAIL` en Vercel; probar envío real y error en producción.
+- [x] **Formulario:** variables de Resend configuradas en Vercel y envío real verificado en producción.
 - [ ] **Analítica:** decidir proveedor, hosting y consentimiento; implementar eventos.
 - [ ] **Recordatorio:** no publicar sin las variables de Resend configuradas en Vercel.
 - [ ] **Recordatorio:** no publicar analítica sin revisar privacidad.
