@@ -19,7 +19,7 @@
 
 ## Diseño y responsive
 
-- [x] Estilos con **Tailwind v4 híbrido** (`@tailwindcss/vite`, `@theme`, `@utility`); CSS restante solo máscaras alfa hero + keyframes + marquesina; sin CSS Modules.
+- [x] Estilos con **Tailwind v4 híbrido** (`@tailwindcss/vite`, `@theme`, `@utility`); CSS restante solo máscaras alfa del hero y keyframes; marquesina con `requestAnimationFrame`; sin CSS Modules.
 - [x] Coherencia con la dirección editorial/orgánica.
 - [x] 320, 375, 390, 768, 1024, 1440 y 1920 px revisados.
 - [x] Sin overflow horizontal.
@@ -37,6 +37,7 @@
 - [x] Imágenes informativas con alt; decorativas con alt vacío.
 - [x] No se depende solo del color.
 - [x] `prefers-reduced-motion` respetado.
+- [x] Marquesina de tecnologías: pausa con botón, arrastre con puntero/tacto y flechas con foco; sin avance automático con movimiento reducido.
 - [x] Menú móvil con focus trap, Escape y restauración de foco.
 
 ## SEO y compartir
@@ -67,7 +68,7 @@
 
 ## Lanzamiento
 
-- [ ] Formulario conectado y probado. **Backend implementado y probado en local; falta configurar Resend en Vercel y repetir el envío real en producción.**
+- [x] Formulario conectado y probado en producción con Resend.
 - [ ] Analítica aprobada y probada. **Fase 10.**
 - [x] Correo, GitHub y CV confirmados. **Previews: 2/4 (faltan Lanza la moneda y NutricionAgent).**
 - [x] Build de producción correcta.

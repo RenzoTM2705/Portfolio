@@ -18,8 +18,20 @@ const iconLinkClass =
 const mobileBrandClass =
   'flex min-h-[2.75rem] items-center gap-[0.65rem] text-[0.72rem] font-bold uppercase tracking-[0.12em]'
 
-const mobileBrandMarkClass =
-  'grid size-[2.1rem] place-items-center rounded-full bg-highlight font-body text-[0.9rem] font-extrabold tracking-[-0.03em] text-bg'
+const mobileBrandMarkClass = 'grid size-[2.1rem] place-items-center'
+
+function BrandMark() {
+  return (
+    <img
+      src="/Renzo-Logo-R.webp"
+      alt=""
+      width={583}
+      height={583}
+      className="h-[1.85rem] w-auto"
+      decoding="async"
+    />
+  )
+}
 
 export function FloatingNav() {
   const { t } = useLanguage()
@@ -98,11 +110,11 @@ export function FloatingNav() {
         aria-label={t.nav.label}
       >
         <a
-          className="mr-[0.1rem] grid size-[2.35rem] place-items-center rounded-full bg-highlight font-body text-[0.95rem] font-extrabold leading-none tracking-[-0.03em] text-bg"
+          className="mr-[0.1rem] grid size-[2.35rem] place-items-center rounded-full transition-opacity duration-200 hover:opacity-80"
           href="#inicio"
           aria-label={t.nav.home}
         >
-          R
+          <BrandMark />
         </a>
 
         <ul className="flex items-center gap-[0.05rem]">
@@ -162,7 +174,7 @@ export function FloatingNav() {
       <div className="fixed left-[var(--gutter)] right-[var(--gutter)] top-[0.8rem] z-[var(--z-nav)] hidden items-center justify-between rounded-full border border-line bg-bg/78 py-[0.35rem] pl-[0.5rem] pr-[0.4rem] shadow-[0_18px_50px_rgb(0_0_0_/_24%)] backdrop-blur-[20px] backdrop-saturate-[1.2] max-xl:flex">
         <a className={mobileBrandClass} href="#inicio" aria-label={t.nav.home}>
           <span className={mobileBrandMarkClass} aria-hidden="true">
-            R
+            <BrandMark />
           </span>
           <span aria-live="polite">{currentLabel}</span>
         </a>
@@ -201,7 +213,7 @@ export function FloatingNav() {
           <div className="relative z-[1] flex items-center justify-between pb-6 pt-[0.35rem]">
             <span className={mobileBrandClass}>
               <span className={mobileBrandMarkClass} aria-hidden="true">
-                R
+                <BrandMark />
               </span>
               <span>{t.hero.role}</span>
             </span>

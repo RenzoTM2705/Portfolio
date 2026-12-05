@@ -12,7 +12,7 @@ Portfolio personal de una sola página, construido con React y TypeScript. Prior
 |---|---|---|
 | Build | Vite 8 | Salida estática, HMR y configuración mínima. |
 | UI | React 19 + TypeScript | Estado de idioma, navegación, formulario y timeline. |
-| Estilos | Tailwind v4 (híbrido) + `@theme` | Layout/UI en utilidades; solo máscaras alfa del hero, keyframes y animación de marquesina en CSS. Control total del efecto de silueta, SVG y responsive. |
+| Estilos | Tailwind v4 (híbrido) + `@theme` | Layout/UI en utilidades; CSS solo para máscaras alfa del hero y keyframes; la marquesina se anima con `requestAnimationFrame`. Control total del efecto de silueta, SVG y responsive. |
 | Paquete | pnpm 11 | Lockfile único, coherente con el entorno. |
 | i18n | Contexto propio + diccionarios tipados | Cambio instantáneo sin dependencia externa. |
 | Animación | CSS + `IntersectionObserver` + scroll-spy con `requestAnimationFrame` | Menos JS y mejor rendimiento; scroll-spy determinista. |
@@ -132,15 +132,15 @@ El bloque es decorativo (`aria-hidden="true"`); el `h1` real está en un bloque 
 
 - HTML semántico y un solo `h1`.
 - Foco visible, contraste, labels y `aria-live`. (Sin skip link.)
-- `prefers-reduced-motion` desactiva marquesina, reveals, animaciones del hero y transiciones largas.
-- La marquesina de tecnologías incluye un botón de pausa accesible por teclado.
+- `prefers-reduced-motion` desactiva el avance automático de la marquesina, reveals, animaciones del hero y transiciones largas.
+- La marquesina de tecnologías se pausa al pasar el puntero o con un botón accesible, se arrastra con puntero/tacto y se desplaza con las flechas cuando tiene el foco.
 - La foto del hero tiene alt traducido; la imagen de fondo de «Sobre mí» es decorativa (`alt=""`).
 
 ## Decisiones
 
 | Decisión | Motivo |
 |---|---|
-| Tailwind v4 híbrido | Layout/UI en utilidades Tailwind (`@tailwindcss/vite`, `@theme`, `@utility`); CSS restante solo para máscaras alfa del hero, keyframes y animación de marquesina. Sustituye a CSS Modules. |
+| Tailwind v4 híbrido | Layout/UI en utilidades Tailwind (`@tailwindcss/vite`, `@theme`, `@utility`); CSS restante solo para máscaras alfa del hero y keyframes; la marquesina se anima con `requestAnimationFrame`. Sustituye a CSS Modules. |
 | Sin router | Una sola página con anclas. |
 | i18n propio | Dos idiomas, diccionarios pequeños y control total. |
 | Sin Framer Motion | CSS, `IntersectionObserver` y scroll-spy con `requestAnimationFrame` cubren la coreografía. |
