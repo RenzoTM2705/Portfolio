@@ -14,11 +14,19 @@ export function Footer() {
         <div className="grid grid-cols-[1fr_auto] items-start gap-[clamp(1.5rem,4vw,4rem)] md:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)_auto]">
           <div className="grid gap-[0.65rem]">
             <a
-              className="w-fit font-body text-[clamp(2rem,4vw,3.5rem)] font-extrabold leading-[0.9] tracking-[-0.05em] text-highlight"
+              className="w-fit transition-opacity duration-200 hover:opacity-80"
               href="#inicio"
               aria-label={t.nav.home}
             >
-              RENZO
+              <img
+                src="/Renzo-Logo-R.webp"
+                alt=""
+                width={583}
+                height={583}
+                className="h-[clamp(2.5rem,5vw,4rem)] w-auto"
+                loading="lazy"
+                decoding="async"
+              />
             </a>
 
           </div>
