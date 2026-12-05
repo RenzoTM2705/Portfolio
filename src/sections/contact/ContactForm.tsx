@@ -12,7 +12,7 @@ import {
 import { buttonClass } from '../../components/ui/buttonClasses'
 import { Icon } from '../../components/ui/Icon'
 
-type FormStatus = 'idle' | 'sending' | 'success' | 'error' | 'not-configured'
+type FormStatus = 'idle' | 'sending' | 'success' | 'error' | 'rate-limit'
 
 const EMPTY_VALUES: ContactPayload = { name: '', email: '', message: '' }
 
@@ -89,8 +89,8 @@ export function ContactForm() {
       return
     }
 
-    if (result.reason === 'not-configured') {
-      setStatus('not-configured')
+    if (result.reason === 'rate-limit') {
+      setStatus('rate-limit')
       return
     }
 
@@ -174,13 +174,15 @@ export function ContactForm() {
       </Field>
 
       <div className="absolute -left-[9999px] size-px overflow-hidden" aria-hidden="true">
-        <label htmlFor="company">{t.contact.honeypot}</label>
+        <label htmlFor="contact_hp">{t.contact.honeypot}</label>
         <input
-          id="company"
-          name="company"
+          id="contact_hp"
+          name="contact_hp"
           type="text"
           tabIndex={-1}
           autoComplete="off"
+          data-lpignore="true"
+          data-1p-ignore="true"
           value={honeypot}
           onChange={(event) => setHoneypot(event.target.value)}
         />
@@ -199,16 +201,15 @@ export function ContactForm() {
       </div>
 
       <div className="min-h-[1.4rem]" aria-live="polite">
-        {status === 'not-configured' ? (
-          <div className="grid gap-[0.35rem] rounded-sm border border-line-strong bg-highlight/5 px-4 py-[0.9rem] text-xs leading-[1.55] text-muted [&_strong]:text-sm [&_strong]:text-text">
-            <strong>{t.contact.notConfigured}</strong>
-            <span>{t.contact.notConfiguredHint}</span>
-          </div>
-        ) : null}
-
         {status === 'success' ? (
           <p className="rounded-sm border border-line-strong px-4 py-[0.9rem] text-sm font-[650] text-highlight">
             {t.contact.success}
+          </p>
+        ) : null}
+
+        {status === 'rate-limit' ? (
+          <p className="rounded-sm border border-line-strong px-4 py-[0.9rem] text-sm text-text">
+            {t.contact.rateLimit}
           </p>
         ) : null}
 

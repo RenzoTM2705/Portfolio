@@ -18,8 +18,8 @@
 - **Hero:** composición tipográfica a pantalla completa con efecto de silueta sobre una foto PNG transparente.
 - **Sobre mí:** presentación profesional, marquesina de tecnologías y acceso al CV.
 - **Proyectos:** línea de tiempo curva, alternando lados en escritorio y una columna en móvil.
-- **Contacto:** copia de correo y formulario validado; integración real de envío pendiente de la fase 10.
-- **Fuera de alcance por ahora:** blog, CMS, backend, autenticación, pagos, multi-página, panel de administración.
+- **Contacto:** copia de correo y formulario validado con backend propio (Vercel Functions + Resend).
+- **Fuera de alcance por ahora:** blog, CMS, base de datos, autenticación, pagos, multi-página, panel de administración.
 
 ## Contenido y marca
 
@@ -74,7 +74,7 @@
 
 | Integración | Estado | Fase |
 |---|---|---|
-| Envío del formulario | Pendiente; adaptador con `VITE_CONTACT_ENDPOINT` | 10 |
+| Envío del formulario | Implementado; Vercel Function `/api/contact` + Resend | 10 |
 | Analítica | Pendiente de proveedor, hosting y consentimiento | 10 |
 | GitHub | Enlace externo | 1 |
 | CV | Archivo PDF pendiente | 5 |
@@ -86,7 +86,8 @@
 - [x] Hero con foto real y fuente Zoon Hoot.
 - [ ] Proyectos reales con enlaces verificados y datos confirmados.
 - [ ] CV y correo confirmados.
-- [ ] Formulario y analítica conectados en fase 10.
+- [x] Formulario conectado a backend propio (Vercel Functions + Resend).
+- [ ] Analítica conectada en fase 10.
 - [x] QA, build y documentación actualizados.
 
 ## Preguntas abiertas
@@ -95,4 +96,4 @@
 - [ ] Entregar CV PDF.
 - [ ] Confirmar datos de cada proyecto y añadir previews.
 - [ ] Definir dominio, hosting y proveedor de analítica.
-- [ ] Elegir servicio de envío del formulario.
+- [x] Servicio de envío del formulario: Vercel Functions + Resend.
