@@ -49,7 +49,7 @@ Solo se permiten transparencias y mezclas derivadas de estos colores.
 - **Botones:** rectángulo con radio orgánico, borde de 1px y hover con relleno.
 - **Tarjetas:** superficie casi negra, borde, radio asimétrico y artwork generativo.
 - **Formulario:** inputs con fondo transparente, borde inferior y foco visible.
-- **Marquesina:** dos copias del mismo contenido, animación lineal, pausa accesible.
+- **Marquesina:** dos copias del mismo contenido, avance continuo con `requestAnimationFrame`, pausa accesible, arrastre con puntero/tacto y flechas con foco.
 
 ## Movimiento
 
@@ -58,10 +58,10 @@ Solo se permiten transparencias y mezclas derivadas de estos colores.
 | Hover/foco | 200ms | ease-out |
 | Reveals | 700ms | ease-out |
 | Entrada del hero | 1100ms | cubic-bezier(.22,1,.36,1) |
-| Marquesina | 42s lineal | linear |
+| Marquesina | 60 px/s | lineal |
 | Flecha hero | 2000ms | cubic-bezier(.4,0,.2,1) |
 
-`prefers-reduced-motion: reduce` desactiva marquesina, reveals y desplazamientos.
+`prefers-reduced-motion: reduce` desactiva el avance de la marquesina, los reveals y los desplazamientos; la lista se muestra completa y sin arrastre.
 
 ## Responsive
 

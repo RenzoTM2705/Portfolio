@@ -35,8 +35,6 @@
   --text-3xl--line-height: inherit;
   --text-section--line-height: 1.04;
 
-  --animate-marquee: marquee 42s linear infinite;
-
   --radius-sm: 0.55rem;
   --radius-md: 1rem;
   --radius-lg: 2rem;
@@ -185,12 +183,6 @@
     height: 1px;
     background: currentColor;
     content: '';
-  }
-}
-
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
   }
 }
 
