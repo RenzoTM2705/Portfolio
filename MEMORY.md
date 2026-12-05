@@ -7,8 +7,9 @@
 - Hero con dos capas de texto superpuestas y máscaras CSS derivadas del alfa de la foto.
 - La foto y las dos capas de texto comparten centro, proporción y animación de entrada para mantener la máscara alineada.
 - Proyectos en datos separados; timeline curva y artwork generativo cuando no hay preview.
-- Formulario con adaptador; sin éxito simulado. Fase 10a: **Formspree**; endpoint por entorno en `VITE_CONTACT_ENDPOINT` (`.env` no commiteado / Cloudflare Pages, no en repo); POST JSON + `_subject`/`_gotcha`; `ok` solo si servidor acepta; `not-configured` sin endpoint; correo nunca visible. **Probado:** validación y error honesto OK; el envío real devuelve **403** porque Formspree tiene reCAPTCHA activo.
-- Analítica pendiente; formulario bloqueado hasta desactivar reCAPTCHA en Formspree o añadir `X-Formspree-Key`.
+- Formulario con backend propio: **Vercel Function** `api/contact.ts` + **Resend** (REST). POST same-origin `/api/contact`; validación cliente/servidor, comprobación de `Origin`, honeypot `contact_hp`, rate limit en memoria (5 envíos por IP cada 10 minutos) y escape de HTML. Secretos solo en Vercel: `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`; sin base de datos y sin Formspree. `ok:true` solo si el backend responde `200`.
+- Analítica pendiente; formulario pendiente de configurar Resend y probar el envío real en producción.
+- Supabase descartado para este caso: añade proyecto, tabla, Edge Function y un proveedor de correo igualmente. Vercel Functions + Resend mantiene un solo despliegue y menos superficie.
 - Testing: eliminado por simplicidad (sin Vitest/Playwright activos).
 
 ## Assets entregados
@@ -16,6 +17,7 @@
 - `public/images/hero/foto-hero.webp`: 1672 × 941, alfa real (76 % transparente). Es el LCP del hero.
 - `public/images/hero/blanco-negro.webp`: 572 × 1024, fondo decorativo de «Sobre mí» con opacidad baja y máscara radial.
 - `public/fonts/zoon-hoot/Zoon Hoot.woff2`: fuente display; se referencia como `Zoon%20Hoot.woff2`.
+- `public/Renzo-Logo-R.webp`: 583×583, WebP con alfa; monograma R. Se usa en el footer y como fuente de los favicons (`favicon.ico`, `favicon-32x32.png`, `favicon-192x192.png`, `apple-touch-icon.png`).
 - La imagen de «Sobre mí» se renderiza con `alt=""` y `aria-hidden` por ser decorativa.
 - `public/images/projects/fechas-vencimiento.webp` y `cuentas-claras.webp`: 2400×1200 (2:1), 43 KB y 73 KB; conectadas en `projects.ts` y verificadas a 375/768/1440 px (`object-fit: cover`, sin overflow). Faltan Lanza la moneda y NutricionAgent.
 
@@ -48,10 +50,10 @@
 - Fases 0–9 implementadas y verificadas.
 - Hecho: layout, nav, menú móvil, i18n, hero con foto real, «Sobre mí» con fondo, marquesina, proyectos, contacto, responsive, accesibilidad y QA.
 - Checks: `pnpm typecheck`, `pnpm lint`, `pnpm build`, `pnpm assets:check` en verde. (Tests eliminados por simplicidad; scripts `test`/`test:run`/`test:e2e` retirados.)
-- Próximo: verificar el formulario en producción y decidir analítica; faltan previews de proyectos.
-- Hecho en fase 10: CV conectado, dominio/SEO (`https://renzo-taypicahuana.pages.dev/`), `google-site-verification`, `canonical`, `og:image`, `sitemap.xml` y `robots.txt`.
-- Bloqueos: previews de proyectos, analítica, envío real del formulario y OG a 1200×630.
-- Git: repositorio aún no inicializado; no hay commits.
+- Próximo: configurar Resend en Vercel, probar el formulario en producción y decidir analítica; faltan previews de proyectos.
+- Hecho en fase 10: CV conectado, SEO (`canonical`, `og:image`, `sitemap.xml` y `robots.txt` con `%SITE_URL%`), `google-site-verification`, despliegue migrado a **Vercel** (`vercel.json`) y backend de contacto (`api/contact.ts` + Resend). La URL se inyecta con `VITE_SITE_URL` o `VERCEL_PROJECT_PRODUCTION_URL`.
+- Bloqueos: previews de proyectos, analítica, configuración de Resend y prueba real del formulario; OG a 1200×630.
+- Git: cambios sin commit en `feat/backend-contacto`; sin push.
 
 
 

@@ -4,7 +4,7 @@
 
 ## Propósito
 
-Portfolio personal estático de una sola página, construido con React y TypeScript. Prioriza identidad visual, rendimiento, accesibilidad y contenido bilingüe sin backend.
+Portfolio personal de una sola página, construido con React y TypeScript. Prioriza identidad visual, rendimiento, accesibilidad y contenido bilingüe, con un backend mínimo para el formulario de contacto.
 
 ## Stack
 
@@ -17,9 +17,9 @@ Portfolio personal estático de una sola página, construido con React y TypeScr
 | i18n | Contexto propio + diccionarios tipados | Cambio instantáneo sin dependencia externa. |
 | Animación | CSS + `IntersectionObserver` + scroll-spy con `requestAnimationFrame` | Menos JS y mejor rendimiento; scroll-spy determinista. |
 | Iconos | `simple-icons` + SVG locales | Logos de tecnologías y controles puntuales. |
-| Formulario | Validación propia + adaptador | Sin backend por defecto; no simula éxito. |
+| Formulario | Validación propia + Vercel Function + Resend | Backend same-origin; no simula éxito y no expone el correo. |
 | Tests | Eliminados por simplicidad; `typecheck` + `lint` + `build`. | Sin test scripts. |
-| Hosting | Estático | Pendiente de confirmar. |
+| Hosting | Vercel | Estático + Functions en un solo despliegue. |
 | Analítica | Pendiente | Fase 10, con consentimiento si aplica. |
 
 ## Flujo
@@ -68,10 +68,11 @@ src/
 
 ## SEO y dominio
 
-- URL pública: `https://renzo-taypicahuana.pages.dev/` (Cloudflare Pages).
-- `index.html`: `canonical`, `og:url`, `og:image` con dimensiones/alt, `twitter:card=summary_large_image`, `google-site-verification` y `robots`.
-- `public/sitemap.xml` y `public/robots.txt` (con `Sitemap:`) usan esa URL.
-- Si cambia el dominio, actualizar esos valores y el `Sitemap`.
+- Despliegue: **Vercel** (framework Vite, salida `dist`, configuración en `vercel.json`).
+- URL pública: se inyecta en build desde `VITE_SITE_URL`; si no existe, Vercel usa `VERCEL_PROJECT_PRODUCTION_URL`. En local cae a `http://localhost:5173`.
+- `index.html`: `canonical`, `og:url`, `og:image` con dimensiones/alt, `twitter:card=summary_large_image`, `google-site-verification` y `robots`. Usa el marcador `%SITE_URL%`, que un plugin de Vite sustituye.
+- `public/sitemap.xml` y `public/robots.txt` (con `Sitemap:`) usan el mismo marcador; el plugin los reescribe en `dist`.
+- Si cambia el dominio, basta con cambiar `VITE_SITE_URL` en Vercel (o el dominio del proyecto).
 
 ## Hero y efecto de silueta
 
@@ -103,14 +104,15 @@ El bloque es decorativo (`aria-hidden="true"`); el `h1` real está en un bloque 
 - Previews: si no hay imagen real, se usa artwork generativo decorativo; no se simulan capturas.
 - Enlaces de repo/demo solo si existen.
 
-## Formulario
+## Formulario y backend
 
 - Campos: nombre, correo y mensaje.
 - Validación en blur y submit; errores con `aria-describedby` y `aria-invalid`; foco en el primer error.
-- Honeypot accesible para bots; sin CAPTCHA propio.
-- AJAX y reCAPTCHA: con reCAPTCHA activo en Formspree, el POST JSON responde **403** (`In order to submit via AJAX…`). Solución: desactivar reCAPTCHA en el formulario de Formspree (el honeypot y el filtro de Formspree siguen activos) o enviar la cabecera `X-Formspree-Key` con la custom key.
-- `submitContact()` lee `VITE_CONTACT_ENDPOINT`. Provider-agnostic; fase 10 usa **Formspree**; endpoint por entorno en `VITE_CONTACT_ENDPOINT` (`.env` no commiteado / Cloudflare Pages, no en repo). `POST application/json`, `Accept: application/json`, campos `name/email/message` + `_subject` + `_gotcha`, honeypot `company`. Sin endpoint → `not-configured`. `error` en non-ok/`ok:false`/fallo de red. `ok:true` solo si el servidor acepta. Nunca muestra éxito falso; el correo nunca se renderiza.
-- La integración real se hará en la fase 10.
+- El envío es same-origin: `submitContact()` hace `POST /api/contact` con `{ name, email, message, contact_hp }`. El honeypot `contact_hp` se comprueba también en el cliente.
+- `api/contact.ts` es una **Vercel Function**: valida longitudes y correo, comprueba `Origin`, aplica rate limit en memoria (5 envíos por IP cada 10 minutos), descarta el honeypot y envía con **Resend** (`RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`).
+- No hay endpoint de terceros en el cliente ni correo visible. `ok:true` solo con `200`; `429` muestra el aviso de demasiados intentos; el resto muestra un error genérico.
+- Sin base de datos: el mensaje no se almacena; el correo es el único destino.
+- Detalles de configuración y pruebas en `docs/BACKEND.md`.
 
 ## Analítica
 
@@ -143,7 +145,7 @@ El bloque es decorativo (`aria-hidden="true"`); el `h1` real está en un bloque 
 | i18n propio | Dos idiomas, diccionarios pequeños y control total. |
 | Sin Framer Motion | CSS, `IntersectionObserver` y scroll-spy con `requestAnimationFrame` cubren la coreografía. |
 | SVG con máscaras CSS | Alineación exacta entre foto, relleno y contorno usando el alfa de la foto. |
-| Formulario con adaptador | Evita éxito simulado y permite integrar un servicio después. |
+| Formulario con backend propio | Evita éxito simulado, saca el correo del cliente y elimina el endpoint de terceros. |
 | Sin analítica todavía | Requiere decisión de proveedor y privacidad. |
 
 

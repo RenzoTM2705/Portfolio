@@ -76,10 +76,8 @@ export const es: Dictionary = {
     sending: 'Enviando…',
     success: 'Mensaje enviado. Gracias por escribir.',
     error: 'No se pudo enviar el mensaje. Inténtalo de nuevo o copia el correo y escríbeme.',
-    notConfigured:
-      'El envío del formulario todavía no está configurado. Tu mensaje no se ha enviado.',
-    notConfiguredHint:
-      'Mientras tanto, puedes copiar el correo y escribirme directamente. La integración real se conectará en la fase de lanzamiento.',
+    rateLimit:
+      'Demasiados intentos seguidos. Espera unos minutos y vuelve a intentarlo.',
     honeypot: 'No rellenar este campo',
     required: 'Obligatorio',
     invalidName: 'Escribe tu nombre (mínimo 2 caracteres).',
