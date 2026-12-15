@@ -34,7 +34,7 @@
 - Sin etiquetas sobre los titulares ni numeración («Proyecto 01»); cabecera = línea fina + titular + entradilla opcional.
 - «Sobre mí»: bio + lista de datos (`dl`) con separadores, sin cajas ni viñetas brillantes.
 - Proyectos: lista editorial (miniatura 16:10 + texto), sin timeline curva ni artwork generativo. Tecnologías en texto plano.
-- Miniaturas: `<slug>.webp` 1600×1000 + `<slug>-800.webp`, `srcset`, `width/height` y `aspect-ratio`. Sin captura → hueco punteado «Captura pendiente» (NutricionAgent).
+- Miniaturas: `<slug>.webp` 1600×1000 + `<slug>-800.webp`, `srcset`, `width/height` y `aspect-ratio`. Sin captura → hueco punteado «Captura pendiente». Hoy todos los proyectos tienen captura.
 - Proyectos añadidos: MySound (Tauri) y Sneaker landing (demo en Vercel).
 - Orden de proyectos por importancia, no por fecha: MySound y NutricionAgent arriba; después FechasVencimiento, CuentasClaras y Sneaker landing; Lanza la moneda siempre al final hasta que haya un proyecto mejor que la sustituya.
 
@@ -61,7 +61,7 @@
 - Fases 0–9 implementadas y verificadas.
 - Hecho: layout, nav, menú móvil, i18n, hero con foto real, «Sobre mí» con fondo, marquesina, proyectos, contacto, responsive, accesibilidad y QA.
 - Checks: `pnpm typecheck`, `pnpm lint`, `pnpm test:run`, `pnpm test:e2e`, `pnpm build` y `pnpm assets:check` en verde.
-- Próximo: decidir analítica; captura de NutricionAgent; configurar Upstash en Vercel.
+- Próximo: decidir analítica; configurar Upstash en Vercel.
 - Hecho en fase 10: CV conectado, SEO (`canonical`, `og:image`, `sitemap.xml` y `robots.txt` con `%SITE_URL%`), `google-site-verification`, despliegue migrado a **Vercel** (`vercel.json`) y backend de contacto (`api/contact.ts` + Resend). La URL se inyecta con `VITE_SITE_URL` o `VERCEL_PROJECT_PRODUCTION_URL`.
 - Bloqueos: analítica. Formulario verificado en producción con Resend. OG ya a 1200×630 (47 KB).
 - Git: trabajo en ramas `feat/*` y `fix/*` desde `develop`, con PR hacia `develop`.
