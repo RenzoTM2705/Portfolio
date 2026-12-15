@@ -26,11 +26,7 @@ export const es: Dictionary = {
     scroll: 'Desplázate hacia abajo',
   },
   about: {
-    eyebrow: 'Sobre mí',
-    title: 'Código con criterio visual.',
-    lead:
-      'Trabajo en la intersección entre el diseño y la ingeniería: la parte donde una interfaz deja de verse bien y empieza a sentirse bien.',
-    statement: 'Diseño con intención, construyo con criterio.',
+    title: 'Hola, soy Renzo.',
     focusLabel: 'Enfoque',
     stackLabel: 'Stack habitual',
     stackValue: 'React · TypeScript · CSS · Vite · Supabase',
@@ -43,23 +39,21 @@ export const es: Dictionary = {
     techResume: 'Reanudar animación',
   },
   projects: {
-    eyebrow: 'Proyectos',
-    title: 'Trabajo seleccionado.',
+    title: 'Proyectos',
     intro:
-      'Una selección de proyectos reales. Cada uno explora un problema distinto: datos, visualización, interacción o herramientas personales.',
+      'Lo que he construido últimamente, del más reciente al más antiguo. Todos tienen el código abierto en GitHub.',
     repo: 'Ver repositorio',
     demo: 'Ver demo',
-    index: 'Proyecto',
     year: 'Año',
     tech: 'Tecnologías',
     status: 'Estado',
-    previewPending: 'Preview pendiente',
+    previewPending: 'Captura pendiente',
+    screenshot: 'Captura de',
   },
   contact: {
-    eyebrow: 'Contacto',
     title: 'Hablemos.',
     intro:
-      'Si tienes un proyecto, una vacante o una idea que merece una buena interfaz, escríbeme. Leo todo.',
+      '¿Tienes un proyecto, una vacante o una pregunta? Escríbeme por el formulario o copia mi correo; respondo a todos los mensajes.',
     emailLabel: 'Correo',
     copy: 'Copiar correo',
     copied: 'Correo copiado',

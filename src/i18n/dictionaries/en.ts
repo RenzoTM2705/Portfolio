@@ -26,11 +26,7 @@ export const en: Dictionary = {
     scroll: 'Scroll down',
   },
   about: {
-    eyebrow: 'About',
-    title: 'Code with a visual point of view.',
-    lead:
-      'I work where design meets engineering: the point where an interface stops looking good and starts feeling right.',
-    statement: 'Design with intent, build with judgment.',
+    title: "Hi, I'm Renzo.",
     focusLabel: 'Focus',
     stackLabel: 'Usual stack',
     stackValue: 'React · TypeScript · CSS · Vite · Supabase',
@@ -43,23 +39,21 @@ export const en: Dictionary = {
     techResume: 'Resume animation',
   },
   projects: {
-    eyebrow: 'Projects',
-    title: 'Selected work.',
+    title: 'Projects',
     intro:
-      'A selection of real projects. Each one explores a different problem: data, visualization, interaction or personal tools.',
+      "What I've been building lately, newest first. All of them have their source code on GitHub.",
     repo: 'View repository',
     demo: 'View demo',
-    index: 'Project',
     year: 'Year',
     tech: 'Technologies',
     status: 'Status',
-    previewPending: 'Preview pending',
+    previewPending: 'Screenshot coming soon',
+    screenshot: 'Screenshot of',
   },
   contact: {
-    eyebrow: 'Contact',
     title: "Let's talk.",
     intro:
-      'If you have a project, a role or an idea that deserves a good interface, write to me. I read everything.',
+      'Got a project, a role or a question? Use the form or copy my email; I reply to every message.',
     emailLabel: 'Email',
     copy: 'Copy email',
     copied: 'Email copied',

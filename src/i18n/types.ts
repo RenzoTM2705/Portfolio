@@ -1,4 +1,4 @@
-﻿export type Locale = 'es' | 'en'
+export type Locale = 'es' | 'en'
 
 export type LocalizedText = {
   es: string
@@ -30,10 +30,7 @@ export type Dictionary = {
     scroll: string
   }
   about: {
-    eyebrow: string
     title: string
-    lead: string
-    statement: string
     focusLabel: string
     stackLabel: string
     stackValue: string
@@ -46,19 +43,17 @@ export type Dictionary = {
     techResume: string
   }
   projects: {
-    eyebrow: string
     title: string
     intro: string
     repo: string
     demo: string
-    index: string
     year: string
     tech: string
     status: string
     previewPending: string
+    screenshot: string
   }
   contact: {
-    eyebrow: string
     title: string
     intro: string
     emailLabel: string

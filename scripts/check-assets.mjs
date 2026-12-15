@@ -8,14 +8,15 @@ const assets = [
   ['Fuente Zoon Hoot', ['public/fonts/zoon-hoot/Zoon Hoot.woff2']],
   ['CV ES', ['public/cv/TaypicahuanaRenzo_CV.pdf']],
   ['CV EN', ['public/cv/TaypicahuanaRenzo_CV_English.pdf']],
-  ['Open Graph', ['public/images/og/og-image.png']],
+  ['Open Graph', ['public/images/og/og-image.jpg']],
   ['Logo', ['public/Renzo-Logo-R.webp']],
   ['Favicon', ['public/favicon.ico']],
   ['Apple touch icon', ['public/apple-touch-icon.png']],
-  ['Preview FechasVencimiento', ['public/images/projects/fechas-vencimiento.webp', 'public/images/projects/fechas-vencimiento.png']],
-  ['Preview CuentasClaras', ['public/images/projects/cuentas-claras.webp', 'public/images/projects/cuentas-claras.png']],
-  ['Preview Lanza la moneda', ['public/images/projects/lanza-la-moneda.webp', 'public/images/projects/lanza-la-moneda.png']],
-  ['Preview NutricionAgent', ['public/images/projects/nutricion-agent.webp', 'public/images/projects/nutricion-agent.png']],
+  ...['mysound', 'sneaker-landing', 'fechas-vencimiento', 'cuentas-claras', 'lanza-la-moneda'].flatMap((slug) => [
+    [`Miniatura ${slug}`, [`public/images/projects/${slug}.webp`]],
+    [`Miniatura ${slug} (800)`, [`public/images/projects/${slug}-800.webp`]],
+  ]),
+  ['Miniatura NutricionAgent (opcional, hay fallback)', ['public/images/projects/nutricion-agent.webp']],
 ]
 
 let missing = 0

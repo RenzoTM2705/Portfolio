@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto'
+
 type ApiRequest = {
   method?: string
   headers: Record<string, string | string[] | undefined>
@@ -27,6 +29,9 @@ const RATE_WINDOW_MS = 10 * 60 * 1000
 const MAX_RATE_KEYS = 5000
 const DEFAULT_FROM = 'Portfolio RENZO <onboarding@resend.dev>'
 
+const RATE_WINDOW_SECONDS = RATE_WINDOW_MS / 1000
+
+// Respaldo en memoria: solo cuenta dentro de una instancia de la función.
 const attempts = new Map<string, number[]>()
 
 function firstHeader(value: string | string[] | undefined): string | undefined {
@@ -38,7 +43,7 @@ function clientIp(req: ApiRequest): string {
   return forwarded?.split(',')[0]?.trim() || firstHeader(req.headers['x-real-ip']) || 'unknown'
 }
 
-function isRateLimited(ip: string): boolean {
+function isRateLimitedInMemory(ip: string): boolean {
   const now = Date.now()
   const recent = (attempts.get(ip) ?? []).filter((time) => now - time < RATE_WINDOW_MS)
 
@@ -58,6 +63,59 @@ function isRateLimited(ip: string): boolean {
   }
 
   return false
+}
+
+/**
+ * Credenciales REST de Redis (Upstash). Vercel Marketplace las expone como
+ * `KV_REST_API_*`; Upstash directo, como `UPSTASH_REDIS_REST_*`.
+ */
+function redisConfig(): { url: string; token: string } | null {
+  const url = (process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL)?.trim()
+  const token = (process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN)?.trim()
+  return url && token ? { url: url.replace(/\/+$/, ''), token } : null
+}
+
+/**
+ * Ventana fija compartida entre instancias: INCR + EXPIRE NX en una sola llamada.
+ * La IP se guarda como hash para no almacenar datos personales en claro.
+ * Devuelve `null` si Redis no está configurado o falla, para usar el respaldo.
+ */
+async function isRateLimitedInRedis(ip: string): Promise<boolean | null> {
+  const config = redisConfig()
+  if (!config) return null
+
+  const key = `contact:rl:${createHash('sha256').update(ip).digest('hex').slice(0, 32)}`
+
+  try {
+    const response = await fetch(`${config.url}/pipeline`, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${config.token}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify([
+        ['INCR', key],
+        ['EXPIRE', key, RATE_WINDOW_SECONDS, 'NX'],
+      ]),
+    })
+
+    if (!response.ok) {
+      console.error(`contact: Redis respondió ${response.status}`)
+      return null
+    }
+
+    const [incr] = (await response.json()) as Array<{ result?: unknown }>
+    const count = Number(incr?.result)
+    return Number.isFinite(count) ? count > RATE_LIMIT : null
+  } catch {
+    console.error('contact: fallo de red al llamar a Redis')
+    return null
+  }
+}
+
+async function isRateLimited(ip: string): Promise<boolean> {
+  const shared = await isRateLimitedInRedis(ip)
+  return shared ?? isRateLimitedInMemory(ip)
 }
 
 function normalizeOrigin(value: string | undefined): string | null {
@@ -88,8 +146,10 @@ function allowedOrigins(): Set<string> {
   )
 }
 
-function isAllowedOrigin(origin: string | undefined): boolean {
-  if (!origin) return true
+export function isAllowedOrigin(origin: string | undefined): boolean {
+  // Los navegadores siempre envían `Origin` en un POST con fetch; si falta,
+  // la petición no viene del formulario (curl, scripts) y se rechaza.
+  if (!origin) return false
 
   const normalized = normalizeOrigin(origin)
   if (!normalized) return false
@@ -187,7 +247,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse): Promis
     return
   }
 
-  if (isRateLimited(clientIp(req))) {
+  if (await isRateLimited(clientIp(req))) {
     reply(res, 429, { ok: false, error: 'rate-limit' })
     return
   }

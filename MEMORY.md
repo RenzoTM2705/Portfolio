@@ -10,7 +10,9 @@
 - Formulario con backend propio: **Vercel Function** `api/contact.ts` + **Resend** (REST). POST same-origin `/api/contact`; validación cliente/servidor, comprobación de `Origin`, honeypot `contact_hp`, rate limit en memoria (5 envíos por IP cada 10 minutos) y escape de HTML. Secretos solo en Vercel: `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`; sin base de datos y sin Formspree. `ok:true` solo si el backend responde `200`.
 - Analítica pendiente; formulario pendiente de configurar Resend y probar el envío real en producción.
 - Supabase descartado para este caso: añade proyecto, tabla, Edge Function y un proveedor de correo igualmente. Vercel Functions + Resend mantiene un solo despliegue y menos superficie.
-- Testing: eliminado por simplicidad (sin Vitest/Playwright activos).
+- Testing: Vitest (unitarias en `tests/unit`) + Playwright (E2E en `tests/e2e`, escritorio y móvil, API simulada) + CI en GitHub Actions.
+- Seguridad: CSP estricta en `vercel.json` con hash del script inline de idioma (en una sola línea); `scripts/check-csp.mjs` hace fallar el build si no coincide. `/api/contact` exige `Origin` y usa Redis de Upstash para el límite si está configurado.
+- Documentación de cambios (commits, PR, docs) en español.
 
 ## Assets entregados
 
@@ -26,6 +28,14 @@
 - **Zoon Hoot solo para la palabra `RENZO` del hero** (`--font-display`). Todo lo demás usa Manrope (`--font-body`): titulares de sección, nombres de proyecto, menú (móvil incluido), navegación, cuerpo, correo y formulario.
 - Tracking hero `0.02em` (desktop y móvil). Tamaño hero `font-size: min(var(--hero-word-cap, 22rem), calc(100cqi / var(--hero-word-fit, 3.85)))` con `container-type: inline-size`, `line-height: 0.8`, margen interno y `overflow: clip` en el hero; ninguna letra se recorta en ningún ancho/alto y no hay overflow horizontal. Escritorio centrado; móvil (≤760px) texto arriba. Sin meta superior/inferior. Flecha `.scrollIndicator` con `arrowBounce` y navegación a `#sobre-mi`.
 - Titulares de sección: token `--text-section` (`clamp(2.2rem, 1.5rem + 3vw, 4.1rem)`), tracking `-0.03em`.
+
+## Secciones tras el hero (diciembre 2026)
+
+- Sin etiquetas sobre los titulares ni numeración («Proyecto 01»); cabecera = línea fina + titular + entradilla opcional.
+- «Sobre mí»: bio + lista de datos (`dl`) con separadores, sin cajas ni viñetas brillantes.
+- Proyectos: lista editorial (miniatura 16:10 + texto), sin timeline curva ni artwork generativo. Tecnologías en texto plano.
+- Miniaturas: `<slug>.webp` 1600×1000 + `<slug>-800.webp`, `srcset`, `width/height` y `aspect-ratio`. Sin captura → hueco punteado «Captura pendiente» (NutricionAgent).
+- Proyectos añadidos: MySound (Tauri) y Sneaker landing (demo en Vercel).
 
 ## Restricciones vigentes
 
@@ -49,11 +59,11 @@
 
 - Fases 0–9 implementadas y verificadas.
 - Hecho: layout, nav, menú móvil, i18n, hero con foto real, «Sobre mí» con fondo, marquesina, proyectos, contacto, responsive, accesibilidad y QA.
-- Checks: `pnpm typecheck`, `pnpm lint`, `pnpm build`, `pnpm assets:check` en verde. (Tests eliminados por simplicidad; scripts `test`/`test:run`/`test:e2e` retirados.)
-- Próximo: decidir analítica; faltan previews de proyectos.
+- Checks: `pnpm typecheck`, `pnpm lint`, `pnpm test:run`, `pnpm test:e2e`, `pnpm build` y `pnpm assets:check` en verde.
+- Próximo: decidir analítica; captura de NutricionAgent; configurar Upstash en Vercel.
 - Hecho en fase 10: CV conectado, SEO (`canonical`, `og:image`, `sitemap.xml` y `robots.txt` con `%SITE_URL%`), `google-site-verification`, despliegue migrado a **Vercel** (`vercel.json`) y backend de contacto (`api/contact.ts` + Resend). La URL se inyecta con `VITE_SITE_URL` o `VERCEL_PROJECT_PRODUCTION_URL`.
-- Bloqueos: previews de proyectos, analítica y OG a 1200×630. Formulario verificado en producción con Resend.
-- Git: cambios sin commit en `feat/logo-navbar`; sin push.
+- Bloqueos: analítica. Formulario verificado en producción con Resend. OG ya a 1200×630 (47 KB).
+- Git: trabajo en ramas `feat/*` y `fix/*` desde `develop`, con PR hacia `develop`.
 
 
 
