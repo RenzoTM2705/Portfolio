@@ -63,7 +63,8 @@ No inventes scripts. Usa pnpm y el lockfile existente.
 
 ## Git
 
-- Conventional Commits en inglés: `feat:`, `fix:`, `docs:`, `test:`, `chore:`.
+- Conventional Commits con el texto en español: `feat:`, `fix:`, `docs:`, `test:`, `chore:`.
+- Títulos y descripciones de PR, y toda la documentación de cambios, en español.
 - No hagas commit, push, merge ni deploy sin solicitud explícita.
 - No reescribas historial compartido.
 - No incluyas `.env`, credenciales ni artefactos innecesarios.
