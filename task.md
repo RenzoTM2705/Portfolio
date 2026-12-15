@@ -16,7 +16,7 @@
 - [x] Crear proyecto Vite + React + TypeScript en `E:\Proyectos\Portfolio`.
 - [x] Instalar dependencias aprobadas.
 - [x] Migración a **Tailwind v4 híbrido** (aprobada): Tailwind v4.3.5 + `@tailwindcss/vite` 4.3.5; `src/styles/index.css` con `@import "tailwindcss"`, `@theme`, `@utility`, base; layout/UI en utilidades; máscaras alfa + keyframes del hero en `src/sections/hero/Hero.module.css` y `@keyframes marquee`/`panelIn` + `@utility` en `src/styles/index.css`; demás CSS Modules retirados.
-- [x] Configurar tooling. (Tests eliminados por simplicidad.)
+- [x] Configurar tooling. Pruebas: Vitest + Playwright + CI.
 - [x] Configurar scripts `typecheck`, `lint`, `build`, `assets:check`.
 - [x] Verificar `pnpm build`, `pnpm lint`, `pnpm typecheck`.
 
@@ -91,7 +91,9 @@
 - [x] **Despliegue:** migrado de Cloudflare Pages a **Vercel**; `vercel.json` con headers y caché; `VITE_SITE_URL`, `RESEND_API_KEY`, `CONTACT_TO_EMAIL` y `CONTACT_FROM_EMAIL` documentadas en `.env.example`.
 - [ ] **Vercel:** crear el proyecto, definir las variables y verificar dominio, canonical y formulario en producción.
 - [x] **CV (fase 10):** `public/cv/TaypicahuanaRenzo_CV.pdf` (ES) + `public/cv/TaypicahuanaRenzo_CV_English.pdf` (EN); referencia en `profile.cv.es/en` → `/cv/...`, `CvLink` `download`, `pnpm assets:check` actualizado; el formulario ya no usa el estado `not-configured`.
-- [ ] Previews reales: 2/4 añadidas (FechasVencimiento y CuentasClaras, 2400×1200 WebP); faltan Lanza la moneda y NutricionAgent.
+- [x] Miniaturas reales 16:10 (1600/800 WebP): MySound, Sneaker landing, FechasVencimiento, CuentasClaras y Lanza la moneda. Falta NutricionAgent (hueco «Captura pendiente»).
+- [x] Correcciones de QA: `Origin` obligatorio, límite global con Upstash (opcional), CSP, caché de imágenes, preload del hero, OG 1200×630, pruebas y CI.
+- [ ] Configurar Upstash (Vercel Marketplace) para el límite global del formulario.
 - [ ] QA manual final (viewport, teclado, formulario, clipboard).
 - [ ] Build de producción y QA final.
 
@@ -102,7 +104,7 @@
 - Proveedor de analítica.
 - Resend: crear la API key y configurar `RESEND_API_KEY`, `CONTACT_TO_EMAIL` y `CONTACT_FROM_EMAIL` en Vercel.
 - Envío real del formulario contra el backend en producción.
-- OG: la imagen actual mide 1737×750 (~680 KB); ideal 1200×630 y <300 KB.
+- Captura de NutricionAgent.
 
 
 

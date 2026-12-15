@@ -38,14 +38,14 @@
 ## Previews de proyectos
 
 - **Ruta:** `public/images/projects/<slug>.png`
-- **Slugs:** `fechas-vencimiento`, `cuentas-claras`, `lanza-la-moneda`, `nutricion-agent`.
-- Si no hay preview, se muestra un artwork generativo decorativo; no se simula una captura.
+- **Slugs con captura:** `mysound`, `sneaker-landing`, `fechas-vencimiento`, `cuentas-claras`, `lanza-la-moneda`. Detalles en `public/images/projects/README.md`.
+- Si no hay captura (hoy, `nutricion-agent`), se muestra un hueco punteado con «Captura pendiente»; no se simula una captura.
 
 ## Open Graph
 
-- **Ruta:** `public/images/og/og-image.png`
-- **Tamaño:** 1200 × 630 px.
-- Pendiente de diseño y dominio.
+- **Ruta:** `public/images/og/og-image.jpg`
+- **Tamaño:** 1200 × 630 px, JPEG progresivo, 47 KB.
+- Recorte del hero con el nombre completo dentro de la zona segura.
 
 ## Correo y GitHub
 

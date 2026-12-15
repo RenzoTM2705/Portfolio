@@ -22,6 +22,7 @@ Configúralas en Vercel → **Project → Settings → Environment Variables** p
 | `CONTACT_TO_EMAIL` | Servidor | Sí | Correo que recibe los mensajes. |
 | `CONTACT_FROM_EMAIL` | Servidor | No | Remitente verificado. Por defecto: `Portfolio RENZO <onboarding@resend.dev>`. |
 | `CONTACT_ALLOWED_ORIGINS` | Servidor | No | Orígenes extra separados por coma (dominio propio, previews). |
+| `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | Servidor | No (recomendado) | Redis de Upstash para el límite de envíos global. También vale `KV_REST_API_URL` / `KV_REST_API_TOKEN`. |
 | `VITE_SITE_URL` | Público | No | URL pública sin barra final. Si falta, se usa `VERCEL_PROJECT_PRODUCTION_URL`. |
 
 `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` y `CONTACT_ALLOWED_ORIGINS` **no** llevan el prefijo `VITE_`: no se exponen al navegador.
@@ -45,8 +46,8 @@ Con `onboarding@resend.dev` solo puedes enviar al correo de la cuenta de Resend.
 ## Seguridad y anti-spam
 
 - Honeypot `contact_hp`: si llega relleno, el backend responde `200` sin enviar nada. Se usa un nombre que los gestores de contraseñas no autocompletan y se ignoran LastPass/1Password.
-- Comprobación de `Origin`: solo acepta el dominio del sitio, el dominio de producción de Vercel y los despliegues de preview. `CONTACT_ALLOWED_ORIGINS` permite añadir orígenes.
-- Límite de 5 envíos por IP cada 10 minutos. Es un límite en memoria por instancia: suficiente para un portfolio, pero no es global. Si necesitas un límite estricto, añade Upstash Redis o Vercel KV.
+- Comprobación de `Origin`: es obligatoria (sin ella responde `403`, porque los navegadores siempre la envían en un POST) y solo acepta el dominio del sitio, el dominio de producción de Vercel y los despliegues de preview. `CONTACT_ALLOWED_ORIGINS` permite añadir orígenes.
+- Límite de 5 envíos por IP cada 10 minutos. Si existen `UPSTASH_REDIS_REST_URL` y `UPSTASH_REDIS_REST_TOKEN` (o `KV_REST_API_URL` y `KV_REST_API_TOKEN`, que crea Vercel Marketplace al instalar Upstash), el contador se guarda en Redis y es global entre instancias; la IP se guarda como hash SHA-256. Sin esas variables, o si Redis falla, se usa un límite en memoria por instancia.
 - Límites de longitud: nombre 100, correo 200, mensaje 5000 caracteres; cuerpo máximo 20 KB.
 - El HTML del correo escapa el contenido del visitante.
 - No se registran en consola el mensaje ni el correo del visitante.
