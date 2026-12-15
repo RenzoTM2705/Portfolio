@@ -71,12 +71,13 @@ export const projects: Project[] = [
     name: 'NutricionAgent',
     year: '2026',
     description: {
-      es: 'Asistente nutricional local con IA vía Ollama, memoria en Markdown y cálculos deterministas en Python. Los datos del usuario permanecen en su máquina.',
-      en: 'A local nutrition assistant powered by AI via Ollama, Markdown memory and deterministic Python calculations. User data stays on the machine.',
+      es: 'Asistente nutricional de escritorio con IA local (Ollama) o una API compatible con OpenAI. Registra comidas, calcula macros, TDEE y balance energético en Python, no en el modelo, y guarda la memoria en Markdown en la propia máquina. Busca valores nutricionales en USDA y Open Food Facts.',
+      en: 'A desktop nutrition assistant with local AI (Ollama) or an OpenAI-compatible API. It logs meals and computes macros, TDEE and energy balance in Python rather than in the model, keeping its Markdown memory on the machine. Nutrition values come from USDA and Open Food Facts.',
     },
     status: { es: 'En desarrollo', en: 'In progress' },
-    tech: ['Python', 'Ollama', 'Markdown', 'Pytest'],
+    tech: ['Python', 'React', 'Tailwind CSS', 'pywebview', 'Ollama'],
     repo: 'https://github.com/RenzoTM2705/NutricionAgent',
+    image: thumbnail('nutricion-agent', 'center top'),
   },
   {
     slug: 'fechas-vencimiento',

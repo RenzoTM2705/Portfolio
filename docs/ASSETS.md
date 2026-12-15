@@ -38,8 +38,8 @@
 ## Previews de proyectos
 
 - **Ruta:** `src/assets/projects/<slug>.webp` y `<slug>-800.webp` (Vite les añade un hash en el build).
-- **Slugs con captura:** `mysound`, `sneaker-landing`, `fechas-vencimiento`, `cuentas-claras`, `lanza-la-moneda`. Detalles en `src/assets/projects/README.md`.
-- Si no hay captura (hoy, `nutricion-agent`), se muestra un hueco punteado con «Captura pendiente»; no se simula una captura.
+- **Slugs con captura:** `mysound`, `nutricion-agent`, `sneaker-landing`, `fechas-vencimiento`, `cuentas-claras`, `lanza-la-moneda`. Detalles en `src/assets/projects/README.md`.
+- Si un proyecto no tiene captura, se muestra un hueco punteado con «Captura pendiente»; no se simula una captura.
 
 ## Open Graph
 
