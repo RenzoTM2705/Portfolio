@@ -41,7 +41,7 @@ export const en: Dictionary = {
   projects: {
     title: 'Projects',
     intro:
-      "What I've been building lately, newest first. All of them have their source code on GitHub.",
+      "A selection of what I've built, most important first. All of them have their source code on GitHub.",
     repo: 'View repository',
     demo: 'View demo',
     year: 'Year',

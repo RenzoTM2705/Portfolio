@@ -41,7 +41,7 @@ export const es: Dictionary = {
   projects: {
     title: 'Proyectos',
     intro:
-      'Lo que he construido últimamente, del más reciente al más antiguo. Todos tienen el código abierto en GitHub.',
+      'Una selección de lo que he construido, empezando por lo más importante. Todos tienen el código abierto en GitHub.',
     repo: 'Ver repositorio',
     demo: 'Ver demo',
     year: 'Año',
