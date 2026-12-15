@@ -36,6 +36,7 @@
 - Proyectos: lista editorial (miniatura 16:10 + texto), sin timeline curva ni artwork generativo. Tecnologías en texto plano.
 - Miniaturas: `<slug>.webp` 1600×1000 + `<slug>-800.webp`, `srcset`, `width/height` y `aspect-ratio`. Sin captura → hueco punteado «Captura pendiente» (NutricionAgent).
 - Proyectos añadidos: MySound (Tauri) y Sneaker landing (demo en Vercel).
+- Orden de proyectos por importancia, no por fecha: MySound y NutricionAgent arriba; después FechasVencimiento, CuentasClaras y Sneaker landing; Lanza la moneda siempre al final hasta que haya un proyecto mejor que la sustituya.
 
 ## Restricciones vigentes
 
