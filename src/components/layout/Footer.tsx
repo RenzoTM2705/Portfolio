@@ -1,11 +1,14 @@
 import { profile } from '../../content/profile'
 import { useLanguage } from '../../i18n/LanguageContext'
+import type { Page } from '../../i18n/LanguageProvider'
+import { sectionHref } from '../../lib/links'
 import { Icon } from '../ui/Icon'
 
 const currentYear = new Date().getFullYear()
 
-export function Footer() {
+export function Footer({ page = 'home' }: { page?: Page }) {
   const { t } = useLanguage()
+  const href = (id: string) => sectionHref(page, id)
   const year = currentYear
 
   return (
@@ -15,7 +18,7 @@ export function Footer() {
           <div className="grid gap-[0.65rem]">
             <a
               className="w-fit transition-opacity duration-200 hover:opacity-80"
-              href="#inicio"
+              href={href('inicio')}
               aria-label={t.nav.home}
             >
               <img
@@ -37,19 +40,19 @@ export function Footer() {
           >
             <a
               className="text-xs font-[650] tracking-[0.03em] text-muted transition-colors duration-200 hover:text-highlight"
-              href="#sobre-mi"
+              href={href('sobre-mi')}
             >
               {t.nav.about}
             </a>
             <a
               className="text-xs font-[650] tracking-[0.03em] text-muted transition-colors duration-200 hover:text-highlight"
-              href="#proyectos"
+              href={href('proyectos')}
             >
               {t.nav.projects}
             </a>
             <a
               className="text-xs font-[650] tracking-[0.03em] text-muted transition-colors duration-200 hover:text-highlight"
-              href="#contacto"
+              href={href('contacto')}
             >
               {t.nav.contact}
             </a>

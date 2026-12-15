@@ -5,6 +5,8 @@ import { cx } from '../../lib/cx'
 type ProjectThumbnailProps = {
   project: Project
   className?: string
+  /** Atributo `sizes` según el ancho que ocupa la miniatura en el layout. */
+  sizes: string
 }
 
 /**
@@ -12,7 +14,7 @@ type ProjectThumbnailProps = {
  * `srcset` 800/1600 y carga diferida. Sin captura muestra un hueco punteado
  * que lo dice, en lugar de un dibujo que aparente ser el producto.
  */
-export function ProjectThumbnail({ project, className }: ProjectThumbnailProps) {
+export function ProjectThumbnail({ project, className, sizes }: ProjectThumbnailProps) {
   const { t } = useLanguage()
   const { image } = project
 
@@ -41,7 +43,7 @@ export function ProjectThumbnail({ project, className }: ProjectThumbnailProps) 
         style={image.position ? { objectPosition: image.position } : undefined}
         src={image.src}
         srcSet={`${image.srcSmall} 800w, ${image.src} 1600w`}
-        sizes="(min-width: 47.5rem) 52vw, 100vw"
+        sizes={sizes}
         width={image.width}
         height={image.height}
         alt={`${t.projects.screenshot} ${project.name}`}

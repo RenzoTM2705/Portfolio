@@ -9,6 +9,8 @@ export type Dictionary = {
   meta: {
     title: string
     description: string
+    projectsTitle: string
+    projectsDescription: string
   }
   nav: {
     label: string
@@ -52,6 +54,12 @@ export type Dictionary = {
     status: string
     previewPending: string
     screenshot: string
+    viewAll: string
+  }
+  projectsPage: {
+    title: string
+    intro: string
+    back: string
   }
   contact: {
     title: string

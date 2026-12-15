@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { profile } from '../../content/profile'
 import { useActiveSection } from '../../hooks/useActiveSection'
 import { useLanguage } from '../../i18n/LanguageContext'
+import type { Page } from '../../i18n/LanguageProvider'
+import { sectionHref } from '../../lib/links'
 import { cx } from '../../lib/cx'
 import { Icon } from '../ui/Icon'
 import { CvLink } from './CvLink'
@@ -33,9 +35,13 @@ function BrandMark() {
   )
 }
 
-export function FloatingNav() {
+export function FloatingNav({ page = 'home' }: { page?: Page }) {
   const { t } = useLanguage()
-  const active = useActiveSection(SECTION_IDS)
+  const tracked = useActiveSection(SECTION_IDS)
+  // Fuera de inicio no hay secciones que seguir: la página actual es Proyectos.
+  const active = page === 'home' ? tracked : 'proyectos'
+  const current = page === 'home' ? 'location' : 'page'
+  const href = (id: string) => sectionHref(page, id)
   const [menuOpen, setMenuOpen] = useState(false)
   const panelRef = useRef<HTMLDivElement | null>(null)
 
@@ -111,7 +117,7 @@ export function FloatingNav() {
       >
         <a
           className="mr-[0.1rem] grid size-[2.35rem] place-items-center rounded-full transition-opacity duration-200 hover:opacity-80"
-          href="#inicio"
+          href={href('inicio')}
           aria-label={t.nav.home}
         >
           <BrandMark />
@@ -127,8 +133,8 @@ export function FloatingNav() {
                     ? 'text-highlight'
                     : 'text-muted',
                 )}
-                href={`#${section.id}`}
-                aria-current={active === section.id ? 'location' : undefined}
+                href={href(section.id)}
+                aria-current={active === section.id ? current : undefined}
               >
                 {section.label}
                 {active === section.id ? (
@@ -172,7 +178,7 @@ export function FloatingNav() {
       </nav>
 
       <div className="fixed left-[var(--gutter)] right-[var(--gutter)] top-[0.8rem] z-[var(--z-nav)] hidden items-center justify-between rounded-full border border-line bg-bg/78 py-[0.35rem] pl-[0.5rem] pr-[0.4rem] shadow-[0_18px_50px_rgb(0_0_0_/_24%)] backdrop-blur-[20px] backdrop-saturate-[1.2] max-xl:flex">
-        <a className={mobileBrandClass} href="#inicio" aria-label={t.nav.home}>
+        <a className={mobileBrandClass} href={href('inicio')} aria-label={t.nav.home}>
           <span className={mobileBrandMarkClass} aria-hidden="true">
             <BrandMark />
           </span>
@@ -237,8 +243,8 @@ export function FloatingNav() {
                       'flex items-baseline gap-4 border-b border-line py-[0.55rem] font-body text-[clamp(1.7rem,7.5vw,2.9rem)] font-bold leading-[1.15] tracking-[-0.015em]',
                       active === section.id ? 'text-highlight' : 'text-text',
                     )}
-                    href={`#${section.id}`}
-                    aria-current={active === section.id ? 'location' : undefined}
+                    href={href(section.id)}
+                    aria-current={active === section.id ? current : undefined}
                     onClick={closeMenu}
                   >
                     <span

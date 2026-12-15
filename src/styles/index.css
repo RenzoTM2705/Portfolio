@@ -55,7 +55,7 @@
   color-scheme: dark;
   --container: 80rem;
   --gutter: clamp(1.15rem, 4vw, 3.5rem);
-  --section-space: clamp(5.5rem, 12vw, 10rem);
+  --section-space: clamp(4.5rem, 9vw, 7.5rem);
   --nav-height: 4.25rem;
   --z-grain: 90;
   --z-nav: 100;
@@ -65,6 +65,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scrollbar-color: var(--color-line-strong) var(--color-bg);
     -webkit-text-size-adjust: 100%;
   }
 
@@ -83,6 +84,7 @@
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    caret-color: var(--color-highlight);
   }
 
   body::before {
