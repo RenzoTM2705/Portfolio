@@ -1,4 +1,4 @@
-﻿# Task — Portfolio RENZO
+# Task — Portfolio RENZO
 
 > Estado de ejecución por fases. Marcar solo lo verificado.
 
@@ -91,7 +91,7 @@
 - [x] **Despliegue:** migrado de Cloudflare Pages a **Vercel**; `vercel.json` con headers y caché; `VITE_SITE_URL`, `RESEND_API_KEY`, `CONTACT_TO_EMAIL` y `CONTACT_FROM_EMAIL` documentadas en `.env.example`.
 - [ ] **Vercel:** crear el proyecto, definir las variables y verificar dominio, canonical y formulario en producción.
 - [x] **CV (fase 10):** `public/cv/TaypicahuanaRenzo_CV.pdf` (ES) + `public/cv/TaypicahuanaRenzo_CV_English.pdf` (EN); referencia en `profile.cv.es/en` → `/cv/...`, `CvLink` `download`, `pnpm assets:check` actualizado; el formulario ya no usa el estado `not-configured`.
-- [x] Miniaturas reales 16:10 (1600/800 WebP): MySound, Sneaker landing, FechasVencimiento, CuentasClaras y Lanza la moneda. Falta NutricionAgent (hueco «Captura pendiente»).
+- [x] Miniaturas reales 16:10 (1600/800 WebP): MySound, Sneaker landing, FechasVencimiento, CuentasClaras, Lanza la moneda y NutricionAgent.
 - [x] Correcciones de QA: `Origin` obligatorio, límite global con Upstash (opcional), CSP, caché de imágenes, preload del hero, OG 1200×630, pruebas y CI.
 - [ ] Configurar Upstash (Vercel Marketplace) para el límite global del formulario.
 - [ ] QA manual final (viewport, teclado, formulario, clipboard).
@@ -100,11 +100,10 @@
 ## Bloqueos actuales
 
 - CV PDF: añadidos; verificar contenido final antes de publicar.
-- Previews de proyectos: faltan Lanza la moneda y NutricionAgent.
 - Proveedor de analítica.
 - Resend: crear la API key y configurar `RESEND_API_KEY`, `CONTACT_TO_EMAIL` y `CONTACT_FROM_EMAIL` en Vercel.
 - Envío real del formulario contra el backend en producción.
-- Captura de NutricionAgent.
+- [x] Captura de NutricionAgent.
 
 
 
