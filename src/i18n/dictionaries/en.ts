@@ -3,6 +3,9 @@ import type { Dictionary } from '../types'
 export const en: Dictionary = {
   meta: {
     title: 'Renzo — Frontend developer',
+    projectsTitle: 'Projects — Renzo',
+    projectsDescription:
+      'Every project by Renzo, frontend developer: web and desktop apps, 3D experiments and tools, with their source code on GitHub.',
     description:
       'Portfolio of Renzo, frontend developer. Interfaces built with React, TypeScript and CSS, with care for detail, accessibility and performance.',
   },
@@ -49,6 +52,14 @@ export const en: Dictionary = {
     status: 'Status',
     previewPending: 'Screenshot coming soon',
     screenshot: 'Screenshot of',
+    viewAll: 'See all projects',
+  },
+  projectsPage: {
+    title: 'Projects',
+    intro:
+      "Everything I've built: web and desktop apps, experiments and tools. The most important ones come first, and all of them have their source code on GitHub.",
+    back: 'Back to home',
+    count: 'projects',
   },
   contact: {
     title: "Let's talk.",

@@ -64,5 +64,14 @@ export default defineConfig(({ mode }) => {
 
   return {
     plugins: [react(), tailwindcss(), siteUrlPlugin(siteUrl)],
+    build: {
+      rollupOptions: {
+        // Dos páginas estáticas: inicio y la vista dedicada a proyectos.
+        input: {
+          main: resolve(process.cwd(), 'index.html'),
+          proyectos: resolve(process.cwd(), 'proyectos/index.html'),
+        },
+      },
+    },
   }
 })

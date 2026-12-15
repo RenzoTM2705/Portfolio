@@ -6,6 +6,8 @@ type IconName =
   | 'arrow-up-right'
   | 'arrow-down'
   | 'arrow-up'
+  | 'arrow-right'
+  | 'arrow-left'
   | 'copy'
   | 'check'
   | 'mail'
@@ -31,6 +33,18 @@ const paths: Record<IconName, ReactNode> = {
     <>
       <path d="M12 4v16" />
       <path d="m6 14 6 6 6-6" />
+    </>
+  ),
+  'arrow-right': (
+    <>
+      <path d="M4 12h16" />
+      <path d="m14 6 6 6-6 6" />
+    </>
+  ),
+  'arrow-left': (
+    <>
+      <path d="M20 12H4" />
+      <path d="m10 6-6 6 6 6" />
     </>
   ),
   'arrow-up': (

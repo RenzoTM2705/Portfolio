@@ -3,6 +3,9 @@ import type { Dictionary } from '../types'
 export const es: Dictionary = {
   meta: {
     title: 'Renzo — Desarrollador frontend',
+    projectsTitle: 'Proyectos — Renzo',
+    projectsDescription:
+      'Todos los proyectos de Renzo, desarrollador frontend: aplicaciones web y de escritorio, experimentos 3D y herramientas, con su código en GitHub.',
     description:
       'Portfolio de Renzo, desarrollador frontend. Interfaces con React, TypeScript y CSS, con atención al detalle, la accesibilidad y el rendimiento.',
   },
@@ -49,6 +52,14 @@ export const es: Dictionary = {
     status: 'Estado',
     previewPending: 'Captura pendiente',
     screenshot: 'Captura de',
+    viewAll: 'Ver todos los proyectos',
+  },
+  projectsPage: {
+    title: 'Proyectos',
+    intro:
+      'Todo lo que he construido: aplicaciones web y de escritorio, experimentos y herramientas. Los más importantes van primero y todos tienen el código abierto en GitHub.',
+    back: 'Volver al inicio',
+    count: 'proyectos',
   },
   contact: {
     title: 'Hablemos.',
