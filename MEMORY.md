@@ -38,6 +38,7 @@
 - Proyectos añadidos: MySound (Tauri) y Sneaker landing (demo en Vercel).
 - Orden de proyectos por importancia, no por fecha: MySound y NutricionAgent arriba; después FechasVencimiento, CuentasClaras y Sneaker landing; Lanza la moneda siempre al final hasta que haya un proyecto mejor que la sustituya.
 - Proyectos con `featured: true` (MySound y NutricionAgent) ocupan el ancho completo; el resto va en rejilla de dos columnas, en el mismo orden. Única animación de entrada: la captura se descubre con `clip-path`; los textos no se animan.
+- Vista dedicada `/proyectos/` (segunda entrada de Vite, sin router): lista todos los proyectos. Inicio muestra solo los 4 primeros (`HOME_PROJECT_LIMIT`) y el enlace «Ver todos los proyectos».
 
 ## Restricciones vigentes
 

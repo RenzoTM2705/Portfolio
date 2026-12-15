@@ -3,11 +3,12 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 
 /**
- * Comprueba que cada <script> inline de dist/index.html tiene su hash en la
+ * Comprueba que cada <script> inline de las páginas de dist tiene su hash en la
  * Content-Security-Policy de vercel.json. Si alguien cambia el script inline
  * de idioma sin actualizar la CSP, el build falla en vez de romper producción.
  */
-const html = readFileSync(resolve(process.cwd(), 'dist/index.html'), 'utf8')
+const pages = ['dist/index.html', 'dist/proyectos/index.html']
+const html = pages.map((page) => readFileSync(resolve(process.cwd(), page), 'utf8')).join('\n')
 const vercel = JSON.parse(readFileSync(resolve(process.cwd(), 'vercel.json'), 'utf8'))
 
 const csp = vercel.headers
@@ -34,4 +35,4 @@ for (const content of inlineScripts) {
 }
 
 if (missing > 0) process.exit(1)
-console.log(`check-csp: ${inlineScripts.length} script(s) inline cubiertos por la CSP.`)
+console.log(`check-csp: ${inlineScripts.length} script(s) inline de ${pages.length} páginas cubiertos por la CSP.`)

@@ -18,28 +18,35 @@ function readStoredLocale(): Locale {
   return 'es'
 }
 
-function updateDocumentMetadata(locale: Locale) {
+export type Page = 'home' | 'projects'
+
+function updateDocumentMetadata(locale: Locale, page: Page) {
   const dictionary = dictionaries[locale]
   document.documentElement.lang = locale
-  document.title = dictionary.meta.title
+  const title = page === 'projects' ? dictionary.meta.projectsTitle : dictionary.meta.title
+  const text =
+    page === 'projects' ? dictionary.meta.projectsDescription : dictionary.meta.description
+  document.title = title
 
   const description = document.querySelector<HTMLMetaElement>('meta[name="description"]')
-  if (description) description.content = dictionary.meta.description
+  if (description) description.content = text
 
   const ogTitle = document.querySelector<HTMLMetaElement>('meta[property="og:title"]')
-  if (ogTitle) ogTitle.content = dictionary.meta.title
+  if (ogTitle) ogTitle.content = title
 
   const ogDescription = document.querySelector<HTMLMetaElement>(
     'meta[property="og:description"]',
   )
-  if (ogDescription) ogDescription.content = dictionary.meta.description
+  if (ogDescription) ogDescription.content = text
 }
 
 type LanguageProviderProps = {
   children: React.ReactNode
+  /** Página actual: decide el título y la descripción del documento. */
+  page?: Page
 }
 
-export function LanguageProvider({ children }: LanguageProviderProps) {
+export function LanguageProvider({ children, page = 'home' }: LanguageProviderProps) {
   const [locale, setLocaleState] = useState<Locale>(readStoredLocale)
 
   const setLocale = useCallback((next: Locale) => {
@@ -59,8 +66,8 @@ export function LanguageProvider({ children }: LanguageProviderProps) {
   )
 
   useEffect(() => {
-    updateDocumentMetadata(locale)
-  }, [locale])
+    updateDocumentMetadata(locale, page)
+  }, [locale, page])
 
   const value = useMemo(
     () => ({ locale, setLocale, t, tx }),
