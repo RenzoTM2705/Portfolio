@@ -8,7 +8,7 @@ const assets = [
   ['Fuente Zoon Hoot', ['public/fonts/zoon-hoot/Zoon Hoot.woff2']],
   ['CV ES', ['public/cv/TaypicahuanaRenzo_CV.pdf']],
   ['CV EN', ['public/cv/TaypicahuanaRenzo_CV_English.pdf']],
-  ['Open Graph', ['public/images/og/og-image.png']],
+  ['Open Graph', ['public/images/og/og-image.jpg']],
   ['Logo', ['public/Renzo-Logo-R.webp']],
   ['Favicon', ['public/favicon.ico']],
   ['Apple touch icon', ['public/apple-touch-icon.png']],
