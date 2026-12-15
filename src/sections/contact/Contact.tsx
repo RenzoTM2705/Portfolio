@@ -10,15 +10,9 @@ export function Contact() {
 
   return (
     <section id="contacto" className="section-shell overflow-clip" aria-labelledby="contact-title">
-      <div
-        className="pointer-events-none absolute right-[-12rem] top-[12%] aspect-square w-[32rem] rounded-full border border-line opacity-45"
-        aria-hidden="true"
-      />
-
-      <div className="page-container relative z-[1]">
+      <div className="page-container">
         <SectionHeading
           id="contact-title"
-          eyebrow={t.contact.eyebrow}
           title={t.contact.title}
           intro={t.contact.intro}
         />
@@ -28,7 +22,7 @@ export function Contact() {
             <CopyEmail />
 
             <div className="grid gap-3 border-t border-line pt-6">
-              <p className="text-xs font-bold uppercase tracking-[0.14em] text-accent">
+              <p className="text-sm text-muted">
                 {t.contact.socialLabel}
               </p>
               <div className="flex flex-wrap gap-x-6 gap-y-3">

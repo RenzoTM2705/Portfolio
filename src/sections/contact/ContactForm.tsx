@@ -102,7 +102,7 @@ export function ContactForm() {
 
   return (
     <form
-      className="grid gap-[1.15rem] rounded-organic border border-line p-[clamp(1.25rem,3vw,2rem)] [background:linear-gradient(155deg,rgb(198_222_198_/_4%),transparent_40%),var(--color-bg-soft)]"
+      className="grid gap-[1.15rem] rounded-md border border-line bg-bg-soft p-[clamp(1.25rem,3vw,2rem)]"
       onSubmit={handleSubmit}
       noValidate
       aria-labelledby="contact-form-title"
