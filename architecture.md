@@ -18,7 +18,7 @@ Portfolio personal de una sola página, construido con React y TypeScript. Prior
 | Animación | CSS + `IntersectionObserver` + scroll-spy con `requestAnimationFrame` | Menos JS y mejor rendimiento; scroll-spy determinista. |
 | Iconos | `simple-icons` + SVG locales | Logos de tecnologías y controles puntuales. |
 | Formulario | Validación propia + Vercel Function + Resend | Backend same-origin; no simula éxito y no expone el correo. |
-| Tests | Eliminados por simplicidad; `typecheck` + `lint` + `build`. | Sin test scripts. |
+| Tests | Vitest (unitarias, entorno Node) + Playwright (E2E en escritorio y móvil). | `pnpm test:run`, `pnpm test:e2e`; CI en GitHub Actions. |
 | Hosting | Vercel | Estático + Functions en un solo despliegue. |
 | Analítica | Pendiente | Fase 10, con consentimiento si aplica. |
 
@@ -64,7 +64,7 @@ src/
 - Persistencia en `localStorage` con la clave `renzo.locale`; por defecto `es`.
 - Un script inline en `index.html` fija `document.documentElement.lang` antes del primer paint.
 - No hay componentes duplicados por idioma. Los textos de proyecto son objetos `{ es, en }`.
-- Sin tests: la paridad de claves la garantiza `tsc` mediante el tipo `Dictionary`.
+- La paridad de claves la garantiza `tsc` mediante el tipo `Dictionary`; el cambio de idioma y su persistencia los cubre una prueba E2E.
 
 ## SEO y dominio
 

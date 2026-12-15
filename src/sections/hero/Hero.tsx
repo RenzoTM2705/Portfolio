@@ -55,6 +55,7 @@ export function Hero() {
                 alt={t.hero.photoAlt}
                 width="1672"
                 height="941"
+                fetchPriority="high"
                 decoding="async"
               />
             ) : (
