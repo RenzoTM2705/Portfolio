@@ -1,27 +1,31 @@
-# Previews de proyectos
+# Miniaturas de proyectos
 
-Coloca aquí las previews reales:
+Cada proyecto con captura tiene dos archivos WebP 16:10:
 
-- `fechas-vencimiento.webp` (o `.png`)
-- `cuentas-claras.webp` (o `.png`)
-- `lanza-la-moneda.webp` (o `.png`)
-- `nutricion-agent.webp` (o `.png`)
+- `<slug>.webp` → 1600×1000, calidad ~82 (pantallas grandes y retina).
+- `<slug>-800.webp` → 800×500, calidad ~80 (móvil y tarjetas pequeñas).
 
-## Especificaciones recomendadas
+Presentes: `mysound`, `sneaker-landing`, `fechas-vencimiento`, `cuentas-claras`, `lanza-la-moneda`.
+Pendiente: `nutricion-agent` (mientras falte, se muestra el artwork decorativo).
 
-- **Proporción:** 2:1 (la tarjeta de escritorio mide ~512×264 px).
-- **Tamaño:** 2400×1200 px (ideal) o 2000×1000 px. Mínimo aceptable: 1600×800 px.
-- **Formato:** WebP calidad 80–85, sRGB. AVIF opcional; PNG solo si necesitas pérdida cero.
-- **Peso:** ≤ 250–300 KB por imagen.
-- **Zona segura:** el contenido importante dentro del **60 % central de ancho y 50 % central de alto**. La tarjeta usa `object-cover` y recorta distinto en móvil (lados) y tablet (arriba/abajo).
-- **Estilo:** mismas cuatro capturas con el mismo encuadre y sin texto duplicado del título.
+## Especificaciones
 
-## Conectar la imagen
+- **Proporción:** 16:10 exacta; el contenedor reserva `aspect-ratio` y `width`/`height` para evitar saltos de layout.
+- **Peso:** ≤ 100 KB la versión grande, ≤ 40 KB la pequeña.
+- **Contenido:** captura real de la interfaz, sin texto promocional ni título duplicado. Si el contenedor recorta, ajusta `position` en `thumbnail(slug, 'center top')`.
 
-Además de guardar el archivo, añade la ruta en `src/content/projects.ts`:
+## Regenerar desde una captura
 
-```ts
-image: '/images/projects/fechas-vencimiento.webp',
+```powershell
+magick captura.png -resize 1600x1000^ -gravity center -extent 1600x1000 -strip -quality 82 public/images/projects/<slug>.webp
+magick captura.png -resize 800x500^ -gravity center -extent 800x500 -strip -quality 80 public/images/projects/<slug>-800.webp
 ```
 
-Si existe, sustituye el artwork generativo; si no, se mantiene el fallback decorativo.
+Después, conecta la imagen en `src/content/projects.ts` con `image: thumbnail('<slug>')` y ejecuta `pnpm assets:check`.
+
+## Origen de las capturas
+
+- MySound: fotograma del vídeo `docs/media/mysound-presentacion.mp4` del repositorio (panel expandido).
+- Sneaker landing: demo pública en Vercel.
+- Lanza la moneda: build local a 1600×1000.
+- FechasVencimiento y CuentasClaras: recorte 16:10 de las previews 2:1 anteriores.
