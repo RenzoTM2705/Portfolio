@@ -27,5 +27,5 @@ Después, conecta la imagen en `src/content/projects.ts` con `image: thumbnail('
 
 - MySound: fotograma del vídeo `docs/media/mysound-presentacion.mp4` del repositorio (panel expandido).
 - Sneaker landing: demo pública en Vercel.
-- Lanza la moneda: build local a 1600×1000.
+- Lanza la moneda: demo pública (https://lanza-la-moneda.vercel.app) a 1600×1000, tras el rediseño en pixel art. La versión de 800 px se reduce con filtro *point* (reducción exacta a la mitad) para que los píxeles se mantengan nítidos.
 - FechasVencimiento y CuentasClaras: recorte 16:10 de las previews 2:1 anteriores.
