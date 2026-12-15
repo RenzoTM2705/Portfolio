@@ -25,13 +25,25 @@ export type Project = {
   image?: ProjectImage
 }
 
-const thumbnail = (slug: string, position?: string): ProjectImage => ({
-  src: `/images/projects/${slug}.webp`,
-  srcSmall: `/images/projects/${slug}-800.webp`,
-  width: 1600,
-  height: 1000,
-  position,
+/**
+ * Vite procesa las miniaturas y les pone un hash en el nombre
+ * (`/assets/<slug>-<hash>.webp`): al reemplazar una imagen cambia su URL, así
+ * que el navegador nunca muestra una versión antigua guardada en caché.
+ */
+const images = import.meta.glob<string>('../assets/projects/*.webp', {
+  eager: true,
+  query: '?url',
+  import: 'default',
 })
+
+const thumbnail = (slug: string, position?: string): ProjectImage => {
+  const src = images[`../assets/projects/${slug}.webp`]
+  const srcSmall = images[`../assets/projects/${slug}-800.webp`]
+  if (!src || !srcSmall) {
+    throw new Error(`Falta la miniatura de «${slug}» en src/assets/projects.`)
+  }
+  return { src, srcSmall, width: 1600, height: 1000, position }
+}
 
 /**
  * Datos reales tomados de los repositorios locales y de GitHub.
