@@ -48,23 +48,11 @@ const thumbnail = (slug: string, position?: string): ProjectImage => {
 /**
  * Datos reales tomados de los repositorios locales y de GitHub.
  * Los enlaces de demo solo se muestran si existen.
- * Orden: más reciente primero.
+ * Orden: por importancia, no por fecha. Primero los proyectos principales
+ * (MySound y NutricionAgent), después las aplicaciones terminadas y los
+ * experimentos. Lanza la moneda va al final hasta que haya uno mejor.
  */
 export const projects: Project[] = [
-  {
-    slug: 'lanza-la-moneda',
-    name: 'Lanza la moneda',
-    year: '2026',
-    description: {
-      es: 'Lanzador de moneda 3D en pixel art: la moneda cae sobre una manta tejida (aguayo) renderizada a baja resolución. El resultado se decide antes de la animación y la moneda siempre aterriza mostrándolo. Incluye tres diseños de moneda, modo retos, historial y persistencia local.',
-      en: 'A pixel-art 3D coin flipper: the coin lands on a woven Andean blanket (aguayo) rendered at low resolution. The result is decided before the animation and the coin always lands showing it. Includes three coin designs, challenge mode, history and local persistence.',
-    },
-    status: { es: 'Proyecto personal', en: 'Personal project' },
-    tech: ['React', 'TypeScript', 'Three.js', 'React Three Fiber', 'Tailwind CSS'],
-    repo: 'https://github.com/RenzoTM2705/lanza-la-moneda',
-    demo: 'https://lanza-la-moneda.vercel.app/',
-    image: thumbnail('lanza-la-moneda'),
-  },
   {
     slug: 'mysound',
     name: 'MySound',
@@ -79,18 +67,16 @@ export const projects: Project[] = [
     image: thumbnail('mysound'),
   },
   {
-    slug: 'sneaker-landing',
-    name: 'Sneaker landing',
+    slug: 'nutricion-agent',
+    name: 'NutricionAgent',
     year: '2026',
     description: {
-      es: 'Landing experimental con una zapatilla 3D que se anima con el scroll y se puede arrastrar para verla de cerca.',
-      en: 'An experimental landing page with a 3D sneaker that animates on scroll and can be dragged to look at it up close.',
+      es: 'Asistente nutricional local con IA vía Ollama, memoria en Markdown y cálculos deterministas en Python. Los datos del usuario permanecen en su máquina.',
+      en: 'A local nutrition assistant powered by AI via Ollama, Markdown memory and deterministic Python calculations. User data stays on the machine.',
     },
-    status: { es: 'Experimento', en: 'Experiment' },
-    tech: ['React', 'Three.js', 'React Three Fiber', 'GSAP'],
-    repo: 'https://github.com/RenzoTM2705/sneaker-landing',
-    demo: 'https://sneaker-landing-smoky.vercel.app/',
-    image: thumbnail('sneaker-landing', 'center 40%'),
+    status: { es: 'En desarrollo', en: 'In progress' },
+    tech: ['Python', 'Ollama', 'Markdown', 'Pytest'],
+    repo: 'https://github.com/RenzoTM2705/NutricionAgent',
   },
   {
     slug: 'fechas-vencimiento',
@@ -119,15 +105,31 @@ export const projects: Project[] = [
     image: thumbnail('cuentas-claras', 'center top'),
   },
   {
-    slug: 'nutricion-agent',
-    name: 'NutricionAgent',
+    slug: 'sneaker-landing',
+    name: 'Sneaker landing',
     year: '2026',
     description: {
-      es: 'Asistente nutricional local con IA vía Ollama, memoria en Markdown y cálculos deterministas en Python. Los datos del usuario permanecen en su máquina.',
-      en: 'A local nutrition assistant powered by AI via Ollama, Markdown memory and deterministic Python calculations. User data stays on the machine.',
+      es: 'Landing experimental con una zapatilla 3D que se anima con el scroll y se puede arrastrar para verla de cerca.',
+      en: 'An experimental landing page with a 3D sneaker that animates on scroll and can be dragged to look at it up close.',
     },
-    status: { es: 'En desarrollo', en: 'In progress' },
-    tech: ['Python', 'Ollama', 'Markdown', 'Pytest'],
-    repo: 'https://github.com/RenzoTM2705/NutricionAgent',
+    status: { es: 'Experimento', en: 'Experiment' },
+    tech: ['React', 'Three.js', 'React Three Fiber', 'GSAP'],
+    repo: 'https://github.com/RenzoTM2705/sneaker-landing',
+    demo: 'https://sneaker-landing-smoky.vercel.app/',
+    image: thumbnail('sneaker-landing', 'center 40%'),
+  },
+  {
+    slug: 'lanza-la-moneda',
+    name: 'Lanza la moneda',
+    year: '2026',
+    description: {
+      es: 'Lanzador de moneda 3D en pixel art: la moneda cae sobre una manta tejida (aguayo) renderizada a baja resolución. El resultado se decide antes de la animación y la moneda siempre aterriza mostrándolo. Incluye tres diseños de moneda, modo retos, historial y persistencia local.',
+      en: 'A pixel-art 3D coin flipper: the coin lands on a woven Andean blanket (aguayo) rendered at low resolution. The result is decided before the animation and the coin always lands showing it. Includes three coin designs, challenge mode, history and local persistence.',
+    },
+    status: { es: 'Proyecto personal', en: 'Personal project' },
+    tech: ['React', 'TypeScript', 'Three.js', 'React Three Fiber', 'Tailwind CSS'],
+    repo: 'https://github.com/RenzoTM2705/lanza-la-moneda',
+    demo: 'https://lanza-la-moneda.vercel.app/',
+    image: thumbnail('lanza-la-moneda'),
   },
 ]
