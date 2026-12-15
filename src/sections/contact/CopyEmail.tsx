@@ -26,7 +26,7 @@ export function CopyEmail() {
 
   return (
     <div className="grid justify-items-start gap-3">
-      <p className="text-xs font-bold uppercase tracking-[0.14em] text-accent">
+      <p className="text-sm text-muted">
         {t.contact.emailLabel}
       </p>
 

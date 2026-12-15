@@ -18,11 +18,11 @@ export const profile = {
   aboutPhoto: '/images/hero/blanco-negro.webp',
   bio: {
     es: [
-      'Soy Renzo, desarrollador frontend. Me interesa construir productos donde la estructura, el contenido y el detalle visual trabajen en la misma dirección.',
+      'Desarrollador frontend. Construyo aplicaciones web con React y TypeScript y, últimamente, también apps de escritorio con Tauri y escenas 3D con Three.js.',
       'Trabajo con una idea simple: una interfaz debe ser fácil de entender, agradable de usar y honesta con lo que ofrece.',
     ],
     en: [
-      "I'm Renzo, a frontend developer. I care about building products where structure, content and visual detail move in the same direction.",
+      'Frontend developer. I build web apps with React and TypeScript and, lately, desktop apps with Tauri and 3D scenes with Three.js too.',
       'I work with a simple idea: an interface should be easy to understand, pleasant to use and honest about what it offers.',
     ],
   } satisfies Record<'es' | 'en', string[]>,
