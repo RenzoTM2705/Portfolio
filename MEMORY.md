@@ -27,6 +27,14 @@
 - Tracking hero `0.02em` (desktop y móvil). Tamaño hero `font-size: min(var(--hero-word-cap, 22rem), calc(100cqi / var(--hero-word-fit, 3.85)))` con `container-type: inline-size`, `line-height: 0.8`, margen interno y `overflow: clip` en el hero; ninguna letra se recorta en ningún ancho/alto y no hay overflow horizontal. Escritorio centrado; móvil (≤760px) texto arriba. Sin meta superior/inferior. Flecha `.scrollIndicator` con `arrowBounce` y navegación a `#sobre-mi`.
 - Titulares de sección: token `--text-section` (`clamp(2.2rem, 1.5rem + 3vw, 4.1rem)`), tracking `-0.03em`.
 
+## Secciones tras el hero (diciembre 2026)
+
+- Sin etiquetas sobre los titulares ni numeración («Proyecto 01»); cabecera = línea fina + titular + entradilla opcional.
+- «Sobre mí»: bio + lista de datos (`dl`) con separadores, sin cajas ni viñetas brillantes.
+- Proyectos: lista editorial (miniatura 16:10 + texto), sin timeline curva ni artwork generativo. Tecnologías en texto plano.
+- Miniaturas: `<slug>.webp` 1600×1000 + `<slug>-800.webp`, `srcset`, `width/height` y `aspect-ratio`. Sin captura → hueco punteado «Captura pendiente» (NutricionAgent).
+- Proyectos añadidos: MySound (Tauri) y Sneaker landing (demo en Vercel).
+
 ## Restricciones vigentes
 
 - No inventar experiencia, clientes, certificaciones, métricas ni enlaces.

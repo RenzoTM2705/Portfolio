@@ -1,7 +1,5 @@
 import type { LocalizedText } from '../i18n/types'
 
-export type ProjectVisual = 'rings' | 'ledger' | 'orbit' | 'leaf'
-
 /**
  * Miniatura real del proyecto. `src` es la versión grande (1600×1000) y
  * `srcSmall` la de 800×500; ambas en WebP y con proporción 16:10.
@@ -25,7 +23,6 @@ export type Project = {
   repo?: string
   demo?: string
   image?: ProjectImage
-  visual: ProjectVisual
 }
 
 const thumbnail = (slug: string, position?: string): ProjectImage => ({
@@ -54,7 +51,6 @@ export const projects: Project[] = [
     tech: ['Tauri', 'Rust', 'React', 'TypeScript', 'Tailwind CSS'],
     repo: 'https://github.com/RenzoTM2705/MySound',
     image: thumbnail('mysound'),
-    visual: 'orbit',
   },
   {
     slug: 'sneaker-landing',
@@ -69,7 +65,6 @@ export const projects: Project[] = [
     repo: 'https://github.com/RenzoTM2705/sneaker-landing',
     demo: 'https://sneaker-landing-smoky.vercel.app/',
     image: thumbnail('sneaker-landing', 'center 40%'),
-    visual: 'orbit',
   },
   {
     slug: 'fechas-vencimiento',
@@ -83,7 +78,6 @@ export const projects: Project[] = [
     tech: ['React', 'TypeScript', 'Tailwind CSS', 'Supabase', 'Vitest'],
     repo: 'https://github.com/RenzoTM2705/FechasVencimiento',
     image: thumbnail('fechas-vencimiento', 'left top'),
-    visual: 'rings',
   },
   {
     slug: 'cuentas-claras',
@@ -97,7 +91,6 @@ export const projects: Project[] = [
     tech: ['React', 'TypeScript', 'Tailwind CSS', 'Spring Boot'],
     repo: 'https://github.com/RenzoTM2705/CuentasClaras',
     image: thumbnail('cuentas-claras', 'center top'),
-    visual: 'ledger',
   },
   {
     slug: 'nutricion-agent',
@@ -110,7 +103,6 @@ export const projects: Project[] = [
     status: { es: 'En desarrollo', en: 'In progress' },
     tech: ['Python', 'Ollama', 'Markdown', 'Pytest'],
     repo: 'https://github.com/RenzoTM2705/NutricionAgent',
-    visual: 'leaf',
   },
   {
     slug: 'lanza-la-moneda',
@@ -124,6 +116,5 @@ export const projects: Project[] = [
     tech: ['React', 'TypeScript', 'Three.js', 'React Three Fiber', 'Framer Motion'],
     repo: 'https://github.com/RenzoTM2705/lanza-la-moneda',
     image: thumbnail('lanza-la-moneda'),
-    visual: 'orbit',
   },
 ]
