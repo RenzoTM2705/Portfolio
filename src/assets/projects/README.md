@@ -1,5 +1,7 @@
 # Miniaturas de proyectos
 
+Viven en `src/assets/projects` (no en `public/`) para que Vite les añada un hash al nombre. Al reemplazar una captura cambia su URL, así que no hace falta versionarla a mano y se sirven desde `/assets/` con caché de un año.
+
 Cada proyecto con captura tiene dos archivos WebP 16:10:
 
 - `<slug>.webp` → 1600×1000, calidad ~82 (pantallas grandes y retina).
@@ -17,8 +19,8 @@ Pendiente: `nutricion-agent` (mientras falte, se muestra el artwork decorativo).
 ## Regenerar desde una captura
 
 ```powershell
-magick captura.png -resize 1600x1000^ -gravity center -extent 1600x1000 -strip -quality 82 public/images/projects/<slug>.webp
-magick captura.png -resize 800x500^ -gravity center -extent 800x500 -strip -quality 80 public/images/projects/<slug>-800.webp
+magick captura.png -resize 1600x1000^ -gravity center -extent 1600x1000 -strip -quality 82 src/assets/projects/<slug>.webp
+magick captura.png -resize 800x500^ -gravity center -extent 800x500 -strip -quality 80 src/assets/projects/<slug>-800.webp
 ```
 
 Después, conecta la imagen en `src/content/projects.ts` con `image: thumbnail('<slug>')` y ejecuta `pnpm assets:check`.
