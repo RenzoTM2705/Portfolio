@@ -43,7 +43,7 @@
 ## SEO y compartir
 
 - [x] Title y meta description únicos y veraces.
-- [x] Open Graph con imagen (`/images/og/og-image.png`), `og:url` y `twitter:summary_large_image`.
+- [x] Open Graph con imagen (`/images/og/og-image.jpg`, 1200×630, 47 KB), `og:url` y `twitter:summary_large_image`.
 - [x] Canonical y sitemap con URL inyectada en build (`%SITE_URL%`).
 - [x] `robots.txt` correcto y con `Sitemap`.
 - [x] Verificación de Google Search Console (`google-site-verification`).
@@ -72,7 +72,8 @@
 - [ ] Analítica aprobada y probada. **Fase 10.**
 - [x] Correo, GitHub y CV confirmados. **Previews: 2/4 (faltan Lanza la moneda y NutricionAgent).**
 - [x] Build de producción correcta.
-- [ ] QA manual final. (Tests eliminados por simplicidad; sin `test`/`test:e2e`.)
+- [x] Pruebas automáticas: `pnpm test:run` (Vitest) y `pnpm test:e2e` (Playwright), también en CI.
+- [ ] QA manual final en producción (CSP, formulario con Redis, caché).
 - [x] Dominio, TLS, canonical y sitemap configurados.
 - [ ] Revisión final de contenido en ES y EN. **Pendiente de confirmaciones.**
 
