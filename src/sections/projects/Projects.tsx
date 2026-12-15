@@ -4,7 +4,7 @@ import { useLanguage } from '../../i18n/LanguageContext'
 import { cx } from '../../lib/cx'
 import { Icon } from '../../components/ui/Icon'
 import { SectionHeading } from '../../components/ui/SectionHeading'
-import { ProjectArtwork } from './ProjectArtwork'
+import { ProjectThumbnail } from './ProjectThumbnail'
 
 type ProjectRowProps = {
   project: Project
@@ -26,7 +26,7 @@ function ProjectRow({ project, index }: ProjectRowProps) {
     >
       <article
         className={cx(
-          'relative w-full overflow-hidden rounded-organic border border-line transition-[opacity,transform,border-color] duration-[800ms] ease-out hover:border-line-strong motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none xl:w-[min(100%,32rem)]',
+          'group relative w-full overflow-hidden rounded-organic border border-line transition-[opacity,transform,border-color] duration-[800ms] ease-out hover:border-line-strong motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none xl:w-[min(100%,32rem)]',
           '[background:linear-gradient(155deg,rgb(198_222_198_/_4%),transparent_42%),var(--color-bg-soft)]',
           side === 'left'
             ? 'xl:col-start-1 xl:justify-self-end'
@@ -36,7 +36,7 @@ function ProjectRow({ project, index }: ProjectRowProps) {
         style={{ transitionDelay: `${Math.min(index, 3) * 70}ms` }}
         aria-labelledby={`project-${project.slug}`}
       >
-        <ProjectArtwork project={project} index={index} />
+        <ProjectThumbnail project={project} index={index} className="border-b border-line" />
 
         <div className="p-[clamp(1.15rem,2.2vw,1.6rem)]">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold uppercase tracking-[0.1em] text-muted [&>span:first-child]:text-accent">

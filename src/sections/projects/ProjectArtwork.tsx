@@ -61,32 +61,20 @@ export function ProjectArtwork({ project, index }: ProjectArtworkProps) {
   return (
     <div
       className={cx(
-        'relative isolate h-[clamp(12rem,19vw,16.5rem)] overflow-hidden border-b border-line',
+        'absolute inset-0 isolate overflow-hidden',
         'bg-[radial-gradient(circle_at_24%_20%,rgb(197_239_203_/_12%),transparent_34%),radial-gradient(circle_at_78%_76%,rgb(169_197_160_/_9%),transparent_38%),#040704]',
         "before:absolute before:inset-0 before:bg-[linear-gradient(var(--color-line)_1px,transparent_1px),linear-gradient(90deg,var(--color-line)_1px,transparent_1px)] before:bg-[length:2.2rem_2.2rem] before:opacity-40 before:content-[''] before:[mask-image:linear-gradient(120deg,#000,transparent_72%)]",
         "after:absolute after:inset-0 after:bg-[linear-gradient(180deg,transparent_50%,rgb(2_4_2_/_55%))] after:content-['']",
       )}
       aria-hidden="true"
     >
-      {project.image ? (
-        <img
-          className="size-full object-cover [filter:saturate(0.85)_contrast(1.04)]"
-          src={project.image}
-          alt=""
-          loading="lazy"
-          decoding="async"
-        />
-      ) : (
-        <>
-          <span className="absolute left-[1.15rem] top-4 z-[2] text-[0.65rem] font-bold tracking-[0.16em] text-accent">
-            {String(index + 1).padStart(2, '0')}
-          </span>
-          <span className={visualClasses[project.visual]} style={visualStyles[project.visual]} />
-          <span className="absolute bottom-[0.75rem] right-[1.1rem] z-[1] font-body text-[clamp(4.5rem,10vw,7.5rem)] font-extrabold leading-[0.75] tracking-[-0.06em] text-[rgb(198_222_198_/_16%)]">
-            {initials}
-          </span>
-        </>
-      )}
+      <span className="absolute left-[1.15rem] top-4 z-[2] text-[0.65rem] font-bold tracking-[0.16em] text-accent">
+        {String(index + 1).padStart(2, '0')}
+      </span>
+      <span className={visualClasses[project.visual]} style={visualStyles[project.visual]} />
+      <span className="absolute bottom-[0.75rem] right-[1.1rem] z-[1] font-body text-[clamp(4.5rem,10vw,7.5rem)] font-extrabold leading-[0.75] tracking-[-0.06em] text-[rgb(198_222_198_/_16%)]">
+        {initials}
+      </span>
     </div>
   )
 }
