@@ -1,6 +1,8 @@
 .stage {
   --portrait-height: clamp(24rem, 84vh, 60rem);
-  --hero-mask: url('/images/hero/fallback-silhouette.svg');
+  /* Sin foto (cargando o error): máscara vacía. El relleno de RENZO se ve
+     entero y el contorno queda oculto hasta que la foto define la silueta. */
+  --hero-mask: linear-gradient(transparent, transparent);
   position: relative;
   display: grid;
   flex: 1;
@@ -62,21 +64,6 @@
   height: 100%;
   object-fit: contain;
   filter: saturate(0.82) contrast(1.04);
-}
-
-.fallbackArt {
-  height: 100%;
-  aspect-ratio: 740 / 920;
-  background:
-    linear-gradient(155deg, rgb(197 239 203 / 34%), rgb(169 197 160 / 12%) 48%, rgb(2 4 2 / 80%)),
-    radial-gradient(circle at 35% 24%, rgb(197 239 203 / 28%), transparent 38%);
-  mask-image: url('/images/hero/fallback-silhouette.svg');
-  mask-size: 100% 100%;
-  mask-repeat: no-repeat;
-  -webkit-mask-image: url('/images/hero/fallback-silhouette.svg');
-  -webkit-mask-size: 100% 100%;
-  -webkit-mask-repeat: no-repeat;
-  filter: drop-shadow(0 0 3rem rgb(197 239 203 / 10%));
 }
 
 .word {
