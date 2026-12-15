@@ -121,8 +121,11 @@ async function isRateLimited(ip: string): Promise<boolean> {
 function normalizeOrigin(value: string | undefined): string | null {
   if (!value) return null
 
+  // Admite dominios sin protocolo (p. ej. `VITE_SITE_URL=renzo.dev`).
+  const withScheme = /^https?:\/\//i.test(value) ? value : `https://${value}`
+
   try {
-    return new URL(value).origin
+    return new URL(withScheme).origin
   } catch {
     return null
   }
