@@ -10,9 +10,12 @@ test.beforeEach(async ({ page }) => {
   await page.goto('/')
 })
 
-test('carga sin errores de consola ni scroll horizontal', async ({ page }) => {
+test('carga sin errores de consola, recursos rotos ni scroll horizontal', async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
+  page.on('response', (response) => {
+    if (response.status() >= 400) errors.push(`${response.status()} ${response.url()}`)
+  })
   page.on('console', (message) => {
     if (message.type() === 'error') errors.push(message.text())
   })
