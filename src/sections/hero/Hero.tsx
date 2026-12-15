@@ -58,9 +58,7 @@ export function Hero() {
                 fetchPriority="high"
                 decoding="async"
               />
-            ) : (
-              <div className={styles.fallbackArt} aria-hidden="true" />
-            )}
+            ) : null}
           </div>
 
           <div className={styles.word} aria-hidden="true">
