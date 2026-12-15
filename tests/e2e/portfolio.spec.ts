@@ -31,6 +31,31 @@ test('carga sin errores de consola, recursos rotos ni scroll horizontal', async 
   expect(errors).toEqual([])
 })
 
+test('la vista de proyectos lista todos y se llega desde inicio', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', (error) => errors.push(error.message))
+  page.on('response', (response) => {
+    if (response.status() >= 400) errors.push(`${response.status()} ${response.url()}`)
+  })
+
+  await expect(page.locator('#proyectos li')).toHaveCount(4)
+  await page.getByRole('link', { name: /Ver todos los proyectos/ }).click()
+
+  await expect(page).toHaveURL(/\/proyectos\/$/)
+  await expect(page).toHaveTitle('Proyectos — Renzo')
+  await expect(page.getByRole('heading', { level: 1, name: /Proyectos/ })).toBeVisible()
+  await expect(page.locator('#contenido li')).toHaveCount(6)
+
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  )
+  expect(overflow).toBeLessThanOrEqual(0)
+
+  await page.getByRole('link', { name: 'Volver al inicio' }).click()
+  await expect(page.locator('#proyectos')).toBeAttached()
+  expect(errors).toEqual([])
+})
+
 test('cambia a inglés y recuerda el idioma al recargar', async ({ page, isMobile }) => {
   if (isMobile) await page.getByRole('button', { name: 'Abrir menú' }).click()
 
