@@ -42,13 +42,25 @@ function siteUrlPlugin(siteUrl: string): Plugin {
   }
 }
 
+/**
+ * Devuelve una URL absoluta sin barra final. Acepta valores sin protocolo
+ * (p. ej. `renzo.vercel.app`, como da `VERCEL_PROJECT_PRODUCTION_URL` o como
+ * suele escribirse `VITE_SITE_URL` en Vercel) y les añade `https://`;
+ * `localhost` conserva `http://`.
+ */
+export function normalizeSiteUrl(value: string): string {
+  const trimmed = value.trim().replace(/\/+$/, '')
+  if (/^https?:\/\//i.test(trimmed)) return trimmed
+  const scheme = /^(localhost|127\.0\.0\.1)(:\d+)?(\/|$)/i.test(trimmed) ? 'http' : 'https'
+  return `${scheme}://${trimmed}`
+}
+
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
   const explicitUrl = env.VITE_SITE_URL?.trim()
   const vercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim()
-  const fallbackUrl = vercelUrl ? `https://${vercelUrl}` : 'http://localhost:5173'
-  const siteUrl = (explicitUrl || fallbackUrl).replace(/\/+$/, '')
+  const siteUrl = normalizeSiteUrl(explicitUrl || vercelUrl || 'http://localhost:5173')
 
   return {
     plugins: [react(), tailwindcss(), siteUrlPlugin(siteUrl)],
