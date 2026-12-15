@@ -149,12 +149,17 @@
   }
 }
 
-@keyframes arrowBounce {
-  0%, 100% {
-    transform: translateX(-50%) translateY(0);
+@keyframes arrowDrift {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-0.35rem);
   }
-  50% {
-    transform: translateX(-50%) translateY(0.55rem);
+  35% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(0.5rem);
   }
 }
 
@@ -167,7 +172,7 @@
   height: 1.6rem;
   color: var(--color-highlight);
   transform: translateX(-50%);
-  animation: arrowBounce 2s var(--ease-soft) infinite;
+  animation: arrowDrift 2.4s var(--ease-out) infinite;
   filter: drop-shadow(0 0 0.6rem rgb(197 239 203 / 35%));
 }
 
@@ -193,5 +198,11 @@
     bottom: clamp(1rem, 3vh, 2rem);
     width: 1.4rem;
     height: 1.4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scrollIndicator {
+    animation: none;
   }
 }
