@@ -23,6 +23,8 @@ export type Project = {
   repo?: string
   demo?: string
   image?: ProjectImage
+  /** Proyecto principal: se muestra a ancho completo al inicio de la lista. */
+  featured?: boolean
 }
 
 /**
@@ -65,6 +67,7 @@ export const projects: Project[] = [
     tech: ['Tauri', 'Rust', 'React', 'TypeScript', 'Tailwind CSS'],
     repo: 'https://github.com/RenzoTM2705/MySound',
     image: thumbnail('mysound'),
+    featured: true,
   },
   {
     slug: 'nutricion-agent',
@@ -78,6 +81,7 @@ export const projects: Project[] = [
     tech: ['Python', 'React', 'Tailwind CSS', 'pywebview', 'Ollama'],
     repo: 'https://github.com/RenzoTM2705/NutricionAgent',
     image: thumbnail('nutricion-agent', 'center top'),
+    featured: true,
   },
   {
     slug: 'fechas-vencimiento',
