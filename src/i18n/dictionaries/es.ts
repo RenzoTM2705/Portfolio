@@ -54,6 +54,7 @@ export const es: Dictionary = {
     tech: 'Tecnologías',
     status: 'Estado',
     previewPending: 'Preview pendiente',
+    screenshot: 'Captura de',
   },
   contact: {
     eyebrow: 'Contacto',
