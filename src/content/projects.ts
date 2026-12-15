@@ -40,6 +40,20 @@ const thumbnail = (slug: string, position?: string): ProjectImage => ({
  */
 export const projects: Project[] = [
   {
+    slug: 'lanza-la-moneda',
+    name: 'Lanza la moneda',
+    year: '2026',
+    description: {
+      es: 'Lanzador de moneda 3D en pixel art: la moneda cae sobre una manta tejida (aguayo) renderizada a baja resolución. El resultado se decide antes de la animación y la moneda siempre aterriza mostrándolo. Incluye tres diseños de moneda, modo retos, historial y persistencia local.',
+      en: 'A pixel-art 3D coin flipper: the coin lands on a woven Andean blanket (aguayo) rendered at low resolution. The result is decided before the animation and the coin always lands showing it. Includes three coin designs, challenge mode, history and local persistence.',
+    },
+    status: { es: 'Proyecto personal', en: 'Personal project' },
+    tech: ['React', 'TypeScript', 'Three.js', 'React Three Fiber', 'Tailwind CSS'],
+    repo: 'https://github.com/RenzoTM2705/lanza-la-moneda',
+    demo: 'https://lanza-la-moneda.vercel.app/',
+    image: thumbnail('lanza-la-moneda'),
+  },
+  {
     slug: 'mysound',
     name: 'MySound',
     year: '2026',
@@ -103,18 +117,5 @@ export const projects: Project[] = [
     status: { es: 'En desarrollo', en: 'In progress' },
     tech: ['Python', 'Ollama', 'Markdown', 'Pytest'],
     repo: 'https://github.com/RenzoTM2705/NutricionAgent',
-  },
-  {
-    slug: 'lanza-la-moneda',
-    name: 'Lanza la moneda',
-    year: '2026',
-    description: {
-      es: 'Experiencia web interactiva para lanzar una moneda 3D, con selección de diseños, modo retos, historial y persistencia local.',
-      en: 'An interactive web experience to flip a 3D coin, with design selection, challenge mode, history and local persistence.',
-    },
-    status: { es: 'Proyecto personal', en: 'Personal project' },
-    tech: ['React', 'TypeScript', 'Three.js', 'React Three Fiber', 'Framer Motion'],
-    repo: 'https://github.com/RenzoTM2705/lanza-la-moneda',
-    image: thumbnail('lanza-la-moneda'),
   },
 ]
