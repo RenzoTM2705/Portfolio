@@ -29,7 +29,7 @@ content/ + i18n/dictionaries
         ↓
 LanguageProvider (locale, t, tx)
         ↓
-sections/ (Hero, About, Projects, Contact)
+sections/ (Hero, About, Projects, Contact) · pages/ProjectsPage
         ↓
 components/ (Nav, Cards, Form, UI)
         ↓
@@ -42,7 +42,7 @@ DOM semántico + utilidades Tailwind + tokens `@theme`
 src/
 ├── components/
 │   ├── layout/                # FloatingNav, LanguageToggle, Footer
-│   ├── ui/                    # Button, Icon, Reveal, SectionHeading
+│   ├── ui/                    # Icon, SectionHeading, TechIcon
 │   └── forms/                 # Field, ErrorMessage
 ├── content/                   # profile, projects, technologies
 ├── hooks/                     # useActiveSection, useInView, useClipboard...
@@ -50,19 +50,31 @@ src/
 │   ├── dictionaries/          # es.ts, en.ts
 │   ├── LanguageProvider.tsx
 │   └── types.ts
-├── lib/                       # validation, contact, cx
+├── lib/                       # contact, cx, links (sectionHref)
+├── pages/                     # ProjectsPage (vista /proyectos/)
 ├── sections/                  # hero, about, projects, contact
 ├── styles/                    # index.css (@theme, reset, @utility), fonts.css
 ├── App.tsx
-└── main.tsx
+├── main.tsx                   # entrada de inicio (index.html)
+└── projects-main.tsx          # entrada de proyectos (proyectos/index.html)
 ```
+
+## Páginas
+
+El sitio tiene dos páginas estáticas, sin router: Vite las construye como entradas separadas (`build.rollupOptions.input` en `vite.config.ts`).
+
+- **Inicio** (`/`, `index.html` → `main.tsx` → `App`): hero, sobre mí, los primeros `HOME_PROJECT_LIMIT` (4) proyectos con el enlace «Ver todos los proyectos» y contacto.
+- **Proyectos** (`/proyectos/`, `proyectos/index.html` → `projects-main.tsx` → `ProjectsPage`): todos los proyectos, en el mismo orden que en inicio.
+- `FloatingNav` y `Footer` reciben `page`. En la página de proyectos, los enlaces de sección vuelven a inicio (`/#sobre-mi`) y «Proyectos» queda marcado con `aria-current="page"` (`sectionHref` en `lib/links.ts`).
+- `LanguageProvider` recibe `page` para poner el título y la descripción de cada página al cambiar de idioma.
+- Añadir un proyecto: basta con añadirlo en `content/projects.ts`; aparece en la página de proyectos y, si queda entre los cuatro primeros, también en inicio.
 
 ## i18n
 
 - `es.ts` es la fuente de estructura; `en.ts` implementa el mismo tipo.
 - `useLanguage()` expone `locale`, `setLocale`, `t` y `tx`.
 - Persistencia en `localStorage` con la clave `renzo.locale`; por defecto `es`.
-- Un script inline en `index.html` fija `document.documentElement.lang` antes del primer paint.
+- Un script inline en `index.html` y `proyectos/index.html` (idéntico, mismo hash en la CSP) fija `document.documentElement.lang` antes del primer paint.
 - No hay componentes duplicados por idioma. Los textos de proyecto son objetos `{ es, en }`.
 - La paridad de claves la garantiza `tsc` mediante el tipo `Dictionary`; el cambio de idioma y su persistencia los cubre una prueba E2E.
 
@@ -71,7 +83,8 @@ src/
 - Despliegue: **Vercel** (framework Vite, salida `dist`, configuración en `vercel.json`).
 - URL pública: se inyecta en build desde `VITE_SITE_URL`; si no existe, Vercel usa `VERCEL_PROJECT_PRODUCTION_URL`. En local cae a `http://localhost:5173`.
 - `index.html`: `canonical`, `og:url`, `og:image` con dimensiones/alt, `twitter:card=summary_large_image`, `google-site-verification` y `robots`. Usa el marcador `%SITE_URL%`, que un plugin de Vite sustituye.
-- `public/sitemap.xml` y `public/robots.txt` (con `Sitemap:`) usan el mismo marcador; el plugin los reescribe en `dist`.
+- `proyectos/index.html` tiene su propio `canonical`, `og:url`, título y descripción.
+- `public/sitemap.xml` (inicio y `/proyectos/`) y `public/robots.txt` (con `Sitemap:`) usan el mismo marcador; el plugin los reescribe en `dist`.
 - Si cambia el dominio, basta con cambiar `VITE_SITE_URL` en Vercel (o el dominio del proyecto).
 
 ## Hero y efecto de silueta
