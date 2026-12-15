@@ -122,7 +122,6 @@ export function Projects() {
             href={PROJECTS_PAGE_PATH}
           >
             {t.projects.viewAll}
-            <span className="text-sm font-medium text-muted tabular-nums">({projects.length})</span>
             <Icon
               name="arrow-right"
               size={18}

@@ -59,7 +59,6 @@ export const es: Dictionary = {
     intro:
       'Todo lo que he construido: aplicaciones web y de escritorio, experimentos y herramientas. Los más importantes van primero y todos tienen el código abierto en GitHub.',
     back: 'Volver al inicio',
-    count: 'proyectos',
   },
   contact: {
     title: 'Hablemos.',

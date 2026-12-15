@@ -41,10 +41,6 @@ export function ProjectsPage() {
                 className="font-body text-[clamp(3rem,1.8rem+6vw,7rem)] font-bold leading-[0.95] tracking-[-0.04em] text-highlight"
               >
                 {t.projectsPage.title}
-                <span className="ml-3 align-top text-[0.28em] font-semibold tracking-normal text-accent tabular-nums">
-                  {projects.length}
-                  <span className="sr-only"> {t.projectsPage.count}</span>
-                </span>
               </h1>
               <p className="max-w-[34rem] text-lg leading-[1.55] text-muted md:justify-self-end">
                 {t.projectsPage.intro}

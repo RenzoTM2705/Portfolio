@@ -60,7 +60,6 @@ export type Dictionary = {
     title: string
     intro: string
     back: string
-    count: string
   }
   contact: {
     title: string

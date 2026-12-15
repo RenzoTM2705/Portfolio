@@ -59,7 +59,6 @@ export const en: Dictionary = {
     intro:
       "Everything I've built: web and desktop apps, experiments and tools. The most important ones come first, and all of them have their source code on GitHub.",
     back: 'Back to home',
-    count: 'projects',
   },
   contact: {
     title: "Let's talk.",
