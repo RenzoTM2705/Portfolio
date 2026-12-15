@@ -1,4 +1,4 @@
-﻿# Memory — Portfolio RENZO
+# Memory — Portfolio RENZO
 
 ## Decisiones cerradas
 
@@ -21,7 +21,7 @@
 - `public/fonts/zoon-hoot/Zoon Hoot.woff2`: fuente display; se referencia como `Zoon%20Hoot.woff2`.
 - `public/Renzo-Logo-R.webp`: 583×583, WebP con alfa; monograma R. Se usa en el navbar (escritorio, barra móvil y menú móvil) y en el footer, y es la fuente de los favicons (`favicon.ico`, `favicon-32x32.png`, `favicon-192x192.png`, `apple-touch-icon.png`).
 - La imagen de «Sobre mí» se renderiza con `alt=""` y `aria-hidden` por ser decorativa.
-- `public/images/projects/fechas-vencimiento.webp` y `cuentas-claras.webp`: 2400×1200 (2:1), 43 KB y 73 KB; conectadas en `projects.ts` y verificadas a 375/768/1440 px (`object-fit: cover`, sin overflow). Faltan Lanza la moneda y NutricionAgent.
+- Miniaturas de proyectos en `src/assets/projects` (`<slug>.webp` 1600×1000 y `<slug>-800.webp`), importadas con `import.meta.glob`: Vite les añade hash, así que al cambiar una imagen cambia su URL y la caché nunca sirve una versión vieja.
 
 ## Tipografía
 
