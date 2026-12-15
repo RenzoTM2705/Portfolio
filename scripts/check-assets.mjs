@@ -13,10 +13,10 @@ const assets = [
   ['Favicon', ['public/favicon.ico']],
   ['Apple touch icon', ['public/apple-touch-icon.png']],
   ...['mysound', 'sneaker-landing', 'fechas-vencimiento', 'cuentas-claras', 'lanza-la-moneda'].flatMap((slug) => [
-    [`Miniatura ${slug}`, [`public/images/projects/${slug}.webp`]],
-    [`Miniatura ${slug} (800)`, [`public/images/projects/${slug}-800.webp`]],
+    [`Miniatura ${slug}`, [`src/assets/projects/${slug}.webp`]],
+    [`Miniatura ${slug} (800)`, [`src/assets/projects/${slug}-800.webp`]],
   ]),
-  ['Miniatura NutricionAgent (opcional, hay fallback)', ['public/images/projects/nutricion-agent.webp']],
+  ['Miniatura NutricionAgent (opcional, hay fallback)', ['src/assets/projects/nutricion-agent.webp']],
 ]
 
 let missing = 0
