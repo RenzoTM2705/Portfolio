@@ -41,7 +41,7 @@
 
 | Dato | Valor | Estado |
 |---|---|---|
-| Correo | `renzotaypicahuana27@gmail.com` | Tomado de la configuración local de Git; confirmar antes de publicar. |
+| Correo | `renzo.tm.dev@gmail.com` | Correo público de contacto; también recibe el formulario. |
 | GitHub | `https://github.com/RenzoTM2705` | Tomado de los remotos de tus repositorios; confirmar. |
 | CV | — | Pendiente de PDF. |
 | Dominio | — | Pendiente. |

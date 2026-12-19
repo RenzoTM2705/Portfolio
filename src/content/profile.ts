@@ -3,11 +3,8 @@ import type { LocalizedText } from '../i18n/types'
 export const profile = {
   name: 'Renzo',
   displayName: 'RENZO',
-  /**
-   * Correo tomado de la configuración local de Git.
-   * Confírmalo antes de publicar el portfolio.
-   */
-  email: 'renzotaypicahuana27@gmail.com',
+  /** Correo público de contacto (botón «Copiar correo»). */
+  email: 'renzo.tm.dev@gmail.com',
   github: 'https://github.com/RenzoTM2705',
   linkedin: 'https://www.linkedin.com/in/renzo-taypicahuana/',
   cv: {
