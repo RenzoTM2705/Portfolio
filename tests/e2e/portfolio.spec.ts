@@ -44,7 +44,7 @@ test('la vista de proyectos lista todos y se llega desde inicio', async ({ page 
   await expect(page).toHaveURL(/\/proyectos\/$/)
   await expect(page).toHaveTitle('Proyectos — Renzo')
   await expect(page.getByRole('heading', { level: 1, name: /Proyectos/ })).toBeVisible()
-  await expect(page.locator('#contenido li')).toHaveCount(6)
+  await expect(page.locator('#contenido li')).toHaveCount(8)
 
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth - window.innerWidth,
