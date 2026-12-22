@@ -51,10 +51,25 @@ const thumbnail = (slug: string, position?: string): ProjectImage => {
  * Datos reales tomados de los repositorios locales y de GitHub.
  * Los enlaces de demo solo se muestran si existen.
  * Orden: por importancia, no por fecha. Primero los proyectos principales
- * (MySound y NutricionAgent), después las aplicaciones terminadas y los
+ * (OBJECT, MySound, NutritionAgent y The Evolution), después las aplicaciones y los
  * experimentos. Lanza la moneda va al final hasta que haya uno mejor.
  */
 export const projects: Project[] = [
+  {
+    slug: 'object',
+    name: 'OBJECT',
+    year: '2026',
+    description: {
+      es: 'Configurador 3D de producto: una zapatilla que se personaliza pieza a pieza, con material, color y accesorios en tiempo real. Importa y exporta modelos GLB, guarda los diseños en la nube y los comparte por enlace.',
+      en: 'A 3D product configurator: a sneaker customized part by part, with material, color and accessories in real time. It imports and exports GLB models, saves designs to the cloud and shares them by link.',
+    },
+    status: { es: 'Publicado', en: 'Live' },
+    tech: ['React', 'TypeScript', 'Three.js', 'React Three Fiber', 'Supabase', 'Tailwind CSS'],
+    repo: 'https://github.com/RenzoTM2705/object',
+    demo: 'https://object-3d.vercel.app/',
+    image: thumbnail('object'),
+    featured: true,
+  },
   {
     slug: 'mysound',
     name: 'MySound',
@@ -63,7 +78,7 @@ export const projects: Project[] = [
       es: 'Isla flotante para Windows que muestra y controla lo que suena en Spotify, YouTube Music y YouTube con los controles multimedia del sistema. Visualizador con audio real, temas propios y sin telemetría.',
       en: 'A floating island for Windows that shows and controls what is playing on Spotify, YouTube Music and YouTube through the system media controls. Real-audio visualizer, custom themes and no telemetry.',
     },
-    status: { es: 'Versión 0.1.0', en: 'Version 0.1.0' },
+    status: { es: 'Versión 0.2.0', en: 'Version 0.2.0' },
     tech: ['Tauri', 'Rust', 'React', 'TypeScript', 'Tailwind CSS'],
     repo: 'https://github.com/RenzoTM2705/MySound',
     image: thumbnail('mysound'),
@@ -71,17 +86,30 @@ export const projects: Project[] = [
   },
   {
     slug: 'nutricion-agent',
-    name: 'NutricionAgent',
+    name: 'NutritionAgent',
     year: '2026',
     description: {
       es: 'Asistente nutricional de escritorio con IA local (Ollama) o una API compatible con OpenAI. Registra comidas, calcula macros, TDEE y balance energético en Python, no en el modelo, y guarda la memoria en Markdown en la propia máquina. Busca valores nutricionales en USDA y Open Food Facts.',
       en: 'A desktop nutrition assistant with local AI (Ollama) or an OpenAI-compatible API. It logs meals and computes macros, TDEE and energy balance in Python rather than in the model, keeping its Markdown memory on the machine. Nutrition values come from USDA and Open Food Facts.',
     },
-    status: { es: 'En desarrollo', en: 'In progress' },
+    status: { es: 'Versión 0.3.0', en: 'Version 0.3.0' },
     tech: ['Python', 'React', 'Tailwind CSS', 'pywebview', 'Ollama'],
-    repo: 'https://github.com/RenzoTM2705/NutricionAgent',
+    repo: 'https://github.com/RenzoTM2705/NutritionAgent',
     image: thumbnail('nutricion-agent', 'center top'),
-    featured: true,
+  },
+  {
+    slug: 'the-evolution',
+    name: 'The Evolution',
+    year: '2026',
+    description: {
+      es: 'Landing editorial y bilingüe sobre la historia de la tecnología: una intro audiovisual y seis capítulos animados con el scroll, desde los primeros instrumentos de cálculo hasta la inteligencia artificial.',
+      en: 'A bilingual editorial landing page on the history of technology: an audiovisual intro and six scroll-animated chapters, from the first calculating instruments to artificial intelligence.',
+    },
+    status: { es: 'Publicado', en: 'Live' },
+    tech: ['React', 'TypeScript', 'Three.js', 'GSAP', 'Tailwind CSS'],
+    repo: 'https://github.com/RenzoTM2705/the-evolution-landing',
+    demo: 'https://the-evolution-landing.vercel.app/',
+    image: thumbnail('the-evolution'),
   },
   {
     slug: 'fechas-vencimiento',
@@ -107,6 +135,7 @@ export const projects: Project[] = [
     status: { es: 'Terminado', en: 'Completed' },
     tech: ['React', 'TypeScript', 'Tailwind CSS', 'Spring Boot'],
     repo: 'https://github.com/RenzoTM2705/CuentasClaras',
+    demo: 'https://cuentas-claras-teal.vercel.app/',
     image: thumbnail('cuentas-claras', 'center top'),
   },
   {
