@@ -12,7 +12,7 @@ const assets = [
   ['Logo', ['public/Renzo-Logo-R.webp']],
   ['Favicon', ['public/favicon.ico']],
   ['Apple touch icon', ['public/apple-touch-icon.png']],
-  ...['mysound', 'nutricion-agent', 'sneaker-landing', 'fechas-vencimiento', 'cuentas-claras', 'lanza-la-moneda'].flatMap((slug) => [
+  ...['object', 'the-evolution', 'mysound', 'nutricion-agent', 'sneaker-landing', 'fechas-vencimiento', 'cuentas-claras', 'lanza-la-moneda'].flatMap((slug) => [
     [`Miniatura ${slug}`, [`src/assets/projects/${slug}.webp`]],
     [`Miniatura ${slug} (800)`, [`src/assets/projects/${slug}-800.webp`]],
   ]),
