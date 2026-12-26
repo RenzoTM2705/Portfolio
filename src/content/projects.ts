@@ -50,11 +50,24 @@ const thumbnail = (slug: string, position?: string): ProjectImage => {
 /**
  * Datos reales tomados de los repositorios locales y de GitHub.
  * Los enlaces de demo solo se muestran si existen.
- * Orden: por importancia, no por fecha. Primero los proyectos principales
- * (OBJECT, MySound, NutritionAgent y The Evolution), después las aplicaciones y los
- * experimentos. Lanza la moneda va al final hasta que haya uno mejor.
+ * Orden elegido por Renzo: MySound, OBJECT y la landing de la zapatilla abren la
+ * galería; después, por peso del proyecto. Lanza la moneda cierra la lista.
  */
 export const projects: Project[] = [
+  {
+    slug: 'mysound',
+    name: 'MySound',
+    year: '2026',
+    description: {
+      es: 'Isla flotante para Windows que muestra y controla lo que suena en Spotify, YouTube Music y YouTube con los controles multimedia del sistema. Visualizador con audio real, temas propios y sin telemetría.',
+      en: 'A floating island for Windows that shows and controls what is playing on Spotify, YouTube Music and YouTube through the system media controls. Real-audio visualizer, custom themes and no telemetry.',
+    },
+    status: { es: 'Versión 0.2.0', en: 'Version 0.2.0' },
+    tech: ['Tauri', 'Rust', 'React', 'TypeScript', 'Tailwind CSS'],
+    repo: 'https://github.com/RenzoTM2705/MySound',
+    image: thumbnail('mysound'),
+    featured: true,
+  },
   {
     slug: 'object',
     name: 'OBJECT',
@@ -71,18 +84,18 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    slug: 'mysound',
-    name: 'MySound',
+    slug: 'sneaker-landing',
+    name: 'Sneaker landing',
     year: '2026',
     description: {
-      es: 'Isla flotante para Windows que muestra y controla lo que suena en Spotify, YouTube Music y YouTube con los controles multimedia del sistema. Visualizador con audio real, temas propios y sin telemetría.',
-      en: 'A floating island for Windows that shows and controls what is playing on Spotify, YouTube Music and YouTube through the system media controls. Real-audio visualizer, custom themes and no telemetry.',
+      es: 'Landing experimental con una zapatilla 3D que se anima con el scroll y se puede arrastrar para verla de cerca.',
+      en: 'An experimental landing page with a 3D sneaker that animates on scroll and can be dragged to look at it up close.',
     },
-    status: { es: 'Versión 0.2.0', en: 'Version 0.2.0' },
-    tech: ['Tauri', 'Rust', 'React', 'TypeScript', 'Tailwind CSS'],
-    repo: 'https://github.com/RenzoTM2705/MySound',
-    image: thumbnail('mysound'),
-    featured: true,
+    status: { es: 'Experimento', en: 'Experiment' },
+    tech: ['React', 'Three.js', 'React Three Fiber', 'GSAP'],
+    repo: 'https://github.com/RenzoTM2705/sneaker-landing',
+    demo: 'https://sneaker-landing-smoky.vercel.app/',
+    image: thumbnail('sneaker-landing', 'center 40%'),
   },
   {
     slug: 'nutricion-agent',
@@ -137,20 +150,6 @@ export const projects: Project[] = [
     repo: 'https://github.com/RenzoTM2705/CuentasClaras',
     demo: 'https://cuentas-claras-teal.vercel.app/',
     image: thumbnail('cuentas-claras', 'center top'),
-  },
-  {
-    slug: 'sneaker-landing',
-    name: 'Sneaker landing',
-    year: '2026',
-    description: {
-      es: 'Landing experimental con una zapatilla 3D que se anima con el scroll y se puede arrastrar para verla de cerca.',
-      en: 'An experimental landing page with a 3D sneaker that animates on scroll and can be dragged to look at it up close.',
-    },
-    status: { es: 'Experimento', en: 'Experiment' },
-    tech: ['React', 'Three.js', 'React Three Fiber', 'GSAP'],
-    repo: 'https://github.com/RenzoTM2705/sneaker-landing',
-    demo: 'https://sneaker-landing-smoky.vercel.app/',
-    image: thumbnail('sneaker-landing', 'center 40%'),
   },
   {
     slug: 'lanza-la-moneda',

@@ -14,6 +14,18 @@
 - Seguridad: CSP estricta en `vercel.json` con hash del script inline de idioma (en una sola línea); `scripts/check-csp.mjs` hace fallar el build si no coincide. `/api/contact` exige `Origin` y usa Redis de Upstash para el límite si está configurado.
 - Documentación de cambios (commits, PR, docs) en español.
 
+## Rediseño 3D (2026-12-26)
+
+Manda sobre lo que diga más abajo este archivo. Detalle en `docs/DISENO-3D.md`.
+
+- Repositorio nuevo para sustituir a `Portfolio`; trabajo en `feat/experiencia-3d`.
+- Three.js, React Three Fiber y drei aprobados. Hero en HTML con la foto actual; sin letras ni personaje 3D.
+- Tecnologías: `TechCarousel` (anillo 3D) sustituye a `TechMarquee`.
+- Proyectos: `Gallery` y `Exhibit` sustituyen a la lista editorial, en Inicio y en `/proyectos/`.
+- RENZO en Archivo Expanded Black, en plano (sustituye a Zoon Hoot; descartadas las letras 3D y Fredoka).
+- Orden: MySound, OBJECT, Sneaker landing, NutritionAgent, The Evolution, FechasVencimiento, CuentasClaras, Lanza la moneda.
+- Formulario sin cambios: Vercel Function + Resend.
+
 ## Assets entregados
 
 - `public/images/hero/foto-hero.webp`: 1672 × 941, alfa real (76 % transparente). Es el LCP del hero.
@@ -41,7 +53,7 @@
 - Vista dedicada `/proyectos/` (segunda entrada de Vite, sin router): lista todos los proyectos. Inicio muestra solo los 4 primeros (`HOME_PROJECT_LIMIT`) y el enlace «Ver todos los proyectos».
 
 - FechasVencimiento va sin enlace de demo: la web publicada es la aplicación real de una tienda y exige iniciar sesión.
-- La fuente de los CV está en `E:\Proyectos\Boveda-RENZO\Carrera\CV`; el PDF se genera desde ahí y no se edita a mano.
+- Los CV publicados son los PDF de `public/cv/`; su fuente en Markdown se retiró el 2026-12-25.
 
 ## Restricciones vigentes
 

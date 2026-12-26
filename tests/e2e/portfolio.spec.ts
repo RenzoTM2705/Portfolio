@@ -56,6 +56,115 @@ test('la vista de proyectos lista todos y se llega desde inicio', async ({ page 
   expect(errors).toEqual([])
 })
 
+test('al señalar un proyecto se centra en plano desde cualquier punto de la sala', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'En táctil las fichas están siempre visibles.')
+  await expect(page.locator('#proyectos h3')).toHaveText([
+    'MySound',
+    'OBJECT',
+    'Sneaker landing',
+    'NutritionAgent',
+  ])
+
+  // Avance por la sala (en piezas) y pieza que se señala.
+  for (const [position, index] of [[0, 0], [0.4, 1], [1, 2], [3, 3]]) {
+    await page.mouse.move(2, 2)
+    await page.locator('#proyectos ol').evaluate((node, at) => {
+      const room = node.parentElement!.parentElement!
+      const top = room.getBoundingClientRect().top + window.scrollY
+      window.scrollTo({ top: top + ((room.offsetHeight - window.innerHeight) * at) / 3, behavior: 'instant' })
+    }, position)
+
+    const piece = page.locator('#proyectos li').nth(index)
+    const details = piece.locator('a', { hasText: 'Ver repositorio' }).locator('../..')
+    await expect(details).toHaveCSS('opacity', '0')
+    await page.waitForTimeout(400)
+
+    // La pieza flota sin parar: se mueve el ratón a su centro en vez de esperar a que se detenga.
+    const image = piece.getByRole('img')
+    const box = (await image.boundingBox())!
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
+    await expect(details).toHaveCSS('opacity', '1')
+    await expect
+      .poll(async () => {
+        const now = (await image.boundingBox())!
+        return Math.abs(now.x + now.width / 2 - page.viewportSize()!.width / 2)
+      })
+      .toBeLessThan(3)
+  }
+})
+
+test('el nombre más largo no pisa su descripción', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'En táctil la descripción va debajo del nombre.')
+  for (const width of [1024, 1280, 1440]) {
+    await page.setViewportSize({ width, height: 700 })
+    await page.goto('/proyectos/')
+    const piece = page.locator('#contenido li', { hasText: 'FechasVencimiento' })
+    await piece.getByRole('link').first().focus()
+    // Centrada y con hueco entre el nombre y el texto, medido en el mismo instante.
+    await expect
+      .poll(() =>
+        piece.evaluate((node) => {
+          const range = document.createRange()
+          range.selectNodeContents(node.querySelector('h3')!)
+          const image = node.querySelector('img')!.getBoundingClientRect()
+          const text = node.querySelector('article > div')!.getBoundingClientRect()
+          const centered = Math.abs(image.x + image.width / 2 - window.innerWidth / 2) < 3
+          return centered && text.left - range.getBoundingClientRect().right > 12
+        }),
+      )
+      .toBe(true)
+  }
+})
+
+test('una tecnología va al centro solo si el cursor se queda encima', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'En táctil se elige tocando.')
+  const ring = page.getByRole('group', { name: 'Tecnologías' })
+  await ring.scrollIntoViewIfNeeded()
+  await expect(ring.locator('canvas')).toBeVisible()
+  const label = ring.locator('p')
+
+  // Con el giro en pausa y React al frente, el centro siempre cae sobre una placa.
+  await page.getByRole('button', { name: 'Pausar animación' }).click()
+  await ring.focus()
+  await page.keyboard.press('ArrowRight')
+  await page.waitForTimeout(1500)
+  await page.keyboard.press('Escape')
+  await expect(label).toHaveText('')
+  const box = (await ring.boundingBox())!
+
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height * 0.45)
+  await page.waitForTimeout(80)
+  await page.mouse.move(box.x + box.width / 2, box.y + 4)
+  await page.waitForTimeout(700)
+  await expect(label).toHaveText('')
+
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height * 0.45)
+  await expect(label).toHaveText('React')
+})
+
+test('el teclado recorre las tecnologías y los proyectos', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'Navegación con teclado en escritorio.')
+  const ring = page.getByRole('group', { name: 'Tecnologías' })
+  await ring.focus()
+  await page.keyboard.press('ArrowRight')
+  await expect(ring.getByText('React', { exact: true })).toBeVisible()
+  await page.keyboard.press('ArrowRight')
+  await expect(ring.getByText('TypeScript', { exact: true })).toBeVisible()
+
+  const links = page.locator('#proyectos li').nth(1).getByRole('link')
+  await page.locator('#proyectos li').first().getByRole('link').last().focus()
+  await page.keyboard.press('Tab')
+  await expect(links.first()).toBeFocused()
+  await expect(links.first()).toBeInViewport()
+})
+
+test('con movimiento reducido no hay sala y las fichas se leen', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.reload()
+  await expect(page.getByRole('link', { name: /Ver demo/ }).first()).toBeAttached()
+  await expect(page.locator('#proyectos nav')).toHaveCount(0)
+})
+
 test('cambia a inglés y recuerda el idioma al recargar', async ({ page, isMobile }) => {
   if (isMobile) await page.getByRole('button', { name: 'Abrir menú' }).click()
 

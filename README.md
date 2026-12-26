@@ -1,6 +1,6 @@
 # Portfolio RENZO
 
-Portfolio personal de una página, bilingüe (ES/EN), con identidad editorial oscura y un hero tipográfico con efecto de silueta.
+Portfolio personal de una página, bilingüe (ES/EN), con identidad oscura y dos escenas 3D: carrusel circular de tecnologías y galería de proyectos.
 
 
 ## Despliegue
@@ -35,6 +35,7 @@ Los detalles de configuración están en [docs/BACKEND.md](./docs/BACKEND.md).
 - [brief.md](./brief.md)
 - [architecture.md](./architecture.md)
 - [task.md](./task.md)
+- [docs/DISENO-3D.md](./docs/DISENO-3D.md)
 - [docs/UX.md](./docs/UX.md)
 - [docs/ASSETS.md](./docs/ASSETS.md)
 - [docs/BACKEND.md](./docs/BACKEND.md)

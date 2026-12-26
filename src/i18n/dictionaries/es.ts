@@ -40,6 +40,7 @@ export const es: Dictionary = {
     techLabel: 'Tecnologías',
     techPause: 'Pausar animación',
     techResume: 'Reanudar animación',
+    techHint: 'Arrastra para girar. Deja el cursor sobre un logotipo, o tócalo, para traerlo al centro.',
   },
   projects: {
     title: 'Proyectos',
@@ -53,6 +54,7 @@ export const es: Dictionary = {
     previewPending: 'Captura pendiente',
     screenshot: 'Captura de',
     viewAll: 'Ver todos los proyectos',
+    index: 'Recorrer la galería',
   },
   projectsPage: {
     title: 'Proyectos',
@@ -92,7 +94,7 @@ export const es: Dictionary = {
   },
   footer: {
     backToTop: 'Volver arriba',
-    builtWith: 'Diseñado y construido con React, TypeScript y CSS.',
+    builtWith: 'Diseñado y construido con React, TypeScript y Three.js.',
   },
   common: {
     external: 'Se abre en una pestaña nueva',

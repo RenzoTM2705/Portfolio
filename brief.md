@@ -16,8 +16,8 @@
 - **Navegación:** flotante, con GitHub, Inicio, Sobre mí, Proyectos, Contacto, CV y selector ES/EN.
 - **Idiomas:** español e inglés, cambio instantáneo sin recarga, persistencia en `localStorage`.
 - **Hero:** composición tipográfica a pantalla completa con efecto de silueta sobre una foto PNG transparente.
-- **Sobre mí:** presentación profesional, marquesina de tecnologías y acceso al CV.
-- **Proyectos:** línea de tiempo curva, alternando lados en escritorio y una columna en móvil.
+- **Sobre mí:** presentación profesional, carrusel 3D de tecnologías y acceso al CV.
+- **Proyectos:** galería 3D que se recorre con el scroll en escritorio y una columna en móvil.
 - **Contacto:** copia de correo y formulario validado con backend propio (Vercel Functions + Resend).
 - **Fuera de alcance por ahora:** blog, CMS, base de datos, autenticación, pagos, multi-página, panel de administración.
 
@@ -30,9 +30,10 @@
   - Texto principal: `#C6DEC6`
   - Resaltado: `#C5EFCB`
   - Acento: `#A9C5A0`
-  - Secundario: `#758173`
+  - Secundario: `#8B988A`
+  - Luz cálida (solo interacción): `#FFC48A`
 - **Tipografía:**
-  - Display: **Zoon Hoot** (archivo entregado).
+  - Display: **Archivo Expanded Black** (SIL OFL), solo para RENZO.
   - Texto e interfaz: **Manrope Variable**.
 - **Dirección visual:** editorial, orgánica, mucho aire, líneas finas, radios asimétricos, grano sutil y movimiento contenido.
 - **Imágenes:** foto personal WebP con transparencia para el hero y una imagen en blanco y negro como fondo sutil de «Sobre mí». No se generará ni alterará el rostro o el cuerpo.
@@ -54,9 +55,9 @@
 | RF-01 | Navegación por anclas entre las cuatro secciones | Must | Enlaces nativos, scroll suave, offset correcto y sección activa visible. |
 | RF-02 | Cambio ES/EN sin recarga | Must | Todo el texto cambia, el scroll se conserva y la preferencia persiste. |
 | RF-03 | Hero con efecto de silueta | Must | Relleno fuera de la silueta, contorno sobre ella y foto visible por el interior de las letras. |
-| RF-04 | Marquesina de tecnologías | Must | Se pausa al pasar el puntero o con el botón, se arrastra con puntero/tacto, se desplaza con flechas y respeta movimiento reducido. |
+| RF-04 | Carrusel circular 3D de tecnologías | Must | Se arrastra, se pausa, se maneja con flechas; al señalar un logotipo se detiene, gana volumen y muestra nombre y color. |
 | RF-05 | CV | Should | Descarga si existe el PDF; si no, ofrece solicitud honesta por contacto. |
-| RF-06 | Timeline de proyectos | Must | Orden más reciente primero, tarjetas alternadas en escritorio y columna en móvil. |
+| RF-06 | Galería de proyectos | Must | Piezas flotantes por orden de importancia que se ponen en plano y muestran su ficha con ratón, foco o tacto. |
 | RF-07 | Copiar correo | Must | Clipboard API con fallback, confirmación visual y `aria-live`. |
 | RF-08 | Formulario de contacto | Must | Labels visibles, validación accesible, estados de envío y error; sin éxito simulado. |
 | RF-09 | Responsive | Must | Sin overflow horizontal en 320, 375, 390, 768, 1024, 1440 y 1920 px. |
@@ -64,7 +65,7 @@
 
 ## Requisitos no funcionales
 
-- **Rendimiento:** assets optimizados, fuentes WOFF2, animaciones con `transform`/`opacity`, sin librerías de animación.
+- **Rendimiento:** assets optimizados, fuentes WOFF2, animaciones con `transform`/`opacity`, escenas 3D con Three.js en carga diferida.
 - **Accesibilidad:** objetivo WCAG 2.2 AA cuando sea viable.
 - **SEO:** title, description, Open Graph, HTML semántico, robots. Sitemap y canonical cuando exista dominio.
 - **Privacidad:** sin cookies no esenciales ni analítica hasta la fase 10.

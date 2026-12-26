@@ -43,6 +43,7 @@ export type Dictionary = {
     techLabel: string
     techPause: string
     techResume: string
+    techHint: string
   }
   projects: {
     title: string
@@ -55,6 +56,7 @@ export type Dictionary = {
     previewPending: string
     screenshot: string
     viewAll: string
+    index: string
   }
   projectsPage: {
     title: string

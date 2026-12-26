@@ -5,7 +5,7 @@ import { resolve } from 'node:path'
 const assets = [
   ['Foto del hero', ['public/images/hero/foto-hero.webp']],
   ['Foto About (blanco y negro)', ['public/images/hero/blanco-negro.webp']],
-  ['Fuente Zoon Hoot', ['public/fonts/zoon-hoot/Zoon Hoot.woff2']],
+  ['Fuente Archivo (RENZO)', ['public/fonts/archivo/archivo-renzo-900.woff2']],
   ['CV ES', ['public/cv/TaypicahuanaRenzo_CV.pdf']],
   ['CV EN', ['public/cv/TaypicahuanaRenzo_CV_English.pdf']],
   ['Open Graph', ['public/images/og/og-image.jpg']],

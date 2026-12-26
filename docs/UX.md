@@ -8,7 +8,7 @@ Un portfolio que se sienta como una publicación independiente: oscuro, botánic
 
 1. **Contraste editorial:** titulares grandes, cuerpo pequeño y mucho aire.
 2. **Orgánico, no decorativo:** curvas, radios asimétricos y líneas finas con función compositiva.
-3. **Movimiento contenido:** entrada, reveals y marquesina; nada secuestra el scroll.
+3. **Movimiento contenido:** carrusel y galería; el scroll avanza la sala, sin bloquearse.
 4. **Una sola acción por zona:** navegar, ver proyectos o escribir.
 5. **Honestidad:** si falta un dato, se muestra un estado claro; no se inventa.
 
@@ -49,7 +49,7 @@ Solo se permiten transparencias y mezclas derivadas de estos colores.
 - **Botones:** rectángulo con radio orgánico, borde de 1px y hover con relleno.
 - **Tarjetas:** superficie casi negra, borde, radio asimétrico y artwork generativo.
 - **Formulario:** inputs con fondo transparente, borde inferior y foco visible.
-- **Marquesina:** dos copias del mismo contenido, avance continuo con `requestAnimationFrame`, pausa accesible, arrastre con puntero/tacto y flechas con foco.
+- **Carrusel de tecnologías:** anillo 3D; detalle en `docs/DISENO-3D.md`.
 
 ## Movimiento
 
@@ -58,16 +58,16 @@ Solo se permiten transparencias y mezclas derivadas de estos colores.
 | Hover/foco | 200ms | ease-out |
 | Reveals | 700ms | ease-out |
 | Entrada del hero | 1100ms | cubic-bezier(.22,1,.36,1) |
-| Marquesina | 60 px/s | lineal |
+| Carrusel | 0,16 rad/s | constante, con inercia al soltar |
 | Flecha hero | 2000ms | cubic-bezier(.4,0,.2,1) |
 
-`prefers-reduced-motion: reduce` desactiva el avance de la marquesina, los reveals y los desplazamientos; la lista se muestra completa y sin arrastre.
+`prefers-reduced-motion: reduce` desactiva el giro automático del carrusel y la sala; los proyectos se ven en plano.
 
 ## Responsive
 
-- **320–390:** una columna, nav compacta, hero con tipografía ajustada, timeline vertical.
+- **320–390:** una columna, nav compacta, hero con tipografía ajustada, proyectos en columna.
 - **768:** dos columnas solo donde aporte; formulario a ancho completo.
-- **1024+:** nav flotante, hero a pantalla completa, timeline alternado.
+- **1024+:** nav flotante, hero a pantalla completa, sala de proyectos 3D.
 - **1440+:** más aire, no más densidad.
 
 ## Accesibilidad

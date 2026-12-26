@@ -3,7 +3,7 @@ import { useLanguage } from '../i18n/LanguageContext'
 import { FloatingNav } from '../components/layout/FloatingNav'
 import { Footer } from '../components/layout/Footer'
 import { Icon } from '../components/ui/Icon'
-import { ProjectList } from '../sections/projects/Projects'
+import { Gallery } from '../sections/projects/Gallery'
 
 /**
  * Vista dedicada a los proyectos (`/proyectos/`): todos, en el mismo orden
@@ -46,9 +46,9 @@ export function ProjectsPage() {
                 {t.projectsPage.intro}
               </p>
             </header>
-
-            <ProjectList items={projects} />
           </div>
+
+          <Gallery items={projects} />
         </section>
       </main>
 
