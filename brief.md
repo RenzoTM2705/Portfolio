@@ -17,7 +17,7 @@
 - **Idiomas:** español e inglés, cambio instantáneo sin recarga, persistencia en `localStorage`.
 - **Hero:** composición tipográfica a pantalla completa con efecto de silueta sobre una foto PNG transparente.
 - **Sobre mí:** presentación profesional, cinta de tecnologías y acceso al CV.
-- **Proyectos:** galería 3D que se recorre con el scroll en escritorio y una columna en móvil.
+- **Proyectos:** consola de cartuchos en inicio; en su página, galería 3D que se recorre con el scroll en escritorio y una columna en móvil.
 - **Contacto:** copia de correo y formulario validado con backend propio (Vercel Functions + Resend).
 - **Fuera de alcance por ahora:** blog, CMS, base de datos, autenticación, pagos, multi-página, panel de administración.
 

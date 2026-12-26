@@ -6,13 +6,15 @@ const assets = [
   ['Foto del hero', ['public/images/hero/foto-hero.webp']],
   ['Foto About (blanco y negro)', ['public/images/hero/blanco-negro.webp']],
   ['Fuente Archivo (RENZO)', ['public/fonts/archivo/archivo-renzo-900.woff2']],
+  ['Fuente Jersey (consola)', ['public/fonts/jersey/jersey-10.woff2']],
+  ['Retrato de la consola', ['src/assets/retrato-consola.png']],
   ['CV ES', ['public/cv/TaypicahuanaRenzo_CV.pdf']],
   ['CV EN', ['public/cv/TaypicahuanaRenzo_CV_English.pdf']],
   ['Open Graph', ['public/images/og/og-image.jpg']],
   ['Logo', ['public/Renzo-Logo-R.webp']],
   ['Favicon', ['public/favicon.ico']],
   ['Apple touch icon', ['public/apple-touch-icon.png']],
-  ...['object', 'the-evolution', 'mysound', 'nutricion-agent', 'sneaker-landing', 'fechas-vencimiento', 'cuentas-claras', 'lanza-la-moneda'].flatMap((slug) => [
+  ...['object', 'the-evolution', 'mysound', 'nutricion-agent', 'sneaker-landing', 'lanza-la-moneda'].flatMap((slug) => [
     [`Miniatura ${slug}`, [`src/assets/projects/${slug}.webp`]],
     [`Miniatura ${slug} (800)`, [`src/assets/projects/${slug}-800.webp`]],
   ]),

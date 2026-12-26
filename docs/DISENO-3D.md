@@ -1,5 +1,17 @@
 # Diseño 3D
 
+## Consola (v4)
+
+Mezcla de la v2 con la propuesta B («La consola»), pedida por Renzo el 2026-12-26.
+
+- **Inicio:** la sección Proyectos es una consola con seis cartuchos. La galería 3D de la v2 sigue entera en `/proyectos/`.
+- **Colores:** carcasa menta y mandos cálidos (`#FFC48A`): lo cálido sigue señalando dónde actuar. La luz de la sala toma el color de cada cartucho (`color` en `src/content/projects.ts`).
+- **Mandos:** cruceta y flechas cambian de proyecto; A abre la demo y B el código. Sin demo, A queda apagado. Pulsar el cartucho puesto lo saca.
+- **Entrada:** llega tumbada desde el fondo y se endereza con el scroll. Si nadie elige, a los 1,5 s entra MySound.
+- **Pantalla de inicio:** `src/assets/retrato-consola.png` es la foto del hero reducida a cuatro tonos, sin nada generado.
+- **Letra:** Jersey 10 (SIL OFL) solo en pantalla, botones y etiquetas.
+- **Móvil:** la consola pasa a vertical y los cartuchos se deslizan. Con movimiento reducido no hay vuelos ni inclinación.
+
 Rediseño en repositorio propio, pensado para sustituir al portfolio anterior. Conserva contenido, idiomas, estructura y formulario.
 
 ## Paleta y qué transmite
@@ -29,7 +41,7 @@ Cinta continua como la del portfolio original, con logotipos planos y más grand
 - **Sala** (≥ 1024 px con ratón): el scroll avanza entre las piezas; al señalar o enfocar una, viene al centro, en plano y siempre al mismo tamaño, con su ficha debajo (el nombre reserva su ancho, así que nunca pisa la descripción). Es CSS 3D para que las capturas sean nítidas y los enlaces, reales.
 - **Recorrido** (móvil, táctil o ventana pequeña): flujo normal; la pieza se endereza al llegar al centro y la ficha siempre se lee.
 
-- **Orden:** MySound, OBJECT, Sneaker landing (pedido por Renzo); después NutritionAgent, The Evolution, FechasVencimiento, CuentasClaras y Lanza la moneda.
+- **Orden:** MySound, OBJECT, Sneaker landing (pedido por Renzo); después NutritionAgent, The Evolution y Lanza la moneda. Renzo retiró FechasVencimiento y CuentasClaras (2026-12-26); siguen en GitHub.
 
 ## Rendimiento y respaldo
 

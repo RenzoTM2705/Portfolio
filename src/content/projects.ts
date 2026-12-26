@@ -16,6 +16,8 @@ export type ProjectImage = {
 export type Project = {
   slug: string
   name: string
+  /** Color del cartucho y de la luz de la sala en la consola. */
+  color: string
   year: string
   description: LocalizedText
   status?: LocalizedText
@@ -56,6 +58,7 @@ const thumbnail = (slug: string, position?: string): ProjectImage => {
 export const projects: Project[] = [
   {
     slug: 'mysound',
+    color: '#7a35e8',
     name: 'MySound',
     year: '2026',
     description: {
@@ -70,6 +73,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'object',
+    color: '#2b50ff',
     name: 'OBJECT',
     year: '2026',
     description: {
@@ -85,6 +89,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'sneaker-landing',
+    color: '#0a7f93',
     name: 'Sneaker landing',
     year: '2026',
     description: {
@@ -99,19 +104,21 @@ export const projects: Project[] = [
   },
   {
     slug: 'nutricion-agent',
+    color: '#0b8f62',
     name: 'NutritionAgent',
     year: '2026',
     description: {
       es: 'Asistente nutricional de escritorio con IA local (Ollama) o una API compatible con OpenAI. Registra comidas, calcula macros, TDEE y balance energético en Python, no en el modelo, y guarda la memoria en Markdown en la propia máquina. Busca valores nutricionales en USDA y Open Food Facts.',
       en: 'A desktop nutrition assistant with local AI (Ollama) or an OpenAI-compatible API. It logs meals and computes macros, TDEE and energy balance in Python rather than in the model, keeping its Markdown memory on the machine. Nutrition values come from USDA and Open Food Facts.',
     },
-    status: { es: 'Versión 0.3.0', en: 'Version 0.3.0' },
+    status: { es: 'Versión 0.5.0', en: 'Version 0.5.0' },
     tech: ['Python', 'React', 'Tailwind CSS', 'pywebview', 'Ollama'],
     repo: 'https://github.com/RenzoTM2705/NutritionAgent',
     image: thumbnail('nutricion-agent', 'center top'),
   },
   {
     slug: 'the-evolution',
+    color: '#56607a',
     name: 'The Evolution',
     year: '2026',
     description: {
@@ -125,34 +132,8 @@ export const projects: Project[] = [
     image: thumbnail('the-evolution'),
   },
   {
-    slug: 'fechas-vencimiento',
-    name: 'FechasVencimiento',
-    year: '2026',
-    description: {
-      es: 'Aplicación para registrar y vigilar fechas de vencimiento de productos, con lotes independientes, vistas de tabla y tarjetas, y exportación a CSV y Excel.',
-      en: 'An app to track product expiry dates, with independent batches, table and card views, and CSV/Excel export.',
-    },
-    status: { es: 'Terminado', en: 'Completed' },
-    tech: ['React', 'TypeScript', 'Tailwind CSS', 'Supabase', 'Vitest'],
-    repo: 'https://github.com/RenzoTM2705/FechasVencimiento',
-    image: thumbnail('fechas-vencimiento', 'left top'),
-  },
-  {
-    slug: 'cuentas-claras',
-    name: 'CuentasClaras',
-    year: '2026',
-    description: {
-      es: 'Herramienta visual para cargar, combinar y analizar reportes Excel de cuentas por pagar, con resúmenes separados en PEN y USD y sesiones efímeras en memoria.',
-      en: 'A visual tool to load, merge and analyze Excel accounts-payable reports, with separate PEN and USD summaries and ephemeral in-memory sessions.',
-    },
-    status: { es: 'Terminado', en: 'Completed' },
-    tech: ['React', 'TypeScript', 'Tailwind CSS', 'Spring Boot'],
-    repo: 'https://github.com/RenzoTM2705/CuentasClaras',
-    demo: 'https://cuentas-claras-teal.vercel.app/',
-    image: thumbnail('cuentas-claras', 'center top'),
-  },
-  {
     slug: 'lanza-la-moneda',
+    color: '#d3286b',
     name: 'Lanza la moneda',
     year: '2026',
     description: {

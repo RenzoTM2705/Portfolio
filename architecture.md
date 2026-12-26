@@ -52,7 +52,7 @@ src/
 │   └── types.ts
 ├── lib/                       # contact, cx, links (sectionHref)
 ├── pages/                     # ProjectsPage (vista /proyectos/)
-├── sections/                  # hero, about, projects, contact
+├── sections/                  # hero, about, projects, console, contact
 ├── styles/                    # index.css (@theme, reset, @utility), fonts.css
 ├── App.tsx
 ├── main.tsx                   # entrada de inicio (index.html)
@@ -63,7 +63,7 @@ src/
 
 El sitio tiene dos páginas estáticas, sin router: Vite las construye como entradas separadas (`build.rollupOptions.input` en `vite.config.ts`).
 
-- **Inicio** (`/`, `index.html` → `main.tsx` → `App`): hero, sobre mí, los primeros `HOME_PROJECT_LIMIT` (4) proyectos con el enlace «Ver todos los proyectos» y contacto.
+- **Inicio** (`/`, `index.html` → `main.tsx` → `App`): hero, sobre mí, la consola con todos los proyectos, el enlace «Ver la galería de proyectos» y contacto.
 - **Proyectos** (`/proyectos/`, `proyectos/index.html` → `projects-main.tsx` → `ProjectsPage`): todos los proyectos, en el mismo orden que en inicio.
 - `FloatingNav` y `Footer` reciben `page`. En la página de proyectos, los enlaces de sección vuelven a inicio (`/#sobre-mi`) y «Proyectos» queda marcado con `aria-current="page"` (`sectionHref` en `lib/links.ts`).
 - `LanguageProvider` recibe `page` para poner el título y la descripción de cada página al cambiar de idioma.

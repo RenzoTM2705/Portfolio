@@ -3,27 +3,24 @@ import { useLanguage } from '../../i18n/LanguageContext'
 import { PROJECTS_PAGE_PATH } from '../../lib/links'
 import { Icon } from '../../components/ui/Icon'
 import { SectionHeading } from '../../components/ui/SectionHeading'
-import { Gallery } from './Gallery'
+import { Console } from '../console/Console'
 
-/** En inicio se muestran solo los primeros; el resto está en la página de proyectos. */
-export const HOME_PROJECT_LIMIT = 4
-
+/** En inicio, la consola con todos los cartuchos; la galería 3D está en su página. */
 export function Projects() {
   const { t } = useLanguage()
-  const visible = projects.slice(0, HOME_PROJECT_LIMIT)
 
   return (
-    <section id="proyectos" className="section-shell" aria-labelledby="projects-title">
+    <section id="proyectos" className="section-shell overflow-x-clip" aria-labelledby="projects-title">
       <div className="page-container">
         <SectionHeading id="projects-title" title={t.projects.title} intro={t.projects.intro} />
       </div>
 
-      <Gallery items={visible} />
+      <Console items={projects} />
 
       <div className="page-container">
         <div className="mt-[clamp(3rem,6vw,4.5rem)] flex border-t border-line pt-6">
           <a
-            className="group/all inline-flex min-h-11 items-center gap-3 text-lg font-semibold text-highlight transition-colors duration-200 hover:text-text"
+            className="group/all inline-flex min-h-11 items-center gap-3 text-lg font-semibold text-highlight transition-colors duration-200 hover:text-warm"
             href={PROJECTS_PAGE_PATH}
           >
             {t.projects.viewAll}
