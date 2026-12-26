@@ -69,6 +69,8 @@
     scroll-behavior: smooth;
     scrollbar-color: var(--color-line-strong) var(--color-bg);
     -webkit-text-size-adjust: 100%;
+    /* Con esto el recorte de `body` se aplica en el propio body, no en la ventana. */
+    overflow-x: clip;
   }
 
   body {

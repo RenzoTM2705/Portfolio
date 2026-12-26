@@ -2,7 +2,7 @@ import { profile } from '../../content/profile'
 import { useLanguage } from '../../i18n/LanguageContext'
 import { SectionHeading } from '../../components/ui/SectionHeading'
 import { CvLink } from '../../components/layout/CvLink'
-import { TechCarousel } from './TechCarousel'
+import { TechMarquee } from './TechMarquee'
 
 const portraitMask =
   '[mask-image:radial-gradient(ellipse_92%_88%_at_50%_42%,#000_58%,transparent_100%)] [-webkit-mask-image:radial-gradient(ellipse_92%_88%_at_50%_42%,#000_58%,transparent_100%)]'
@@ -83,9 +83,11 @@ export function About() {
           </div>
         </div>
 
-      </div>
 
-      <TechCarousel />
+        <div className="mt-[clamp(3rem,7vw,5rem)]">
+          <TechMarquee />
+        </div>
+      </div>
     </section>
   )
 }

@@ -16,17 +16,13 @@ Las asociaciones de color son tendencias culturales, no efectos garantizados; po
 
 ## Hero
 
-- La foto es la original, sin modificar (`foto-hero.webp`), con el efecto de silueta en CSS. No carga Three.js.
+- La foto es la original, sin modificar (`foto-hero.webp`), con el efecto de silueta en CSS.
 - Tipografía de RENZO: **Archivo Expanded Black** (SIL OFL), en plano y sin redondeos. Elegida entre seis compuestas sobre la foto: peso fuerte, cantos rectos y deja libre la cara. Renzo descartó las letras 3D y el personaje 3D.
 - En vistas de menos de 860 px, el retrato de «Sobre mí» va de fondo, tenue, detrás del texto.
 
 ## Tecnologías
 
-Anillo de 20 placas macizas, sin borde, vistas desde abajo con gran angular, según la referencia de Renzo (rótulo 3D en abanico, grueso y brillante). La placa evita que se vea a través de los logotipos. Las que aún no llegan al frente se ven al fondo, con el logotipo también en la cara posterior.
-
-- Con el cursor encima el anillo se detiene al instante, pero la placa solo va al centro tras 230 ms: así no reacciona al ratón de paso.
-- Tras centrarse, hay que mover el cursor 48 px para elegir otra; el giro no encadena selecciones solo.
-- También: arrastre con inercia, toque, botón de pausa, flechas y Escape. El logotipo elegido toma su color de marca e ilumina el fondo; los logotipos negros usan luz blanca.
+Cinta continua como la del portfolio original, con logotipos planos y más grandes. Se arrastra, se pausa con el botón y se mueve con las flechas. Al señalar un logotipo (o tocarlo), la cinta se detiene y aparecen al instante su placa de fondo, su color de marca, su nombre y su luz. Los logotipos negros usan luz blanca. Renzo descartó el anillo 3D.
 
 ## Proyectos
 
@@ -37,9 +33,8 @@ Anillo de 20 placas macizas, sin borde, vistas desde abajo con gran angular, seg
 
 ## Rendimiento y respaldo
 
-- Three.js (unos 274 KB comprimidos) se carga aparte, después del contenido.
-- La escena se pausa fuera de pantalla y limita la densidad de píxeles.
-- Sin WebGL: lista de tecnologías. Con movimiento reducido: anillo sin giro automático y proyectos en plano.
+- No usa WebGL ni librerías 3D: la profundidad de la galería es CSS 3D.
+- Con movimiento reducido: tecnologías en rejilla con sus nombres y proyectos en plano.
 - Nada se descarga de terceros, así que la CSP no cambia.
 
 ## Formulario

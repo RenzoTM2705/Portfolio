@@ -11,8 +11,8 @@ Portfolio personal de una sola página, construido con React y TypeScript. Prior
 | Capa | Elección | Motivo |
 |---|---|---|
 | Build | Vite 8 | Salida estática, HMR y configuración mínima. |
-| UI | React 19 + TypeScript | Estado de idioma, navegación, formulario, galería y escenas 3D (React Three Fiber). |
-| Estilos | Tailwind v4 (híbrido) + `@theme` | Layout/UI en utilidades; CSS solo para máscaras alfa del hero y keyframes; las escenas 3D usan Three.js. Control total del efecto de silueta, SVG y responsive. |
+| UI | React 19 + TypeScript | Estado de idioma, navegación, formulario, y galería. |
+| Estilos | Tailwind v4 (híbrido) + `@theme` | Layout/UI en utilidades; CSS solo para máscaras alfa del hero y keyframes; la galería usa CSS 3D. Control total del efecto de silueta, SVG y responsive. |
 | Paquete | pnpm 11 | Lockfile único, coherente con el entorno. |
 | i18n | Contexto propio + diccionarios tipados | Cambio instantáneo sin dependencia externa. |
 | Animación | CSS + `IntersectionObserver` + scroll-spy con `requestAnimationFrame` | Menos JS y mejor rendimiento; scroll-spy determinista. |
@@ -145,15 +145,15 @@ El bloque es decorativo (`aria-hidden="true"`); el `h1` real está en un bloque 
 
 - HTML semántico y un solo `h1`.
 - Foco visible, contraste, labels y `aria-live`. (Sin skip link.)
-- `prefers-reduced-motion` desactiva el giro automático del carrusel, animaciones del hero y transiciones largas.
-- El carrusel 3D de tecnologías se detiene al pasar el puntero o con un botón accesible, se arrastra con puntero/tacto y gira con las flechas cuando tiene el foco.
+- `prefers-reduced-motion` desactiva el avance de la cinta, animaciones del hero y transiciones largas.
+- La cinta de tecnologías se detiene al pasar el puntero o con un botón accesible, se arrastra con puntero/tacto y se mueve con las flechas cuando tiene el foco.
 - La foto del hero tiene alt traducido; la imagen de fondo de «Sobre mí» es decorativa (`alt=""`).
 
 ## Decisiones
 
 | Decisión | Motivo |
 |---|---|
-| Tailwind v4 híbrido | Layout/UI en utilidades Tailwind (`@tailwindcss/vite`, `@theme`, `@utility`); CSS restante solo para máscaras alfa del hero y keyframes; las escenas 3D usan Three.js. Sustituye a CSS Modules. |
+| Tailwind v4 híbrido | Layout/UI en utilidades Tailwind (`@tailwindcss/vite`, `@theme`, `@utility`); CSS restante solo para máscaras alfa del hero y keyframes; la galería usa CSS 3D. Sustituye a CSS Modules. |
 | Sin router | Una sola página con anclas. |
 | i18n propio | Dos idiomas, diccionarios pequeños y control total. |
 | Sin Framer Motion | CSS, `IntersectionObserver` y scroll-spy con `requestAnimationFrame` cubren la coreografía. |

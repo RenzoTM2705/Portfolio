@@ -1,6 +1,6 @@
 # Portfolio RENZO
 
-Portfolio personal de una página, bilingüe (ES/EN), con identidad oscura y dos escenas 3D: carrusel circular de tecnologías y galería de proyectos.
+Portfolio personal de una página, bilingüe (ES/EN), con identidad oscura y una galería 3D de proyectos.
 
 
 ## Despliegue

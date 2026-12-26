@@ -43,7 +43,6 @@ export type Dictionary = {
     techLabel: string
     techPause: string
     techResume: string
-    techHint: string
   }
   projects: {
     title: string

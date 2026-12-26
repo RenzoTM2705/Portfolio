@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from 're
 import type { Project } from '../../content/projects'
 import { useLanguage } from '../../i18n/LanguageContext'
 import { cx } from '../../lib/cx'
-import { useMediaQuery, useReducedMotion } from '../../three/support'
+import { useMediaQuery, useReducedMotion } from '../../hooks/useMediaQuery'
 import { Exhibit } from './Exhibit'
 import styles from './Gallery.module.css'
 

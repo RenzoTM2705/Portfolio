@@ -19,7 +19,7 @@
 
 ## Diseño y responsive
 
-- [x] Estilos con **Tailwind v4 híbrido** (`@tailwindcss/vite`, `@theme`, `@utility`); CSS restante solo máscaras alfa del hero y keyframes; escenas 3D con Three.js y galería en CSS Modules.
+- [x] Estilos con **Tailwind v4 híbrido** (`@tailwindcss/vite`, `@theme`, `@utility`); CSS restante solo máscaras alfa del hero y keyframes; cinta y galería en CSS Modules.
 - [x] Coherencia con la dirección editorial/orgánica.
 - [x] 320, 375, 390, 768, 1024, 1440 y 1920 px revisados.
 - [x] Sin overflow horizontal.
@@ -37,7 +37,7 @@
 - [x] Imágenes informativas con alt; decorativas con alt vacío.
 - [x] No se depende solo del color.
 - [x] `prefers-reduced-motion` respetado.
-- [x] Carrusel 3D de tecnologías: pausa con botón, arrastre con puntero/tacto y flechas con foco; sin avance automático con movimiento reducido.
+- [x] Cinta de tecnologías: pausa con botón, arrastre con puntero/tacto y flechas con foco; sin avance automático con movimiento reducido.
 - [x] Menú móvil con focus trap, Escape y restauración de foco.
 
 ## SEO y compartir

@@ -8,7 +8,7 @@ Un portfolio que se sienta como una publicación independiente: oscuro, botánic
 
 1. **Contraste editorial:** titulares grandes, cuerpo pequeño y mucho aire.
 2. **Orgánico, no decorativo:** curvas, radios asimétricos y líneas finas con función compositiva.
-3. **Movimiento contenido:** carrusel y galería; el scroll avanza la sala, sin bloquearse.
+3. **Movimiento contenido:** cinta y galería; el scroll avanza la sala, sin bloquearse.
 4. **Una sola acción por zona:** navegar, ver proyectos o escribir.
 5. **Honestidad:** si falta un dato, se muestra un estado claro; no se inventa.
 
@@ -49,7 +49,7 @@ Solo se permiten transparencias y mezclas derivadas de estos colores.
 - **Botones:** rectángulo con radio orgánico, borde de 1px y hover con relleno.
 - **Tarjetas:** superficie casi negra, borde, radio asimétrico y artwork generativo.
 - **Formulario:** inputs con fondo transparente, borde inferior y foco visible.
-- **Carrusel de tecnologías:** anillo 3D; detalle en `docs/DISENO-3D.md`.
+- **Cinta de tecnologías:** detalle en `docs/DISENO-3D.md`.
 
 ## Movimiento
 
@@ -58,10 +58,10 @@ Solo se permiten transparencias y mezclas derivadas de estos colores.
 | Hover/foco | 200ms | ease-out |
 | Reveals | 700ms | ease-out |
 | Entrada del hero | 1100ms | cubic-bezier(.22,1,.36,1) |
-| Carrusel | 0,16 rad/s | constante, con inercia al soltar |
+| Cinta | 60 px/s | lineal |
 | Flecha hero | 2000ms | cubic-bezier(.4,0,.2,1) |
 
-`prefers-reduced-motion: reduce` desactiva el giro automático del carrusel y la sala; los proyectos se ven en plano.
+`prefers-reduced-motion: reduce` desactiva el avance de la cinta y la sala; los proyectos se ven en plano.
 
 ## Responsive
 

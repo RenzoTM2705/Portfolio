@@ -19,8 +19,9 @@
 Manda sobre lo que diga más abajo este archivo. Detalle en `docs/DISENO-3D.md`.
 
 - Repositorio nuevo para sustituir a `Portfolio`; trabajo en `feat/experiencia-3d`.
-- Three.js, React Three Fiber y drei aprobados. Hero en HTML con la foto actual; sin letras ni personaje 3D.
-- Tecnologías: `TechCarousel` (anillo 3D) sustituye a `TechMarquee`.
+- Hero en HTML con la foto actual; sin letras ni personaje 3D.
+- Tecnologías: `TechMarquee`, cinta plana; placa, color, nombre y luz solo al señalar, sin espera. Descartado el anillo 3D.
+- El código ya no usa Three.js.
 - Proyectos: `Gallery` y `Exhibit` sustituyen a la lista editorial, en Inicio y en `/proyectos/`.
 - RENZO en Archivo Expanded Black, en plano (sustituye a Zoon Hoot; descartadas las letras 3D y Fredoka).
 - Orden: MySound, OBJECT, Sneaker landing, NutritionAgent, The Evolution, FechasVencimiento, CuentasClaras, Lanza la moneda.

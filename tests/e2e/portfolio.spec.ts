@@ -116,40 +116,59 @@ test('el nombre más largo no pisa su descripción', async ({ page, isMobile }) 
   }
 })
 
-test('una tecnología va al centro solo si el cursor se queda encima', async ({ page, isMobile }) => {
-  test.skip(isMobile, 'En táctil se elige tocando.')
-  const ring = page.getByRole('group', { name: 'Tecnologías' })
-  await ring.scrollIntoViewIfNeeded()
-  await expect(ring.locator('canvas')).toBeVisible()
-  const label = ring.locator('p')
+test('al señalar o tocar una tecnología aparecen al instante su nombre y su color', async ({ page, isMobile }) => {
+  const group = page.getByRole('group', { name: 'Tecnologías' })
+  await group.scrollIntoViewIfNeeded()
+  const item = group.locator('[data-tech="a-typescript"]')
+  const name = item.getByText('TypeScript', { exact: true })
+  await expect(name).toHaveCSS('opacity', '0')
 
-  // Con el giro en pausa y React al frente, el centro siempre cae sobre una placa.
-  await page.getByRole('button', { name: 'Pausar animación' }).click()
-  await ring.focus()
-  await page.keyboard.press('ArrowRight')
-  await page.waitForTimeout(1500)
-  await page.keyboard.press('Escape')
-  await expect(label).toHaveText('')
-  const box = (await ring.boundingBox())!
+  const box = (await item.boundingBox())!
+  const x = box.x + box.width / 2
+  const y = box.y + box.height / 2
+  if (isMobile) await page.touchscreen.tap(x, y)
+  else await page.mouse.move(x, y)
 
-  await page.mouse.move(box.x + box.width / 2, box.y + box.height * 0.45)
-  await page.waitForTimeout(80)
-  await page.mouse.move(box.x + box.width / 2, box.y + 4)
-  await page.waitForTimeout(700)
-  await expect(label).toHaveText('')
+  await expect(name).toHaveCSS('opacity', '1')
+  await expect(item.locator('svg')).toHaveCSS('color', 'rgb(49, 120, 198)')
+  // La cinta se detiene mientras está señalada.
+  await page.waitForTimeout(300)
+  const before = (await item.boundingBox())!.x
+  await page.waitForTimeout(400)
+  expect(Math.abs((await item.boundingBox())!.x - before)).toBeLessThan(1)
+})
 
-  await page.mouse.move(box.x + box.width / 2, box.y + box.height * 0.45)
-  await expect(label).toHaveText('React')
+test('sin desbordamiento horizontal y, con movimiento reducido, cada tecnología una sola vez', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'Los anchos se fijan en la propia prueba.')
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  for (const width of [320, 390, 768, 1440]) {
+    await page.setViewportSize({ width, height: 900 })
+    const extra = () => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
+    await expect.poll(extra).toBeLessThanOrEqual(0)
+
+    const group = page.getByRole('group', { name: 'Tecnologías' })
+    await expect(group.getByText('Python', { exact: true }).filter({ visible: true })).toHaveCount(1)
+    const outside = await group.evaluate((node) => {
+      const { right } = node.getBoundingClientRect()
+      return [...node.querySelectorAll('[data-tech^="a-"]')].filter(
+        (item) => item.getBoundingClientRect().right > right + 1,
+      ).length
+    })
+    expect(outside).toBe(0)
+  }
 })
 
 test('el teclado recorre las tecnologías y los proyectos', async ({ page, isMobile }) => {
   test.skip(isMobile, 'Navegación con teclado en escritorio.')
-  const ring = page.getByRole('group', { name: 'Tecnologías' })
-  await ring.focus()
+  const group = page.getByRole('group', { name: 'Tecnologías' })
+  await page.getByRole('button', { name: 'Pausar animación' }).click()
+  await page.keyboard.press('Shift+Tab')
+  await expect(group).toBeFocused()
+  await expect(group.getByText('React', { exact: true }).first()).toHaveCSS('opacity', '1')
+  const first = group.locator('[data-tech="a-python"]')
+  const before = (await first.boundingBox())!.x
   await page.keyboard.press('ArrowRight')
-  await expect(ring.getByText('React', { exact: true })).toBeVisible()
-  await page.keyboard.press('ArrowRight')
-  await expect(ring.getByText('TypeScript', { exact: true })).toBeVisible()
+  expect((await first.boundingBox())!.x).not.toBeCloseTo(before, 0)
 
   const links = page.locator('#proyectos li').nth(1).getByRole('link')
   await page.locator('#proyectos li').first().getByRole('link').last().focus()

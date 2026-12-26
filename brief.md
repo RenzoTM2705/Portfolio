@@ -16,7 +16,7 @@
 - **Navegación:** flotante, con GitHub, Inicio, Sobre mí, Proyectos, Contacto, CV y selector ES/EN.
 - **Idiomas:** español e inglés, cambio instantáneo sin recarga, persistencia en `localStorage`.
 - **Hero:** composición tipográfica a pantalla completa con efecto de silueta sobre una foto PNG transparente.
-- **Sobre mí:** presentación profesional, carrusel 3D de tecnologías y acceso al CV.
+- **Sobre mí:** presentación profesional, cinta de tecnologías y acceso al CV.
 - **Proyectos:** galería 3D que se recorre con el scroll en escritorio y una columna en móvil.
 - **Contacto:** copia de correo y formulario validado con backend propio (Vercel Functions + Resend).
 - **Fuera de alcance por ahora:** blog, CMS, base de datos, autenticación, pagos, multi-página, panel de administración.
@@ -55,7 +55,7 @@
 | RF-01 | Navegación por anclas entre las cuatro secciones | Must | Enlaces nativos, scroll suave, offset correcto y sección activa visible. |
 | RF-02 | Cambio ES/EN sin recarga | Must | Todo el texto cambia, el scroll se conserva y la preferencia persiste. |
 | RF-03 | Hero con efecto de silueta | Must | Relleno fuera de la silueta, contorno sobre ella y foto visible por el interior de las letras. |
-| RF-04 | Carrusel circular 3D de tecnologías | Must | Se arrastra, se pausa, se maneja con flechas; al señalar un logotipo se detiene, gana volumen y muestra nombre y color. |
+| RF-04 | Cinta de tecnologías | Must | Se arrastra, se pausa y se mueve con flechas; al señalar o tocar un logotipo se detiene y muestra fondo, color, nombre y luz. |
 | RF-05 | CV | Should | Descarga si existe el PDF; si no, ofrece solicitud honesta por contacto. |
 | RF-06 | Galería de proyectos | Must | Piezas flotantes por orden de importancia que se ponen en plano y muestran su ficha con ratón, foco o tacto. |
 | RF-07 | Copiar correo | Must | Clipboard API con fallback, confirmación visual y `aria-live`. |
@@ -65,7 +65,7 @@
 
 ## Requisitos no funcionales
 
-- **Rendimiento:** assets optimizados, fuentes WOFF2, animaciones con `transform`/`opacity`, escenas 3D con Three.js en carga diferida.
+- **Rendimiento:** assets optimizados, fuentes WOFF2, animaciones con `transform`/`opacity`, profundidad con CSS 3D, sin librerías.
 - **Accesibilidad:** objetivo WCAG 2.2 AA cuando sea viable.
 - **SEO:** title, description, Open Graph, HTML semántico, robots. Sitemap y canonical cuando exista dominio.
 - **Privacidad:** sin cookies no esenciales ni analítica hasta la fase 10.
