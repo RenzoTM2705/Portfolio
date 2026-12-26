@@ -1,0 +1,584 @@
+.room {
+  --arrive: 0;
+  --turn-x: 0;
+  --turn-y: 0;
+  --cartridge-height: 7.25rem;
+  position: relative;
+  isolation: isolate;
+}
+
+/* ---------- Sala ---------- */
+
+/* La luz toma el color del cartucho que está puesto. */
+.light {
+  position: absolute;
+  z-index: -1;
+  inset: -12% -20% 0;
+  background:
+    radial-gradient(ellipse 44% 46% at 42% 42%, color-mix(in srgb, var(--project) 46%, transparent), transparent 100%),
+    radial-gradient(ellipse 60% 14% at 50% 82%, rgb(197 239 203 / 12%), transparent 100%);
+  opacity: 0.35;
+  transition: opacity 0.7s var(--ease-soft);
+  pointer-events: none;
+}
+
+.on .light {
+  opacity: 1;
+}
+
+.floor {
+  position: absolute;
+  z-index: -1;
+  bottom: -3rem;
+  left: 50%;
+  width: 100vw;
+  height: 46%;
+  overflow: hidden;
+  mask-image: linear-gradient(transparent, #000 60%, transparent);
+  perspective: 420px;
+  perspective-origin: 50% 0;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.floor::before {
+  position: absolute;
+  inset: 0 -60% -40%;
+  background-image:
+    linear-gradient(90deg, var(--color-line) 1px, transparent 1px),
+    linear-gradient(0deg, var(--color-line) 1px, transparent 1px);
+  background-position: 50% 0;
+  background-size: 7rem 7rem;
+  transform: rotateX(62deg);
+  transform-origin: 50% 0;
+  content: '';
+}
+
+.layout {
+  display: grid;
+  gap: 2rem;
+}
+
+/* ---------- Consola ---------- */
+.device {
+  width: 100%;
+  max-width: 27rem;
+  margin-inline: auto;
+  padding-top: 4rem;
+  perspective: 1300px;
+}
+
+.body {
+  position: relative;
+  transform-style: preserve-3d;
+  transform:
+    translate3d(0, calc((1 - var(--arrive)) * 5rem), calc((1 - var(--arrive)) * -420px))
+    rotateX(calc((1 - var(--arrive)) * 48deg - var(--turn-x) * 7deg))
+    rotateY(calc(var(--turn-y) * 11deg));
+  transition: transform 0.25s ease-out;
+}
+
+.shell,
+.layer {
+  border-radius: 1.4rem 1.4rem 4rem 1.4rem;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  background: #54745d;
+  transform: translateZ(calc(var(--layer) * -3px));
+}
+
+.shell {
+  position: relative;
+  display: grid;
+  grid-template-areas: 'screen screen' 'pad buttons';
+  align-items: center;
+  gap: 1.5rem 1rem;
+  padding: 1rem 1rem 1.75rem;
+  background: linear-gradient(155deg, #d6f3da, #a8cfb0 62%, #8fb898);
+  box-shadow:
+    inset 0 2px 0 rgb(255 255 255 / 55%),
+    inset 0 -3px 0 rgb(32 64 42 / 22%);
+}
+
+.bezel {
+  grid-area: screen;
+  padding: 0.85rem 0.85rem 0.6rem;
+  border-radius: 0.75rem 0.75rem 1.9rem 0.75rem;
+  background: #0a100c;
+}
+
+.screen {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #a9d3ae;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 0.55rem;
+  color: #8b988a;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.lamp {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: #2b3a31;
+}
+
+.on .lamp {
+  background: var(--color-warm);
+  box-shadow: 0 0 0.6rem var(--color-warm);
+}
+
+.boot {
+  display: grid;
+  height: 100%;
+  grid-template-columns: 46% 1fr;
+  align-items: end;
+  color: #0d2215;
+  container-type: inline-size;
+}
+
+.boot img {
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.boot p {
+  align-self: center;
+  font-family: 'Jersey', var(--font-mono);
+  line-height: 0.85;
+}
+
+.boot strong {
+  display: block;
+  font-size: 23cqi;
+  font-weight: 400;
+}
+
+.boot span {
+  display: block;
+  margin-top: 0.35em;
+  font-size: 7.6cqi;
+  animation: wait 1.2s steps(1) infinite;
+}
+
+@keyframes wait {
+  60% {
+    opacity: 0.15;
+  }
+}
+
+.picture,
+.picture img {
+  width: 100%;
+  height: 100%;
+}
+
+.picture img {
+  object-fit: cover;
+}
+
+/* Nombre en píxeles mientras entra el cartucho; después, la captura. */
+.loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: #a9d3ae;
+  color: #0d2215;
+  font-family: 'Jersey', var(--font-mono);
+  font-size: clamp(2.2rem, 1.4rem + 2.6vw, 3.8rem);
+  line-height: 0.9;
+  text-align: center;
+  animation: load 0.85s linear both;
+}
+
+@keyframes load {
+  0%,
+  78% {
+    clip-path: inset(0);
+  }
+
+  100% {
+    clip-path: inset(0 0 100%);
+    visibility: hidden;
+  }
+}
+
+/* ---------- Mandos ---------- */
+.pad {
+  position: relative;
+  display: flex;
+  grid-area: pad;
+  justify-self: center;
+}
+
+.padBar {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2.75rem;
+  height: 7.75rem;
+  border-radius: 0.5rem;
+  background: #16211a;
+  transform: translate(-50%, -50%);
+}
+
+.padLeft,
+.padRight {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 3.875rem;
+  height: 2.75rem;
+  padding: 0 0.7rem;
+  background: #16211a;
+  color: #a9c5a0;
+}
+
+.padLeft {
+  border-radius: 0.5rem 0 0 0.5rem;
+}
+
+.padRight {
+  justify-content: flex-end;
+  border-radius: 0 0.5rem 0.5rem 0;
+}
+
+.pad svg {
+  width: 1rem;
+  fill: currentColor;
+}
+
+.pad button:hover {
+  color: var(--color-warm);
+}
+
+.pad button:active svg {
+  transform: scale(0.8);
+}
+
+.pad button:focus-visible {
+  outline-color: #0a100c;
+}
+
+.pad {
+  min-height: 7.75rem;
+  align-items: center;
+}
+
+.buttons {
+  display: grid;
+  grid-area: buttons;
+  grid-template-columns: repeat(2, 3.6rem);
+  gap: 0.75rem;
+  justify-self: center;
+}
+
+.button {
+  display: grid;
+  width: 3.6rem;
+  height: 3.6rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-warm);
+  box-shadow: 0 5px 0 #a96f3c;
+  color: #2a1808;
+  font-family: 'Jersey', var(--font-mono);
+  font-size: 2.2rem;
+  line-height: 1;
+}
+
+.a {
+  grid-column: 2;
+  grid-row: 1;
+  transform: translateY(-0.7rem);
+}
+
+.b {
+  grid-column: 1;
+  grid-row: 1;
+  transform: translateY(0.7rem);
+}
+
+.button[href]:hover {
+  background: #ffe0bf;
+}
+
+.button[href]:active {
+  box-shadow: 0 1px 0 #a96f3c;
+  translate: 0 4px;
+}
+
+/* Sin demo o sin cartucho, el botón está apagado. */
+.button:not([href]) {
+  background: #7d9c85;
+  box-shadow: 0 5px 0 #5f7d67;
+  color: #54745d;
+}
+
+/* ---------- Cartuchos ---------- */
+.cartridge {
+  position: relative;
+  display: block;
+  height: var(--cartridge-height);
+  padding: 0.95rem 0.5rem 0.5rem;
+  border-radius: 0.5rem 0.5rem 0.2rem 0.2rem;
+  background:
+    repeating-linear-gradient(90deg, rgb(0 0 0 / 28%) 0 3px, transparent 3px 8px) 50% 0.35rem / 3.1rem 0.3rem no-repeat,
+    var(--own);
+  box-shadow:
+    inset 0 2px 0 rgb(255 255 255 / 28%),
+    inset 0 -4px 0 rgb(0 0 0 / 24%);
+}
+
+.label {
+  position: relative;
+  display: grid;
+  height: 100%;
+  grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
+  overflow: hidden;
+  border-radius: 0.2rem;
+  background: #eef8ee;
+  container-type: inline-size;
+}
+
+.label img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.labelName {
+  padding: 0.22rem 0.2rem 0.28rem;
+  color: #0d2215;
+  font-family: 'Jersey', var(--font-mono);
+  font-size: min(1.12rem, 14cqi);
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.slot {
+  position: absolute;
+  top: -2.9rem;
+  left: 50%;
+  width: 8.75rem;
+  margin-left: -4.375rem;
+  /* En vuelo cruza los mandos: no debe quedarse con el toque. */
+  pointer-events: none;
+}
+
+.slotEmpty {
+  height: var(--cartridge-height);
+  visibility: hidden;
+}
+
+.shelf {
+  position: relative;
+  display: flex;
+  gap: 0.75rem;
+  margin-inline: calc(var(--gutter) * -1);
+  padding: 1rem var(--gutter) 0.75rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.shelf li {
+  flex: 0 0 8.75rem;
+}
+
+.pick {
+  display: block;
+  width: 100%;
+  border-radius: 0.5rem;
+  transition: transform 0.18s var(--ease-out);
+}
+
+/* Hueco que deja el cartucho puesto. */
+.pick[aria-pressed='true'] {
+  outline: 1px dashed var(--color-line-strong);
+  outline-offset: -1px;
+}
+
+.pick[aria-pressed='true'] .cartridge {
+  opacity: 0;
+}
+
+.pick[aria-pressed='true']:focus-visible {
+  outline: 2px solid var(--color-highlight);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .pick:hover {
+    transform: translateY(-0.75rem);
+  }
+
+  .pick[aria-pressed='true']:hover {
+    transform: none;
+  }
+
+  .pick:hover .label {
+    background: var(--color-warm);
+  }
+}
+
+/* ---------- Ficha ---------- */
+.sheets {
+  display: grid;
+}
+
+.sheet {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.sheetHidden {
+  visibility: hidden;
+}
+
+.title {
+  color: var(--color-highlight);
+  font-size: clamp(1.75rem, 1.2rem + 1.4vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.link {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+.link:hover {
+  color: var(--color-warm);
+}
+
+.key {
+  display: grid;
+  width: 1.6rem;
+  height: 1.6rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-warm);
+  color: #2a1808;
+  font-family: 'Jersey', var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+/* ---------- Apaisada: mandos a los lados ---------- */
+@media (min-width: 47.5rem) {
+  .device {
+    /* Con cartuchos y cabecera, la consola entera cabe en la ventana. */
+    max-width: clamp(38rem, (100svh - 15rem) * 1.72, 56rem);
+  }
+
+  .shell,
+  .layer {
+    border-radius: 2.4rem 2.4rem 5.5rem 5.5rem;
+  }
+
+  .shell {
+    grid-template-areas: 'pad screen buttons';
+    grid-template-columns: 8.75rem minmax(0, 1fr) 8.75rem;
+    gap: 0;
+    padding: 1.4rem 0.75rem 1.6rem;
+  }
+
+  .padLeft,
+  .padRight {
+    width: 3.4rem;
+  }
+
+  .padBar {
+    height: 6.8rem;
+  }
+
+  .buttons {
+    grid-template-columns: repeat(2, 3.2rem);
+    gap: 0.6rem;
+  }
+
+  .button {
+    width: 3.2rem;
+    height: 3.2rem;
+    font-size: 2rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .shelf {
+    display: grid;
+    margin-inline: 0;
+    padding-inline: 0;
+    overflow: visible;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .slot {
+    width: 9rem;
+    margin-left: -4.5rem;
+  }
+}
+
+@media (min-width: 47.5rem) and (max-width: 74.99rem) {
+  .sheets {
+    width: 100%;
+    max-width: 44rem;
+    margin-inline: auto;
+  }
+}
+
+@media (min-width: 75rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) 21rem;
+    align-items: center;
+    gap: 2.5rem clamp(2rem, 4vw, 3.5rem);
+  }
+
+  .device {
+    margin-inline: 0;
+  }
+
+  .shelf {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .sheets {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    padding-top: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boot span {
+    animation: none;
+  }
+}

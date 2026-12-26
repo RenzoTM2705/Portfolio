@@ -7,7 +7,7 @@ Cada proyecto con captura tiene dos archivos WebP 16:10:
 - `<slug>.webp` → 1600×1000, calidad ~82 (pantallas grandes y retina).
 - `<slug>-800.webp` → 800×500, calidad ~80 (móvil y tarjetas pequeñas).
 
-Presentes: `object`, `the-evolution`, `mysound`, `nutricion-agent`, `sneaker-landing`, `fechas-vencimiento`, `cuentas-claras`, `lanza-la-moneda`.
+Presentes: `object`, `the-evolution`, `mysound`, `nutricion-agent`, `sneaker-landing`, `lanza-la-moneda`.
 
 ## Especificaciones
 
@@ -31,4 +31,3 @@ Después, conecta la imagen en `src/content/projects.ts` con `image: thumbnail('
 - Sneaker landing: demo pública en Vercel.
 - Lanza la moneda: demo pública (https://lanza-la-moneda.vercel.app) a 1600×1000, tras el rediseño en pixel art. La versión de 800 px se reduce con filtro *point* (reducción exacta a la mitad) para que los píxeles se mantengan nítidos.
 - NutricionAgent: captura de la vista «Hoy» de la app de escritorio (v0.2.0) aportada por Renzo, recortada a 16:10 sin la barra lateral.
-- FechasVencimiento y CuentasClaras: recorte 16:10 de las previews 2:1 anteriores.

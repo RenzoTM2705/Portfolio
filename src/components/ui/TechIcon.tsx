@@ -1,50 +1,5 @@
-import type { SimpleIcon } from 'simple-icons'
-import {
-  siCss,
-  siFramer,
-  siGit,
-  siGithub,
-  siHtml5,
-  siJavascript,
-  siNodedotjs,
-  siOllama,
-  siPnpm,
-  siPython,
-  siReact,
-  siSpringboot,
-  siSupabase,
-  siTailwindcss,
-  siTestinglibrary,
-  siThreedotjs,
-  siTypescript,
-  siVercel,
-  siVite,
-  siVitest,
-} from 'simple-icons'
+import { techIcons } from '../../content/techIcons'
 import type { TechId } from '../../content/technologies'
-
-const icons: Record<TechId, SimpleIcon> = {
-  react: siReact,
-  typescript: siTypescript,
-  javascript: siJavascript,
-  html5: siHtml5,
-  css: siCss,
-  vite: siVite,
-  tailwind: siTailwindcss,
-  supabase: siSupabase,
-  three: siThreedotjs,
-  framer: siFramer,
-  python: siPython,
-  git: siGit,
-  github: siGithub,
-  vitest: siVitest,
-  'testing-library': siTestinglibrary,
-  ollama: siOllama,
-  spring: siSpringboot,
-  vercel: siVercel,
-  pnpm: siPnpm,
-  node: siNodedotjs,
-}
 
 type TechIconProps = {
   id: TechId
@@ -54,7 +9,7 @@ type TechIconProps = {
 }
 
 export function TechIcon({ id, label, size = 22, className }: TechIconProps) {
-  const icon = icons[id]
+  const icon = techIcons[id]
 
   return (
     <svg

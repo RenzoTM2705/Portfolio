@@ -20,7 +20,19 @@ export function About() {
 
   return (
     <section id="sobre-mi" className="section-shell" aria-labelledby="about-title">
-      <div className="page-container">
+      {/* En vistas reducidas el retrato es fondo: tenue para que el texto mande. */}
+      <img
+        className="pointer-events-none absolute right-0 top-[calc(var(--section-space)*0.6)] h-[min(48rem,125vw)] w-[min(100%,36rem)] object-cover object-[position:center_18%] opacity-35 grayscale [mask-image:linear-gradient(#000_55%,transparent)] lg:hidden"
+        src={profile.aboutPhoto}
+        alt=""
+        aria-hidden="true"
+        width="572"
+        height="1024"
+        loading="lazy"
+        decoding="async"
+      />
+
+      <div className="page-container relative">
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-[clamp(2rem,6vw,6rem)]">
           <div className="min-w-0">
             <SectionHeading stacked id="about-title" title={t.about.title} />
@@ -34,17 +46,6 @@ export function About() {
                 {paragraph}
               </p>
             ))}
-
-            {/* En móvil el retrato va dentro del flujo, no detrás del texto. */}
-            <img
-              className={`mt-10 aspect-[4/5] w-full max-w-[26rem] object-cover object-[position:center_18%] opacity-80 grayscale contrast-[1.08] lg:hidden ${portraitMask}`}
-              src={profile.aboutPhoto}
-              alt=""
-              width="572"
-              height="1024"
-              loading="lazy"
-              decoding="async"
-            />
 
             <dl className="mt-10 max-w-[38rem] border-t border-line">
               {facts.map((fact) => (
@@ -81,6 +82,7 @@ export function About() {
             />
           </div>
         </div>
+
 
         <div className="mt-[clamp(3rem,7vw,5rem)]">
           <TechMarquee />

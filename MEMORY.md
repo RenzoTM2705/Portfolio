@@ -14,6 +14,19 @@
 - Seguridad: CSP estricta en `vercel.json` con hash del script inline de idioma (en una sola línea); `scripts/check-csp.mjs` hace fallar el build si no coincide. `/api/contact` exige `Origin` y usa Redis de Upstash para el límite si está configurado.
 - Documentación de cambios (commits, PR, docs) en español.
 
+## Rediseño 3D (2026-12-26)
+
+Manda sobre lo que diga más abajo este archivo. Detalle en `docs/DISENO-3D.md`.
+
+- Nueva versión de `Portfolio`, sobre su mismo historial; la consola se hizo en `feat/consola`.
+- Hero en HTML con la foto actual; sin letras ni personaje 3D.
+- Tecnologías: `TechMarquee`, cinta plana; placa, color, nombre y luz solo al señalar, sin espera. Descartado el anillo 3D.
+- El código ya no usa Three.js.
+- Proyectos: `Gallery` y `Exhibit` sustituyen a la lista editorial en `/proyectos/`; en Inicio, la consola de cartuchos.
+- RENZO en Archivo Expanded Black, en plano (sustituye a Zoon Hoot; descartadas las letras 3D y Fredoka).
+- Orden: MySound, OBJECT, Sneaker landing, NutritionAgent, The Evolution, Lanza la moneda. FechasVencimiento y CuentasClaras se retiraron el 2026-12-26 por decisión de Renzo: no volver a incluirlos.
+- Formulario sin cambios: Vercel Function + Resend.
+
 ## Assets entregados
 
 - `public/images/hero/foto-hero.webp`: 1672 × 941, alfa real (76 % transparente). Es el LCP del hero.
@@ -38,10 +51,10 @@
 - Proyectos añadidos: MySound (Tauri) y Sneaker landing (demo en Vercel).
 - Orden de proyectos por importancia, no por fecha: OBJECT, MySound, NutritionAgent y The Evolution en Inicio (2026-12-22); después FechasVencimiento, CuentasClaras y Sneaker landing; Lanza la moneda siempre al final hasta que haya un proyecto mejor que la sustituya.
 - Proyectos con `featured: true` (OBJECT y MySound) ocupan el ancho completo; el resto va en rejilla de dos columnas, en el mismo orden. Única animación de entrada: la captura se descubre con `clip-path`; los textos no se animan.
-- Vista dedicada `/proyectos/` (segunda entrada de Vite, sin router): lista todos los proyectos. Inicio muestra solo los 4 primeros (`HOME_PROJECT_LIMIT`) y el enlace «Ver todos los proyectos».
+- Vista dedicada `/proyectos/` (segunda entrada de Vite, sin router): lista todos los proyectos. Inicio los muestra en la consola (`src/sections/console`) con el enlace «Ver la galería de proyectos».
 
 - FechasVencimiento va sin enlace de demo: la web publicada es la aplicación real de una tienda y exige iniciar sesión.
-- La fuente de los CV está en `E:\Proyectos\Boveda-RENZO\Carrera\CV`; el PDF se genera desde ahí y no se edita a mano.
+- Los CV publicados son los PDF de `public/cv/`; su fuente en Markdown se retiró el 2026-12-25.
 
 ## Restricciones vigentes
 

@@ -5,7 +5,7 @@ export const es: Dictionary = {
     title: 'Renzo — Desarrollador frontend',
     projectsTitle: 'Proyectos — Renzo',
     projectsDescription:
-      'Todos los proyectos de Renzo, desarrollador frontend: aplicaciones web y de escritorio, experimentos 3D y herramientas, con su código en GitHub.',
+      'Proyectos de Renzo, desarrollador frontend: aplicaciones web y de escritorio, experimentos 3D y herramientas, con su código en GitHub.',
     description:
       'Portfolio de Renzo, desarrollador frontend. Interfaces con React, TypeScript y CSS, con atención al detalle, la accesibilidad y el rendimiento.',
   },
@@ -44,7 +44,7 @@ export const es: Dictionary = {
   projects: {
     title: 'Proyectos',
     intro:
-      'Una selección de lo que he construido, empezando por lo más importante. Todos tienen el código abierto en GitHub.',
+      'Mis proyectos caben en esta consola. Cada cartucho es uno y todos tienen el código abierto en GitHub.',
     repo: 'Ver repositorio',
     demo: 'Ver demo',
     year: 'Año',
@@ -52,12 +52,19 @@ export const es: Dictionary = {
     status: 'Estado',
     previewPending: 'Captura pendiente',
     screenshot: 'Captura de',
-    viewAll: 'Ver todos los proyectos',
+    viewAll: 'Ver la galería de proyectos',
+    index: 'Recorrer la galería',
+    console: 'Consola de proyectos',
+    cartridges: 'Cartuchos',
+    choose: 'Elige un cartucho',
+    chooseText: 'La cruceta y las flechas del teclado cambian de proyecto. El botón A abre su demo y el B, su código.',
+    previous: 'Proyecto anterior',
+    next: 'Proyecto siguiente',
   },
   projectsPage: {
     title: 'Proyectos',
     intro:
-      'Todo lo que he construido: aplicaciones web y de escritorio, experimentos y herramientas. Los más importantes van primero y todos tienen el código abierto en GitHub.',
+      'Mis proyectos: aplicaciones web y de escritorio, experimentos y herramientas. Los más importantes van primero y todos tienen el código abierto en GitHub.',
     back: 'Volver al inicio',
   },
   contact: {

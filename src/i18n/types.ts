@@ -55,6 +55,13 @@ export type Dictionary = {
     previewPending: string
     screenshot: string
     viewAll: string
+    index: string
+    console: string
+    cartridges: string
+    choose: string
+    chooseText: string
+    previous: string
+    next: string
   }
   projectsPage: {
     title: string
