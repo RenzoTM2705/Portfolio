@@ -1,0 +1,138 @@
+.viewport {
+  position: relative;
+  overflow: hidden;
+  /* Aire para que la luz y el nombre no se recorten. */
+  padding-block: 2.25rem 3.25rem;
+  border-block: 1px solid var(--color-line);
+  touch-action: pan-y;
+  user-select: none;
+  mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+}
+
+.group {
+  display: flex;
+  flex-shrink: 0;
+  gap: clamp(0.5rem, 1.4vw, 1.25rem);
+  padding-right: clamp(0.5rem, 1.4vw, 1.25rem);
+}
+
+.item {
+  position: relative;
+  display: grid;
+  width: clamp(5rem, 7vw, 6.5rem);
+  aspect-ratio: 1;
+  flex-shrink: 0;
+  place-items: center;
+  color: var(--color-accent);
+}
+
+/* Luz del color de la marca, detrás de la placa. */
+.item::before {
+  position: absolute;
+  z-index: -1;
+  inset: -55%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--tech) 55%, transparent), transparent);
+  content: '';
+}
+
+.item::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: 1.35rem;
+  background: #13241a;
+  content: '';
+}
+
+.item::before,
+.item::after,
+.name {
+  opacity: 0;
+  transition: opacity 0.18s var(--ease-soft);
+  pointer-events: none;
+}
+
+.icon {
+  width: 46%;
+  height: 46%;
+  transition:
+    color 0.18s var(--ease-soft),
+    transform 0.3s var(--ease-out);
+}
+
+.name {
+  position: absolute;
+  top: calc(100% + 0.6rem);
+  left: 50%;
+  color: var(--color-text);
+  font-size: var(--text-base);
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.selected {
+  z-index: 1;
+}
+
+.selected::before,
+.selected::after,
+.selected .name {
+  opacity: 1;
+}
+
+.selected .icon {
+  color: var(--tech);
+  transform: scale(1.12);
+}
+
+/* Con teclado no hay cursor que señale: se muestran todos los nombres. */
+.viewport:focus-visible {
+  outline-offset: -3px;
+}
+
+.viewport:focus-visible .name {
+  opacity: 1;
+  font-size: var(--text-xs);
+}
+
+@media (hover: hover) {
+  .viewport:not(.dragging) .item:hover {
+    z-index: 1;
+  }
+
+  .viewport:not(.dragging) .item:hover::before,
+  .viewport:not(.dragging) .item:hover::after,
+  .viewport:not(.dragging) .item:hover .name {
+    opacity: 1;
+  }
+
+  .viewport:not(.dragging) .item:hover .icon {
+    color: var(--tech);
+    transform: scale(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .viewport {
+    mask-image: none;
+  }
+
+  .group {
+    flex-shrink: 1;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 2.5rem;
+    padding-right: 0;
+  }
+
+  .group[aria-hidden='true'] {
+    display: none;
+  }
+
+  .name {
+    opacity: 1;
+    font-size: var(--text-xs);
+  }
+}

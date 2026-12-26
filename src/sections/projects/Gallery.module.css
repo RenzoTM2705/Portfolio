@@ -1,0 +1,368 @@
+/* ---------- Pieza (común) ---------- */
+.exhibit {
+  --thickness: 26px;
+  --turn: 1;
+  position: relative;
+  min-width: 0;
+}
+
+.right {
+  --turn: -1;
+}
+
+.float {
+  position: relative;
+  transform-style: preserve-3d;
+  animation: float 7s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -2.3s);
+}
+
+.frame {
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateY(calc(var(--turn) * 30deg)) rotateX(5deg) rotateZ(calc(var(--turn) * -1.5deg));
+  transition: transform 0.8s var(--ease-out);
+}
+
+.front {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--color-line-strong);
+  background: var(--color-bg-soft);
+  transform: translateZ(calc(var(--thickness) / 2));
+  backface-visibility: hidden;
+}
+
+/* Brillo que barre la superficie al enderezarse. */
+.sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 30%, rgb(255 255 255 / 20%) 47%, transparent 62%);
+  transform: translateX(calc(var(--turn) * -22%));
+  transition: transform 0.9s var(--ease-out);
+  pointer-events: none;
+}
+
+.side {
+  position: absolute;
+  background: #42574a;
+}
+
+.sideLeft,
+.sideRight {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: var(--thickness);
+  margin-left: calc(var(--thickness) / -2);
+}
+
+.sideLeft {
+  left: 0;
+  transform: rotateY(-90deg);
+}
+
+.sideRight {
+  left: 100%;
+  background: #2b3a31;
+  transform: rotateY(90deg);
+}
+
+.sideTop,
+.sideBottom {
+  right: 0;
+  left: 0;
+  height: var(--thickness);
+  margin-top: calc(var(--thickness) / -2);
+}
+
+.sideTop {
+  top: 0;
+  background: #8fae95;
+  transform: rotateX(90deg);
+}
+
+.sideBottom {
+  top: 100%;
+  background: #141c17;
+  transform: rotateX(-90deg);
+}
+
+.name {
+  color: var(--color-highlight);
+  font-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.9rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.active .frame {
+  transform: none;
+}
+
+.active .float {
+  animation-play-state: paused;
+}
+
+.active .sheen {
+  transform: translateX(calc(var(--turn) * 130%));
+}
+
+.active .front {
+  border-color: rgb(255 196 138 / 55%);
+}
+
+@keyframes float {
+  from {
+    transform: translateY(-9px);
+  }
+
+  to {
+    transform: translateY(9px);
+  }
+}
+
+/* ---------- Sala (escritorio) ---------- */
+.room {
+  --gap: 1900px;
+  height: calc(100vh + (var(--count) - 1) * 85vh);
+}
+
+.room .stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  perspective: 1300px;
+  perspective-origin: 50% 46%;
+}
+
+.room .track {
+  position: absolute;
+  inset: 0;
+  /* Su plano queda por delante de las piezas lejanas: no debe captar el ratón. */
+  pointer-events: none;
+  transform-style: preserve-3d;
+  transform: translateZ(calc(var(--position, 0) * var(--gap)));
+}
+
+.room .exhibit {
+  --width: min(43vw, (100vh - 25rem) * 1.6, 46rem);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--width);
+  opacity: var(--presence, 1);
+  /* La ficha va bajo la imagen: el conjunto se centra subiendo media ficha. */
+  transform: translate(-50%, calc(-50% - 6.5rem))
+    translate3d(calc(var(--turn) * -20vw), calc(var(--turn) * -1.5vh), calc(var(--i) * var(--gap) * -1));
+  perspective: 1300px;
+  transition:
+    opacity 0.35s var(--ease-soft),
+    transform 0.8s var(--ease-out);
+}
+
+.room .featured {
+  --width: min(47vw, (100vh - 25rem) * 1.6, 54rem);
+}
+
+/* Al señalarla viene siempre al mismo sitio: centrada, a tamaño completo y sin
+   importar en qué punto del recorrido esté la cámara. */
+.room .active {
+  z-index: 2;
+  opacity: 1;
+  transform: translate(-50%, calc(-50% - 6.5rem)) translate3d(0, 0, calc(var(--position, 0) * var(--gap) * -1));
+}
+
+.room .name {
+  font-size: clamp(1.5rem, 1rem + 1.2vw, 2.4rem);
+  white-space: nowrap;
+}
+
+/* Las demás se apagan del todo: sus nombres asomaban tras la ficha abierta. */
+.room .hasActive .exhibit:not(.active) {
+  opacity: 0;
+  pointer-events: none !important;
+}
+
+.room .name {
+  font-size: clamp(1.5rem, 1rem + 1.2vw, 2.4rem);
+  white-space: nowrap;
+}
+
+/* Las demás se apagan del todo: sus nombres asomaban tras la ficha abierta. */
+.room .hasActive .exhibit:not(.active) {
+  opacity: calc(var(--presence, 1) * 0.12);
+}
+
+/* Foco de sala: cae desde arriba y se posa detrás de la pieza. */
+.beam {
+  position: absolute;
+  z-index: -1;
+  inset: -55% -25% -35%;
+  background:
+    radial-gradient(ellipse 46% 11% at 50% 87%, rgb(197 239 203 / 24%), transparent 100%),
+    radial-gradient(ellipse 50% 48% at 50% 48%, rgb(197 239 203 / 18%), transparent 100%);
+  opacity: 0.8;
+  transition: opacity 0.6s var(--ease-soft);
+  pointer-events: none;
+}
+
+.beam::after {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 50% 48% at 50% 48%, rgb(255 196 138 / 24%), transparent 100%);
+  opacity: 0;
+  transition: opacity 0.6s var(--ease-soft);
+  content: '';
+}
+
+.active .beam::after {
+  opacity: 1;
+}
+
+.room .card {
+  position: absolute;
+  top: calc(100% + clamp(1.25rem, 3vh, 2rem));
+  right: 0;
+  left: 0;
+  display: grid;
+  /* El nombre ocupa lo que necesita: la descripción nunca puede pisarlo. */
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: clamp(1.5rem, 3vw, 2.75rem);
+  opacity: var(--caption, 1);
+  pointer-events: none;
+  /* En reposo baja para librar la esquina inclinada del marco. */
+  transform: translateY(1.75rem);
+  transition: transform 0.7s var(--ease-out);
+}
+
+/* Con la imagen pequeña (portátiles bajos), la ficha se ensancha a sus lados. */
+.room .active .card {
+  --overhang: min(0px, (var(--width) - 54rem) / 2);
+  right: var(--overhang);
+  left: var(--overhang);
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+
+.room .details {
+  /* Transparente, no oculta: sus enlaces siguen al alcance del teclado. */
+  opacity: 0;
+  transform: translateY(0.75rem);
+  transition:
+    opacity 0.3s var(--ease-soft),
+    transform 0.5s var(--ease-out);
+}
+
+.room .active .details {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.12s;
+}
+
+/* Líneas del suelo: dan la referencia de avance. */
+.floor {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 260vw;
+  height: 5200px;
+  background-image:
+    linear-gradient(90deg, var(--color-line-strong) 2px, transparent 1px),
+    linear-gradient(0deg, var(--color-line-strong) 3px, transparent 1px);
+  background-position: 50% calc(var(--position, 0) * var(--gap));
+  background-size: 300px 300px;
+  mask-image: linear-gradient(0deg, #000, transparent 62%);
+  transform: translateX(-50%) rotateX(90deg);
+  transform-origin: 50% 100%;
+}
+
+.index {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 0.5rem;
+  left: var(--gutter);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 clamp(0.75rem, 2vw, 2rem);
+  transition: opacity 0.3s var(--ease-soft);
+}
+
+/* Con una pieza abierta, su ficha manda. */
+.hasActive ~ .index:not(:hover, :focus-within) {
+  opacity: 0.35;
+}
+
+.indexButton {
+  min-height: 2.75rem;
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-underline-offset: 0.4em;
+  transition: color 0.2s;
+}
+
+.indexButton:hover {
+  color: var(--color-warm);
+}
+
+.indexButton[aria-current] {
+  color: var(--color-highlight);
+  text-decoration: underline;
+}
+
+/* ---------- Recorrido (móvil, táctil, movimiento reducido) ---------- */
+.path {
+  width: min(100% - (var(--gutter) * 2), var(--container));
+  margin-inline: auto;
+}
+
+.path .track {
+  display: grid;
+  gap: clamp(4rem, 12vw, 6rem) clamp(2rem, 5vw, 4rem);
+}
+
+.path .exhibit {
+  --thickness: 16px;
+  perspective: 900px;
+}
+
+.path .frame {
+  transform: rotateY(calc(var(--turn) * 24deg)) rotateX(7deg) scale(0.92);
+}
+
+.path .active .frame {
+  transform: none;
+}
+
+.path .beam {
+  inset: -18% -10% 20%;
+}
+
+.path .card {
+  margin-top: 2rem;
+}
+
+.path .details {
+  margin-top: 1rem;
+}
+
+@media (min-width: 47.5rem) {
+  .path .track {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.still .float {
+  animation: none;
+}
+
+/* Portátiles bajos: la ficha más larga debe caber entera. */
+@media (max-height: 48rem) {
+  .room .details p {
+    font-size: var(--text-sm);
+    line-height: 1.5;
+  }
+}

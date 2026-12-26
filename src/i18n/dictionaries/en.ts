@@ -44,7 +44,7 @@ export const en: Dictionary = {
   projects: {
     title: 'Projects',
     intro:
-      "A selection of what I've built, most important first. All of them have their source code on GitHub.",
+      "My projects fit in this console. Each cartridge is one of them, and all of them have their source code on GitHub.",
     repo: 'View repository',
     demo: 'View demo',
     year: 'Year',
@@ -52,12 +52,19 @@ export const en: Dictionary = {
     status: 'Status',
     previewPending: 'Screenshot coming soon',
     screenshot: 'Screenshot of',
-    viewAll: 'See all projects',
+    viewAll: 'See the project gallery',
+    index: 'Walk through the gallery',
+    console: 'Project console',
+    cartridges: 'Cartridges',
+    choose: 'Pick a cartridge',
+    chooseText: 'The D-pad and the arrow keys switch projects. Button A opens the demo and B, its code.',
+    previous: 'Previous project',
+    next: 'Next project',
   },
   projectsPage: {
     title: 'Projects',
     intro:
-      "Everything I've built: web and desktop apps, experiments and tools. The most important ones come first, and all of them have their source code on GitHub.",
+      "My projects: web and desktop apps, experiments and tools. The most important ones come first, and all of them have their source code on GitHub.",
     back: 'Back to home',
   },
   contact: {

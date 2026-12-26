@@ -1,9 +1,17 @@
+/* Archivo Expanded Black. Solo contiene R, E, N, Z y O: se usa en la palabra del hero. */
 @font-face {
-  font-family: 'Zoon Hoot';
-  src:
-    local('Zoon Hoot'),
-    url('/fonts/zoon-hoot/Zoon%20Hoot.woff2') format('woff2');
-  font-weight: 400 900;
+  font-family: 'Archivo Renzo';
+  src: url('/fonts/archivo/archivo-renzo-900.woff2') format('woff2');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Jersey 10: solo en la consola (pantalla de inicio, botones y etiquetas). */
+@font-face {
+  font-family: 'Jersey';
+  src: url('/fonts/jersey/jersey-10.woff2') format('woff2');
+  font-weight: 400;
   font-style: normal;
   font-display: swap;
 }

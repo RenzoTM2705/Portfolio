@@ -3,34 +3,51 @@ import {
   useEffect,
   useRef,
   useState,
+  type CSSProperties,
   type KeyboardEvent,
   type PointerEvent,
 } from 'react'
+import { techColor } from '../../content/techIcons'
 import { technologies } from '../../content/technologies'
+import { useReducedMotion } from '../../hooks/useMediaQuery'
 import { useLanguage } from '../../i18n/LanguageContext'
 import { cx } from '../../lib/cx'
 import { TechIcon } from '../../components/ui/TechIcon'
-
-const groupClass =
-  'flex shrink-0 items-center gap-[clamp(1.4rem,3vw,2.8rem)] pr-[clamp(1.4rem,3vw,2.8rem)] motion-reduce:flex-wrap motion-reduce:pr-0'
-
-const itemHitClass =
-  'group/item relative inline-flex items-center gap-[0.55rem] whitespace-nowrap text-sm font-semibold tracking-[0.01em] text-muted'
-
-const itemVisualClass =
-  'inline-flex items-center gap-[0.55rem] transition-[transform,color,text-shadow] duration-200 ease-out [&_svg]:text-accent [&_svg]:transition-[color,filter] [&_svg]:duration-200 group-hover/item:-translate-y-[0.2rem] group-hover/item:text-highlight group-hover/item:[text-shadow:0_0_0.9rem_rgb(197_239_203_/_45%)] group-hover/item:[&_svg]:text-highlight group-hover/item:[&_svg]:[filter:drop-shadow(0_0_0.45rem_rgb(197_239_203_/_70%))] motion-reduce:group-hover/item:translate-y-0'
+import styles from './TechMarquee.module.css'
 
 const AUTO_SPEED = 60
 const RESUME_DELAY = 1600
 const TOUCH_RESUME_DELAY = 2200
 const KEY_STEP = 140
+/** Movimiento máximo para considerar un toque y no un arrastre. */
+const TAP_DISTANCE = 8
+
+type TechGroupProps = { copy: string; selected: string | null }
+
+function TechGroup({ copy, selected }: TechGroupProps) {
+  return technologies.map(({ id, name }) => {
+    const key = `${copy}-${id}`
+    return (
+      <span
+        key={key}
+        data-tech={key}
+        className={cx(styles.item, selected === key && styles.selected)}
+        style={{ '--tech': techColor(id) } as CSSProperties}
+      >
+        <TechIcon id={id} className={styles.icon} />
+        <span className={styles.name}>{name}</span>
+      </span>
+    )
+  })
+}
 
 export function TechMarquee() {
   const { t } = useLanguage()
   const [manualPaused, setManualPaused] = useState(false)
-  const [reducedMotion, setReducedMotion] = useState(
-    () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-  )
+  const reducedMotion = useReducedMotion()
+  /** En táctil no hay cursor: se elige tocando. */
+  const [selected, setSelected] = useState<string | null>(null)
+  const [dragging, setDragging] = useState(false)
   const trackRef = useRef<HTMLDivElement | null>(null)
   const groupRef = useRef<HTMLDivElement | null>(null)
   const offsetRef = useRef(0)
@@ -38,21 +55,18 @@ export function TechMarquee() {
   const manualPausedRef = useRef(false)
   const hoverPausedRef = useRef(false)
   const draggingRef = useRef(false)
+  const selectedRef = useRef(false)
   const resumeAtRef = useRef(0)
-  const dragRef = useRef({ pointerId: -1, startX: 0, startOffset: 0, pointerType: '' })
+  const dragRef = useRef({ pointerId: -1, startX: 0, startOffset: 0, pointerType: '', tech: '' })
 
   useEffect(() => {
     manualPausedRef.current = manualPaused
   }, [manualPaused])
 
-  useEffect(() => {
-    const query = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const update = () => setReducedMotion(query.matches)
-
-    update()
-    query.addEventListener('change', update)
-    return () => query.removeEventListener('change', update)
-  }, [])
+  const select = (key: string | null) => {
+    selectedRef.current = key !== null
+    setSelected(key)
+  }
 
   // Mantiene el desplazamiento dentro de una copia para que el bucle no tenga saltos.
   const normalize = useCallback((value: number) => {
@@ -96,6 +110,7 @@ export function TechMarquee() {
       if (
         !manualPausedRef.current &&
         !hoverPausedRef.current &&
+        !selectedRef.current &&
         !draggingRef.current &&
         now >= resumeAtRef.current
       ) {
@@ -123,6 +138,7 @@ export function TechMarquee() {
       startX: event.clientX,
       startOffset: offsetRef.current,
       pointerType: event.pointerType,
+      tech: (event.target as Element).closest<HTMLElement>('[data-tech]')?.dataset.tech ?? '',
     }
     event.currentTarget.setPointerCapture(event.pointerId)
   }
@@ -130,6 +146,10 @@ export function TechMarquee() {
   const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
     if (!draggingRef.current || event.pointerId !== dragRef.current.pointerId) return
 
+    if (Math.abs(event.clientX - dragRef.current.startX) > TAP_DISTANCE) {
+      setDragging(true)
+      select(null)
+    }
     offsetRef.current = normalize(
       dragRef.current.startOffset + (event.clientX - dragRef.current.startX),
     )
@@ -139,7 +159,16 @@ export function TechMarquee() {
   const endDrag = (event: PointerEvent<HTMLDivElement>) => {
     if (!draggingRef.current || event.pointerId !== dragRef.current.pointerId) return
 
+    const { pointerType, startX, tech } = dragRef.current
+    if (
+      event.type === 'pointerup' &&
+      pointerType !== 'mouse' &&
+      Math.abs(event.clientX - startX) <= TAP_DISTANCE
+    ) {
+      select(tech && tech !== selected ? tech : null)
+    }
     draggingRef.current = false
+    setDragging(false)
     dragRef.current.pointerId = -1
     resumeAtRef.current =
       performance.now() +
@@ -173,10 +202,9 @@ export function TechMarquee() {
     <div>
       <div
         className={cx(
-          'relative select-none overflow-hidden border-y border-line py-[1.15rem] touch-pan-y',
+          styles.viewport,
+          dragging && styles.dragging,
           !reducedMotion && 'cursor-grab active:cursor-grabbing',
-          "before:pointer-events-none before:absolute before:inset-y-0 before:left-0 before:z-[1] before:w-[clamp(2rem,8vw,8rem)] before:bg-[linear-gradient(90deg,var(--color-bg),transparent)] before:content-['']",
-          "after:pointer-events-none after:absolute after:inset-y-0 after:right-0 after:z-[1] after:w-[clamp(2rem,8vw,8rem)] after:bg-[linear-gradient(270deg,var(--color-bg),transparent)] after:content-['']",
         )}
         role="group"
         aria-label={t.about.techLabel}
@@ -194,25 +222,11 @@ export function TechMarquee() {
           ref={trackRef}
           className="flex w-max will-change-transform motion-reduce:w-full motion-reduce:flex-wrap"
         >
-          <div className={groupClass} ref={groupRef}>
-            {technologies.map((technology) => (
-              <span className={itemHitClass} key={technology.id}>
-                <span className={itemVisualClass}>
-                  <TechIcon id={technology.id} size={18} />
-                  {technology.name}
-                </span>
-              </span>
-            ))}
+          <div className={styles.group} ref={groupRef}>
+            <TechGroup copy="a" selected={selected} />
           </div>
-          <div className={cx(groupClass, 'motion-reduce:hidden')} aria-hidden="true">
-            {technologies.map((technology) => (
-              <span className={itemHitClass} key={`${technology.id}-duplicate`}>
-                <span className={itemVisualClass}>
-                  <TechIcon id={technology.id} size={18} />
-                  {technology.name}
-                </span>
-              </span>
-            ))}
+          <div className={styles.group} aria-hidden="true">
+            <TechGroup copy="b" selected={selected} />
           </div>
         </div>
       </div>

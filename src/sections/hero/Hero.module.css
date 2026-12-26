@@ -88,10 +88,10 @@
   /* tamaño acotado por altura de diseño y, sobre todo, por ancho real disponible */
   font-size:
     min(
-      var(--hero-word-cap, 22rem),
-      calc(100cqi / var(--hero-word-fit, 3.85))
+      var(--hero-word-cap, 17.6rem),
+      calc(100cqi / var(--hero-word-fit, 4.9))
     );
-  font-weight: 800;
+  font-weight: 900;
   letter-spacing: 0.02em;
   line-height: 0.8;
   text-align: center;

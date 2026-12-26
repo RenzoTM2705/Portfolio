@@ -11,8 +11,8 @@ Portfolio personal de una sola página, construido con React y TypeScript. Prior
 | Capa | Elección | Motivo |
 |---|---|---|
 | Build | Vite 8 | Salida estática, HMR y configuración mínima. |
-| UI | React 19 + TypeScript | Estado de idioma, navegación, formulario y timeline. |
-| Estilos | Tailwind v4 (híbrido) + `@theme` | Layout/UI en utilidades; CSS solo para máscaras alfa del hero y keyframes; la marquesina se anima con `requestAnimationFrame`. Control total del efecto de silueta, SVG y responsive. |
+| UI | React 19 + TypeScript | Estado de idioma, navegación, formulario, y galería. |
+| Estilos | Tailwind v4 (híbrido) + `@theme` | Layout/UI en utilidades; CSS solo para máscaras alfa del hero y keyframes; la galería usa CSS 3D. Control total del efecto de silueta, SVG y responsive. |
 | Paquete | pnpm 11 | Lockfile único, coherente con el entorno. |
 | i18n | Contexto propio + diccionarios tipados | Cambio instantáneo sin dependencia externa. |
 | Animación | CSS + `IntersectionObserver` + scroll-spy con `requestAnimationFrame` | Menos JS y mejor rendimiento; scroll-spy determinista. |
@@ -52,7 +52,7 @@ src/
 │   └── types.ts
 ├── lib/                       # contact, cx, links (sectionHref)
 ├── pages/                     # ProjectsPage (vista /proyectos/)
-├── sections/                  # hero, about, projects, contact
+├── sections/                  # hero, about, projects, console, contact
 ├── styles/                    # index.css (@theme, reset, @utility), fonts.css
 ├── App.tsx
 ├── main.tsx                   # entrada de inicio (index.html)
@@ -63,7 +63,7 @@ src/
 
 El sitio tiene dos páginas estáticas, sin router: Vite las construye como entradas separadas (`build.rollupOptions.input` en `vite.config.ts`).
 
-- **Inicio** (`/`, `index.html` → `main.tsx` → `App`): hero, sobre mí, los primeros `HOME_PROJECT_LIMIT` (4) proyectos con el enlace «Ver todos los proyectos» y contacto.
+- **Inicio** (`/`, `index.html` → `main.tsx` → `App`): hero, sobre mí, la consola con todos los proyectos, el enlace «Ver la galería de proyectos» y contacto.
 - **Proyectos** (`/proyectos/`, `proyectos/index.html` → `projects-main.tsx` → `ProjectsPage`): todos los proyectos, en el mismo orden que en inicio.
 - `FloatingNav` y `Footer` reciben `page`. En la página de proyectos, los enlaces de sección vuelven a inicio (`/#sobre-mi`) y «Proyectos» queda marcado con `aria-current="page"` (`sectionHref` en `lib/links.ts`).
 - `LanguageProvider` recibe `page` para poner el título y la descripción de cada página al cambiar de idioma.
@@ -145,15 +145,15 @@ El bloque es decorativo (`aria-hidden="true"`); el `h1` real está en un bloque 
 
 - HTML semántico y un solo `h1`.
 - Foco visible, contraste, labels y `aria-live`. (Sin skip link.)
-- `prefers-reduced-motion` desactiva el avance automático de la marquesina, reveals, animaciones del hero y transiciones largas.
-- La marquesina de tecnologías se pausa al pasar el puntero o con un botón accesible, se arrastra con puntero/tacto y se desplaza con las flechas cuando tiene el foco.
+- `prefers-reduced-motion` desactiva el avance de la cinta, animaciones del hero y transiciones largas.
+- La cinta de tecnologías se detiene al pasar el puntero o con un botón accesible, se arrastra con puntero/tacto y se mueve con las flechas cuando tiene el foco.
 - La foto del hero tiene alt traducido; la imagen de fondo de «Sobre mí» es decorativa (`alt=""`).
 
 ## Decisiones
 
 | Decisión | Motivo |
 |---|---|
-| Tailwind v4 híbrido | Layout/UI en utilidades Tailwind (`@tailwindcss/vite`, `@theme`, `@utility`); CSS restante solo para máscaras alfa del hero y keyframes; la marquesina se anima con `requestAnimationFrame`. Sustituye a CSS Modules. |
+| Tailwind v4 híbrido | Layout/UI en utilidades Tailwind (`@tailwindcss/vite`, `@theme`, `@utility`); CSS restante solo para máscaras alfa del hero y keyframes; la galería usa CSS 3D. Sustituye a CSS Modules. |
 | Sin router | Una sola página con anclas. |
 | i18n propio | Dos idiomas, diccionarios pequeños y control total. |
 | Sin Framer Motion | CSS, `IntersectionObserver` y scroll-spy con `requestAnimationFrame` cubren la coreografía. |
